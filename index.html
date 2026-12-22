@@ -114,6 +114,42 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .slots-player.active .slots-player-head strong{font-size:17px;font-weight:950}
 .slots-player.active .slots-player-head span{background:#ffce72;color:#221a12;border-radius:7px;padding:4px 6px;font-weight:850}
 .slots-player.active .slot:not(:disabled){border-color:#d3aa68;background:#2d2b40}
+
+.edge-view{flex:1;overflow:auto;min-height:0;padding:16px 15px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 76%)}
+.edge-inner{max-width:430px;margin:auto}
+.edge-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.edge-stat{background:#20283e;border:1px solid #424c65;border-radius:13px;padding:9px 11px}
+.edge-stat span{font-size:11px;color:#bbc5db;display:block}
+.edge-stat strong{display:block;font-size:23px;color:#ffce72;margin-top:2px;font-variant-numeric:tabular-nums}
+.edge-stat small{font-size:13px;color:#aeb9d0}
+.edge-instruction{font-size:13px;color:#d0d9ed;line-height:1.5;margin:8px 0 15px;word-break:keep-all}
+.edge-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px;background:#141c2d;border:1px solid #424c65;border-radius:19px;touch-action:manipulation}
+.edge-tile{aspect-ratio:1;min-width:0;position:relative;isolation:isolate;padding:2px;display:grid;place-items:center;border:2px solid #566483;border-radius:11px;background:#29364e;color:#f5f1e9;box-shadow:0 3px 0 #0c1220;font-weight:850;cursor:pointer;touch-action:manipulation}
+.edge-tile:disabled{cursor:default}
+.edge-tile.dur-1{background:linear-gradient(145deg,#6b474b,#51353e);border-color:#bb7f7c}
+.edge-tile.dur-2{background:linear-gradient(145deg,#285f5a,#24474b);border-color:#66ab9e}
+.edge-tile.hole{background:#0c1220;border:2px dashed #303b53;box-shadow:none}
+.edge-tile.collapsed{background:repeating-linear-gradient(135deg,#131b2a,#131b2a 6px,#202b3e 6px,#202b3e 11px);border:2px dashed #3f4a60;box-shadow:none}
+.edge-tile.can-move{outline:2px solid #ffce72;outline-offset:-4px}
+.edge-tile.current{outline:3px solid #ffce72;outline-offset:1px;background:#e4b661;color:#222334;box-shadow:0 0 12px #ffce7255}
+.edge-tile.exit{background:#303b53;border-color:#7787a7}
+.edge-tile.exit.unlocked{background:#2b5d48;border-color:#78d8a7}
+.edge-tile.exit.current{background:#e4b661;color:#222334}
+.edge-tile:focus-visible{outline:3px solid #f5f1e9;outline-offset:2px}
+.edge-num{position:absolute;right:4px;top:3px;font-size:11px;line-height:1;border-radius:5px;padding:3px 4px;background:#101827bb;color:#fff;font-variant-numeric:tabular-nums}
+.edge-symbol{font-size:clamp(19px,6vw,31px);line-height:1;pointer-events:none}
+.edge-star{color:#ffe481;text-shadow:0 1px 3px #000a}
+.edge-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:12px;color:#bdc8df;font-size:11px}
+.edge-legend span{display:flex;align-items:center;gap:5px}
+.edge-dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #aaa}
+.edge-message{min-height:40px;margin:13px 0 5px;text-align:center;color:#d6dfef;font-size:14px;line-height:1.45}
+.edge-result{margin-top:8px;border:1px solid #677691;border-radius:15px;background:#242e45;padding:15px;text-align:center}
+.edge-result h2{font-size:22px;color:#ffce72;margin:0 0 7px}
+.edge-result p{font-size:13px;color:#d0d9ed;line-height:1.55;margin:0}
+.edge-actions{display:flex;gap:8px;margin-top:12px}
+.edge-actions button{flex:1}
+.edge-help-btn{margin-top:12px;display:block;margin-left:auto;margin-right:auto}
+@media(max-width:350px){.edge-view{padding-left:9px;padding-right:9px}.edge-board{gap:5px;padding:8px}.edge-tile{border-radius:8px}.edge-stat{padding:8px}.edge-num{right:3px;top:2px}}
 </style>
 </head>
 <body>
@@ -122,13 +158,13 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div class="grid" aria-label="게임 목록">
 <button type="button" class="game ready" id="open-cup"><span class="glyph" aria-hidden="true">🥤</span><span class="tag">PLAY</span><span><span class="game-title">컵 게임</span><span class="game-desc" style="display:block">CUP RISK</span></span></button>
 <button type="button" class="game ready" id="open-slots"><span class="glyph" aria-hidden="true">🔢</span><span class="tag">PLAY</span><span><span class="game-title">빈자리</span><span class="game-desc" style="display:block">숫자를 순서대로 배치</span></span></button>
-<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">👣</span><span class="tag">TBD</span><span><span class="game-title">아슬아슬</span><span class="game-desc" style="display:block">무너지는 발판 탈출</span></span></button>
+<button type="button" class="game ready" id="open-edge"><span class="glyph" aria-hidden="true">👣</span><span class="tag">PLAY</span><span><span class="game-title">아슬아슬</span><span class="game-desc" style="display:block">무너지는 발판 탈출</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">TBD</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">균형을 유지해 물체 배치</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">💥</span><span class="tag">TBD</span><span><span class="game-title">나비효과</span><span class="game-desc" style="display:block">연쇄반응 만들기</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
-</div><footer class="release-version">Ver 0.1.101</footer></main>
+</div><footer class="release-version">Ver 0.1.102</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -172,6 +208,24 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div class="slots-help" id="slots-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="slots-help-title"><h2 id="slots-help-title">빈자리 · 게임방법</h2><ol><li>1~100 사이의 서로 다른 숫자가 하나씩 등장합니다.</li><li>빈칸을 눌러 현재 숫자를 배치하세요. 1번부터 10번까지 오름차순을 유지해야 합니다.</li><li>배치한 숫자는 이동할 수 없습니다. 아직 공개되지 않은 숫자를 고려해 빈자리를 남겨두세요.</li><li>배치할 자리가 없는 플레이어는 탈락합니다. 10개를 모두 채우면 성공!</li><li>여러 명이 할 때는 같은 숫자를 각자의 판에 배치합니다. 남은 플레이어가 모두 배치하면 다음 숫자가 공개됩니다. 순서 고정형은 항상 1번부터 차례대로 배치합니다. 순서 교대형은 라운드마다 먼저 배치하는 사람이 바뀝니다.</li><li>공개형은 모두의 판을, 개별형은 현재 플레이어의 판만 보여줍니다. 가장 많이 배치한 사람이 승리하며 같은 점수는 공동 순위입니다.</li></ol><p>순서를 위반하는 빈칸을 눌러도 점수가 차감되지 않습니다.</p><button type="button" id="slots-help-close" class="slots-primary">확인</button></section></div>
 </div>
 
+<div id="edge-view" class="edge-view" hidden>
+<div class="edge-inner">
+<div class="edge-stats">
+ <div class="edge-stat"><span>모은 별</span><strong><b id="edge-stars">0</b><small> / 3</small></strong></div>
+ <div class="edge-stat"><span>이동 횟수</span><strong id="edge-moves">0</strong></div>
+ <div class="edge-stat"><span>내 최단 기록</span><strong id="edge-best">–</strong></div>
+</div>
+<p class="edge-instruction">별 3개를 모아 출구까지 이동하세요. 발판을 떠날 때마다 숫자가 1씩 줄고, 0이면 발판이 무너집니다.</p>
+<div id="edge-board" class="edge-board" role="group" aria-label="아슬아슬 발판"></div>
+<div class="edge-legend"><span><i class="edge-dot" style="background:#6b474b"></i>1회 남음</span><span><i class="edge-dot" style="background:#285f5a"></i>2회 남음</span><span><i class="edge-dot" style="background:#ffce72"></i>현재 위치</span><span>★ 별</span><span>🚪 출구</span></div>
+<p id="edge-message" class="edge-message" aria-live="polite"></p>
+<section id="edge-result" class="edge-result" hidden><h2 id="edge-result-title"></h2><p id="edge-result-desc"></p></section>
+<div class="edge-actions"><button class="slots-ghost" id="edge-retry" type="button">다시 도전</button><button class="slots-primary" id="edge-next" type="button">새 지도</button></div>
+<button class="slots-ghost edge-help-btn" id="edge-help-open" type="button">? 게임방법</button>
+</div>
+<div class="slots-help" id="edge-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="edge-help-title"><h2 id="edge-help-title">아슬아슬 · 게임방법</h2><ol><li>왼쪽 아래에서 시작하고 오른쪽 위 출구로 탈출하세요.</li><li>현재 위치와 상하좌우로 인접한 발판을 눌러 이동합니다. 이동 가능한 발판은 노란 테두리로 표시됩니다.</li><li>발판에서 떠날 때마다 남은 횟수가 1씩 감소합니다. 0이 되면 발판이 무너지고 다시 밟을 수 없습니다.</li><li>별 3개를 모으면 출구가 열립니다. 모든 별을 모아 탈출하면 성공!</li><li>이동할 발판이 없으면 실패입니다. 같은 지도에 다시 도전하며 최소 이동 횟수를 찾아보세요.</li></ol><button type="button" id="edge-help-close" class="slots-primary">확인</button></section></div>
+</div>
+
 </section>
 <script>
 "use strict";
@@ -180,21 +234,24 @@ const home=document.getElementById("home"),stage=document.getElementById("stage"
 
 const slotPlay=document.getElementById('open-slots'),slotView=document.getElementById('slots-view'),stageTitle=document.getElementById('stage-title');
 const byId=id=>document.getElementById(id);
+const edgePlay=byId('open-edge'),edgeView=byId('edge-view');
 let activeGame=null,initialized=false;
 function enterGame(game){
  activeGame=game;home.hidden=true;stage.hidden=false;
- frame.hidden=game!=='cup';slotView.hidden=game!=='slots';
- const title=game==='cup'?'컵 게임':'빈자리';
+ frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';
+ const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':'아슬아슬';
  stageTitle.textContent=title;document.title=title+' | Mini Games';
  if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
  if(game==='slots'&&!slotState)openSlotsSetup();
+ if(game==='edge'&&!edgeState)startEdge(Math.floor(Math.random()*edgePuzzles.length));
  back.focus();
 }
 play.addEventListener('click',()=>enterGame('cup'));
 slotPlay.addEventListener('click',()=>enterGame('slots'));
+edgePlay.addEventListener('click',()=>enterGame('edge'));
 back.addEventListener('click',()=>{
- stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;
- document.title='Mini Games';(activeGame==='slots'?slotPlay:play).focus();
+ stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;
+ document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:play).focus();
 });
 const slotKey='miniGames.slots.best.v1';
 let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
@@ -359,6 +416,69 @@ byId('slots-help-open').addEventListener('click',()=>openSlotsHelp('slots-help-o
 byId('slots-help-close').addEventListener('click',()=>{byId('slots-help').hidden=true;slotsHelpTrigger?.focus()});
 byId('slots-help').addEventListener('click',e=>{if(e.target===byId('slots-help'))byId('slots-help-close').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('slots-help').hidden)byId('slots-help-close').click()});
+
+
+const edgePuzzles=[{"tiles":[1,2,2,0,1,2,1,2,2,2,2,1,0,1,2,0,1,2,0,1,2,2,1,0,2],"stars":[11,0,19],"min":16},{"tiles":[0,1,2,1,1,1,1,0,2,2,2,2,0,1,1,1,0,1,2,1,2,1,2,1,0],"stars":[23,22,6],"min":18},{"tiles":[2,1,2,0,1,0,1,2,1,2,1,0,1,2,1,0,2,2,2,1,2,2,1,0,1],"stars":[17,13,1],"min":14},{"tiles":[2,0,2,2,1,1,2,1,1,2,1,2,2,2,2,1,1,0,1,2,2,1,0,0,0],"stars":[16,7,18],"min":12},{"tiles":[1,1,2,2,1,1,2,0,2,0,2,2,1,1,2,1,0,2,2,2,2,0,0,1,1],"stars":[23,15,8],"min":12},{"tiles":[0,0,2,2,1,1,1,1,2,0,2,1,2,1,0,2,2,2,0,1,2,1,2,0,0],"stars":[17,10,21],"min":12},{"tiles":[0,0,2,2,1,1,1,1,1,2,2,1,0,0,2,1,1,1,0,1,2,1,1,1,2],"stars":[17,2,15],"min":12},{"tiles":[1,1,0,1,1,1,2,0,2,0,1,0,2,1,0,2,0,2,2,0,2,1,2,0,2],"stars":[10,12,18],"min":14},{"tiles":[1,0,2,2,1,2,2,2,2,1,1,0,2,1,0,2,1,0,1,0,2,2,1,0,0],"stars":[13,3,0],"min":12},{"tiles":[1,1,2,2,1,1,0,0,2,1,2,2,2,0,1,1,1,1,2,2,2,0,0,1,1],"stars":[23,18,2],"min":14},{"tiles":[0,2,2,1,1,0,0,2,1,0,2,0,0,2,2,2,0,2,2,1,2,1,2,1,2],"stars":[1,15,8],"min":14},{"tiles":[2,2,2,1,1,2,2,1,2,0,1,0,0,1,2,1,0,0,0,1,2,2,2,1,2],"stars":[3,23,0],"min":14},{"tiles":[1,2,2,1,1,0,2,1,0,1,1,1,0,0,2,1,2,2,1,0,2,2,1,0,2],"stars":[15,2,22],"min":12},{"tiles":[1,2,0,1,1,0,1,2,1,1,0,0,1,2,1,1,2,2,1,0,2,2,2,1,0],"stars":[14,6,8],"min":12},{"tiles":[1,0,2,1,1,2,2,2,1,0,2,1,0,0,1,2,0,2,0,0,2,1,0,1,0],"stars":[21,0,2],"min":12},{"tiles":[0,1,2,1,1,1,0,2,1,0,1,1,1,2,2,1,2,2,0,1,2,1,2,0,0],"stars":[8,2,19],"min":14}];
+const edgeStart=20,edgeExit=4,edgeRecordKey='miniGames.edge.records.v1';
+let edgeState=null,edgeRecords={};
+try{const saved=JSON.parse(localStorage.getItem(edgeRecordKey)||'{}');if(saved&&typeof saved==='object')edgeRecords=saved}catch{}
+function edgeAdjacent(a,b){return Math.abs(Math.floor(a/5)-Math.floor(b/5))+Math.abs(a%5-b%5)===1}
+function edgeCanMove(i){
+ const g=edgeState;if(!g||g.result||i<0||i>=25||!edgeAdjacent(g.pos,i)||g.remaining[i]===0)return false;
+ return i!==edgeExit||g.collected.length===3;
+}
+function edgeAvailable(){return Array.from({length:25},(_,i)=>i).filter(edgeCanMove)}
+function startEdge(id){
+ const puzzle=edgePuzzles[id];edgeState={id,pos:edgeStart,remaining:puzzle.tiles.slice(),collected:[],moves:0,result:null};
+ edgeView.scrollTop=0;renderEdge();
+}
+function edgeMove(i){
+ const g=edgeState;if(!edgeCanMove(i))return;
+ g.remaining[g.pos]--;g.pos=i;g.moves++;
+ if(edgePuzzles[g.id].stars.includes(i)&&!g.collected.includes(i))g.collected.push(i);
+ if(i===edgeExit&&g.collected.length===3){
+   g.result='won';const best=edgeRecords[g.id];if(!Number.isInteger(best)||g.moves<best){
+    edgeRecords[g.id]=g.moves;try{localStorage.setItem(edgeRecordKey,JSON.stringify(edgeRecords))}catch{}
+   }
+ }else if(!edgeAvailable().length)g.result='lost';
+ renderEdge();
+}
+function renderEdge(){
+ const g=edgeState,p=edgePuzzles[g.id],board=byId('edge-board');
+ byId('edge-stars').textContent=g.collected.length;byId('edge-moves').textContent=g.moves;
+ const record=edgeRecords[g.id];byId('edge-best').textContent=Number.isInteger(record)?record:'–';
+ board.replaceChildren();
+ for(let i=0;i<25;i++){
+   const b=document.createElement('button');b.type='button';
+   const current=i===g.pos,hasStar=p.stars.includes(i)&&!g.collected.includes(i),hole=p.tiles[i]===0,collapsed=!hole&&g.remaining[i]===0,exit=i===edgeExit,can=edgeCanMove(i),remaining=g.remaining[i];
+   b.className='edge-tile '+(hole?'hole':collapsed?'collapsed':'dur-'+remaining)+(exit?' exit'+(g.collected.length===3?' unlocked':''):'')+(current?' current':'')+(can?' can-move':'');
+   b.disabled=!can;
+   let label='행 '+(Math.floor(i/5)+1)+', 열 '+(i%5+1)+', '+(hole?'구멍':collapsed?'무너진 발판':exit?(g.collected.length===3?'열린 출구':'잠긴 출구'):'남은 횟수 '+remaining);
+   if(current)label+=', 현재 위치';if(hasStar)label+=', 별';b.setAttribute('aria-label',label);
+   const icon=document.createElement('span');icon.className='edge-symbol'+(hasStar&&!current?' edge-star':'');icon.textContent=current?(g.result==='won'?'✓':'●'):exit?(g.collected.length===3?'🚪':'🔒'):hasStar?'★':collapsed?'×':'';
+   b.appendChild(icon);
+   if(!hole&&!collapsed&&!exit){const count=document.createElement('span');count.className='edge-num';count.textContent=remaining;b.appendChild(count)}
+   b.addEventListener('click',()=>edgeMove(i));board.appendChild(b);
+ }
+ byId('edge-result').hidden=!g.result;
+ byId('edge-message').textContent=g.result==='won'?'별 3개를 모두 모아 탈출했습니다!':g.result==='lost'?'더 이상 이동할 수 있는 발판이 없습니다.':g.collected.length===3?'출구가 열렸습니다. 탈출하세요!':'노란 테두리 발판으로 이동하세요.';
+ if(g.result){
+  byId('edge-result-title').textContent=g.result==='won'?'탈출 성공!':'길이 막혔어요!';
+  byId('edge-result-desc').textContent=g.result==='won'?('이동 '+g.moves+'회 · 지도 최단 경로 '+p.min+'회'+(g.moves===p.min?' · 최적 경로 달성!':'')):'발판의 남은 횟수를 고려해 같은 지도에 다시 도전해 보세요.';
+ }
+}
+byId('edge-retry').addEventListener('click',()=>{
+ if(edgeState.moves&&!edgeState.result&&!confirm('현재 지도에 다시 도전할까요?'))return;
+ startEdge(edgeState.id);
+});
+byId('edge-next').addEventListener('click',()=>{
+ if(edgeState.moves&&!edgeState.result&&!confirm('현재 도전을 끝내고 새 지도를 시작할까요?'))return;
+ const n=edgePuzzles.length;startEdge((edgeState.id+1+Math.floor(Math.random()*(n-1)))%n);
+});
+byId('edge-help-open').addEventListener('click',()=>{byId('edge-help').hidden=false;byId('edge-help-close').focus()});
+byId('edge-help-close').addEventListener('click',()=>{byId('edge-help').hidden=true;byId('edge-help-open').focus()});
+byId('edge-help').addEventListener('click',e=>{if(e.target===byId('edge-help'))byId('edge-help-close').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('edge-help').hidden)byId('edge-help-close').click()});
 
 const installButton=document.getElementById('install-app');
 let installPrompt=null;
