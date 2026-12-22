@@ -419,6 +419,38 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .butter-cell.selected{outline:2px solid #fff0b8;outline-offset:0;box-shadow:inset 0 0 0 2px #ffe7a2,0 0 8px #f9c86488;z-index:2}
 .butter-preview{display:flex;align-items:center;gap:9px;margin-top:8px;padding:9px 10px;border:1px solid #526680;border-radius:12px;background:#29364e}.butter-preview>div{flex:1;min-width:0}.butter-preview strong{font-size:13px;color:#ffdc93}.butter-preview p{font-size:11px;color:#c6d3e9;margin:4px 0 0;line-height:1.45}.butter-preview .slots-primary{flex:0 0 79px;width:auto;padding:12px 7px}.butter-preview .slots-primary:disabled{opacity:.43}.butter-feedback{min-height:20px;font-size:12px;text-align:center;margin:6px 0;color:#c3eec8;line-height:1.4;font-weight:750}.butter-message{border:1px solid #64758f;border-radius:13px;background:#28344b;padding:15px;text-align:center;margin:8px 0}.butter-message h2{font-size:22px;color:#ffce72;margin:0 0 8px}.butter-message p{font-size:13px;color:#c8d5ec;line-height:1.5}.butter-actions{display:flex;justify-content:center;gap:8px;margin-top:9px}
 @media(max-width:380px){.butter-inner.wide .butter-board{--butter-gap:3px;padding:4px}.butter-inner.wide .butter-cell{border-radius:6px}.butter-inner.wide .butter-dot{width:5px;height:5px}.butter-inner.wide .butter-energy{gap:3px}.butter-inner.wide .butter-star{font-size:10px;right:1px}.butter-inner.wide .butter-wave{font-size:9px;left:1px}}
+.memory-view{flex:1;min-height:0;overflow:auto;padding:14px 12px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 75%)}
+.memory-setup{max-width:490px;margin:auto;background:#20283e;border:1px solid #424c65;border-radius:20px;padding:21px 18px}
+.memory-setup h2{font-size:23px;margin:0 0 7px}.memory-setup>p{color:#c1cee3;font-size:13px;line-height:1.5;margin:6px 0 16px}
+.memory-setup label{display:block;font-size:14px;font-weight:850;margin:17px 0 8px}
+.memory-setup .slots-choice{padding:10px 5px;font-size:13px;min-width:0}
+.memory-count-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.memory-setup .slots-ghost{margin-top:8px;width:100%}.memory-note{min-height:20px}
+.memory-inner{max-width:760px;margin:auto}
+.memory-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.memory-scores.single{grid-template-columns:1fr}
+.memory-player.p0,.memory-card.p0,.memory-turn.p0{--mc:#73d2f5;--mf:#21485c}
+.memory-player.p1,.memory-card.p1,.memory-turn.p1{--mc:#f3a6e0;--mf:#54304c}
+.memory-player.p2,.memory-card.p2,.memory-turn.p2{--mc:#89debd;--mf:#275145}
+.memory-player.p3,.memory-card.p3,.memory-turn.p3{--mc:#c4a4ff;--mf:#43345f}
+.memory-player{background:var(--mf);border:1px solid var(--mc);border-radius:12px;padding:7px 10px;min-width:0;opacity:.82}
+.memory-player.active{box-shadow:inset 0 0 0 1px var(--mc);opacity:1}
+.memory-player span,.memory-player strong,.memory-player small{display:block}.memory-player span{color:var(--mc);font-size:12px;font-weight:800}.memory-player strong{font-size:22px;color:var(--mc);font-variant-numeric:tabular-nums}.memory-player small{font-size:11px;color:#d5dcea}
+.memory-turn{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #596681;background:#20283e;padding:9px 10px;border-radius:12px}
+.memory-turn strong{font-size:16px;color:var(--mc,#ffce72)}.memory-turn span{font-size:12px;color:#d7e0ee;white-space:nowrap}
+.memory-feedback{font-weight:700;color:#c6d4e9;font-size:12px;text-align:center;min-height:20px;margin:7px 0}
+.memory-board{display:grid;grid-template-columns:repeat(var(--memory-cols,4),minmax(0,1fr));gap:6px;padding:7px;background:#172035;border:1px solid #536580;border-radius:15px;touch-action:manipulation;max-width:660px;margin:auto}
+.memory-card{aspect-ratio:1;min-width:0;padding:2px;display:grid;place-items:center;position:relative;border-radius:9px;border:1.5px solid #7591ba;background:linear-gradient(145deg,#384f75,#25364f);box-shadow:0 2px 0 #111b2d;cursor:pointer;color:#b0c9e9;touch-action:manipulation;overflow:hidden}
+.memory-card .memory-face{font-size:clamp(23px,7vw,44px);line-height:1}
+.memory-card.covered .memory-face{font-size:clamp(18px,5vw,32px);font-weight:900;color:#a9c3e5}
+.memory-card.revealed{background:#e2e9f2;border-color:#fff;color:#273448;box-shadow:inset 0 0 0 2px #bac8db}
+.memory-card.matched{background:var(--mf);border-color:var(--mc);box-shadow:inset 0 0 0 1px var(--mc);cursor:default}
+.memory-card.matched .memory-owner{position:absolute;top:2px;right:3px;line-height:1;font-size:clamp(7px,2vw,11px);color:var(--mc);font-weight:850}
+.memory-card:disabled{cursor:default}.memory-card:not(:disabled):active{transform:scale(.96)}.memory-card:focus-visible{outline:3px solid #ffce72;outline-offset:1px}
+.memory-board.dense{gap:3px;padding:5px}.memory-board.dense .memory-card{border-radius:5px}.memory-board.dense .memory-face{font-size:clamp(16px,4.8vw,31px)}
+.memory-result{border:1px solid #65718e;background:#242e45;border-radius:14px;text-align:center;padding:16px;margin:12px auto;max-width:490px}.memory-result h2{font-size:22px;color:#ffce72;margin:0 0 8px}.memory-result p{font-size:13px;line-height:1.5;color:#dce4f2;margin:0 0 14px}
+@media(min-width:550px){.memory-board{grid-template-columns:repeat(var(--memory-cols-wide,4),minmax(0,1fr))}.memory-scores{grid-template-columns:repeat(var(--memory-players,2),minmax(0,1fr))}.memory-scores.single{grid-template-columns:1fr}.memory-board.dense{gap:5px}}
+@media(max-width:360px){.memory-view{padding-inline:8px}.memory-board{gap:4px;padding:5px}.memory-board.dense{gap:2px;padding:4px}.memory-player{padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -434,13 +466,14 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game ready" id="open-color-chain"><span class="glyph" aria-hidden="true">🟣</span><span class="tag">PLAY</span><span class="player-tag">1인</span><span><span class="game-title">색깔 연쇄</span><span class="game-desc" style="display:block">같은 색을 이어 연쇄 제거</span></span></button>
 <button type="button" class="game ready" id="open-cube-puzzle"><span class="glyph" aria-hidden="true">🧊</span><span class="tag">PLAY</span><span class="player-tag">1인</span><span><span class="game-title">3×3 큐브</span><span class="game-desc" style="display:block">큐브를 돌려 색깔 맞추기</span></span></button>
 <button type="button" class="game ready" id="open-butter"><span class="glyph" aria-hidden="true">💥</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">연쇄 폭발</span><span class="game-desc" style="display:block">연쇄 폭발로 다이아몬드 채굴</span></span></button>
+<button type="button" class="game ready" id="open-memory"><span class="glyph" aria-hidden="true">🃏</span><span class="tag">PLAY</span><span class="player-tag">1~4인</span><span><span class="game-title">메모리 게임</span><span class="game-desc" style="display:block">같은 그림의 카드 짝 맞추기</span></span></button>
 <button type="button" class="game tbd" id="open-dilemma" disabled><span class="glyph" aria-hidden="true">🤝</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">죄수의 딜레마</span><span class="game-desc" style="display:block">협력할 것인가, 배신할 것인가</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
-</div><footer class="release-version">Ver 0.1.142</footer></main>
-<section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong><div class="stage-actions"><div class="stage-action-group" id="stage-actions-cup" hidden><button id="cup-toolbar-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="cup-toolbar-help" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-slots" hidden><button id="slots-reset" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="slots-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-edge" hidden><button id="edge-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="edge-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-treasure" hidden><button id="treasure-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="treasure-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-gomoku" hidden><button id="gomoku-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="gomoku-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-balance" hidden><button id="balance-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="balance-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-drop" hidden><button id="drop-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="drop-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-cube" hidden><button id="cube-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="cube-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-chain" hidden><button id="chain-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="chain-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-butter" hidden><button id="butter-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="butter-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div></div></header><iframe id="cup-frame" title="컵 게임"></iframe>
+</div><footer class="release-version">Ver 0.1.143</footer></main>
+<section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong><div class="stage-actions"><div class="stage-action-group" id="stage-actions-cup" hidden><button id="cup-toolbar-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="cup-toolbar-help" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-slots" hidden><button id="slots-reset" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="slots-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-edge" hidden><button id="edge-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="edge-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-treasure" hidden><button id="treasure-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="treasure-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-gomoku" hidden><button id="gomoku-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="gomoku-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-balance" hidden><button id="balance-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="balance-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-drop" hidden><button id="drop-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="drop-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-cube" hidden><button id="cube-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="cube-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-chain" hidden><button id="chain-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="chain-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-butter" hidden><button id="butter-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="butter-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-memory" hidden><button id="memory-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="memory-help-open" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div></div></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
 <section class="slots-setup" id="slots-setup">
@@ -705,6 +738,34 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div class="slots-help" id="butter-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="butter-help-title"><h2 id="butter-help-title">연쇄 폭발 · 게임방법</h2><ol><li>각 칸에는 다이너마이트 3개가 있습니다. 불붙은 심지의 수가 에너지입니다. 일반 암석 칸을 한 번 충전하면 심지 하나에 불이 붙고, 모두 점화되면 폭발합니다. 다이아몬드가 박힌 광석은 주변의 연쇄 폭발로만 채굴할 수 있습니다.</li><li>폭발한 칸은 사라지며 상하좌우의 남은 칸에 에너지 1개를 전달합니다. 에너지가 3개가 된 칸은 다음 연쇄에서 폭발합니다. 여러 폭발이 한 칸에 겹치면 에너지가 합쳐집니다.</li><li>일반 칸을 한 번 누르면 선택되고, 같은 칸을 다시 누르면 심지 하나에 불이 붙습니다. 다른 칸을 누르면 이전 선택은 취소되고 새 칸이 선택됩니다. 예상 범위나 점수는 공개되지 않으니 주변 심지를 보고 판단하세요.</li><li>일반 칸은 1점, 다이아몬드는 10점입니다. 연쇄가 한 단계 깊어질 때마다 폭발한 칸 하나당 가산점이 1점씩 증가합니다. 일반 암석은 1차 1점, 2차 2점, 3차 3점… 다이아몬드는 1차 10점, 2차 11점, 3차 12점… 입니다. 폭발한 각 칸에 획득 점수가 표시됩니다.</li><li>1인 도전은 제한된 충전 횟수 안에 모든 다이아몬드를 캐면 성공입니다. AI·2인 대결은 같은 게임판에서 번갈아 충전하며 총점이 높은 사람이 이깁니다. 총점이 같으면 무승부입니다. 플레이어마다 고유 색이 있으며 폭발한 칸은 해당 플레이어의 색과 테두리로 남습니다. 같은 충전에서 시작된 연쇄는 하나의 연결된 테두리로 묶입니다. 같은 플레이어라도 별도의 연쇄는 각각 구분됩니다. 각 칸의 연쇄 단계와 얻은 점수를 확인할 수 있습니다. 주황색 테두리는 직전에 충전한 칸입니다. 남은 칸의 에너지는 다음 차례에도 유지됩니다.</li><li>1인 도전은 모든 다이아몬드를 캐면 성공합니다. 대결은 다이아몬드를 모두 캔 뒤에도 남은 일반 칸을 폭발시켜 역전할 수 있습니다. 충전 가능한 칸이 없거나 충전 횟수를 다 쓰면 종료됩니다. 시간제한은 없습니다.</li></ol><button id="butter-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
+<div id="memory-view" class="memory-view" hidden>
+ <section id="memory-setup" class="memory-setup">
+  <h2>메모리 게임</h2><p>카드를 두 장씩 뒤집어 같은 그림의 짝을 찾으세요.</p>
+  <label id="memory-player-label">참여 인원</label>
+  <div id="memory-player-options" class="slots-options" role="group" aria-labelledby="memory-player-label">
+   <button class="slots-choice" type="button" data-players="1" aria-pressed="true">1인</button><button class="slots-choice" type="button" data-players="2" aria-pressed="false">2인</button><button class="slots-choice" type="button" data-players="3" aria-pressed="false">3인</button><button class="slots-choice" type="button" data-players="4" aria-pressed="false">4인</button>
+  </div>
+  <label id="memory-count-label">카드 개수</label>
+  <div id="memory-count-options" class="slots-options memory-count-options" role="group" aria-labelledby="memory-count-label">
+   <button class="slots-choice" type="button" data-count="8" aria-pressed="false">8장</button><button class="slots-choice" type="button" data-count="12" aria-pressed="false">12장</button><button class="slots-choice" type="button" data-count="16" aria-pressed="true">16장</button><button class="slots-choice" type="button" data-count="24" aria-pressed="false">24장</button><button class="slots-choice" type="button" data-count="36" aria-pressed="false">36장</button><button class="slots-choice" type="button" data-count="48" aria-pressed="false">48장</button><button class="slots-choice" type="button" data-count="64" aria-pressed="false">64장</button>
+  </div>
+  <p id="memory-setup-desc" class="memory-note"></p>
+  <button id="memory-start" class="slots-primary" type="button">게임 시작</button>
+  <button id="memory-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button>
+ </section>
+ <div id="memory-play" class="memory-inner" hidden>
+  <div id="memory-scores" class="memory-scores"></div>
+  <div class="memory-turn" id="memory-turn-box"><strong id="memory-turn"></strong><span id="memory-progress"></span></div>
+  <p id="memory-feedback" class="memory-feedback" role="status" aria-live="polite">카드를 두 장 선택하세요.</p>
+  <div id="memory-board" class="memory-board" role="group" aria-label="메모리 카드"></div>
+  <section id="memory-result" class="memory-result" hidden>
+   <h2 id="memory-result-title"></h2><p id="memory-result-desc"></p>
+   <button id="memory-again" class="slots-primary" type="button">다시 하기</button>
+  </section>
+ </div>
+ <div class="slots-help" id="memory-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="memory-help-title"><h2 id="memory-help-title">메모리 게임 · 게임방법</h2><ol><li>카드를 한 장씩 두 장 선택하세요. 같은 그림이면 짝이 완성되어 공개된 상태로 남습니다.</li><li>다른 그림이면 잠시 후 다시 가려집니다. 이미 맞춘 카드와 선택한 첫 번째 카드는 다시 선택할 수 없습니다.</li><li>1인 도전은 모든 짝을 찾는 것이 목표입니다. 시도 횟수가 적을수록 좋은 기록입니다. 한 번의 시도는 카드 두 장을 뒤집는 것입니다.</li><li>2~4인 대결은 짝을 맞춘 사람이 한 번 더 진행합니다. 실패하면 다음 사람에게 차례가 넘어갑니다. 카드에 표시된 색은 짝을 맞춘 사람의 색입니다.</li><li>모든 짝을 찾으면 종료됩니다. 가장 많은 짝을 맞춘 사람이 이기고, 같은 점수면 공동 우승입니다.</li></ol><button id="memory-help-close" class="slots-primary" type="button">확인</button></section></div>
+</div>
+
 </section>
 <script>
 "use strict";
@@ -721,13 +782,14 @@ const dropPlay=byId('open-block-drop'),dropView=byId('drop-view');
 const cubePlay=byId('open-cube-puzzle'),cubeView=byId('cube-view');
 const chainPlay=byId('open-color-chain'),chainView=byId('chain-view');
 const butterPlay=byId('open-butter'),butterView=byId('butter-view');
+const memoryPlay=byId('open-memory'),memoryView=byId('memory-view');
 let activeGame=null,initialized=false;
 function enterGame(game){
  activeGame=game;home.hidden=true;stage.hidden=false;
- frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';cubeView.hidden=game!=='cube';chainView.hidden=game!=='chain';butterView.hidden=game!=='butter';
- const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':game==='cube'?'3×3 큐브':game==='chain'?'색깔 연쇄':game==='butter'?'연쇄 폭발':'균형의 법칙';
+ frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';cubeView.hidden=game!=='cube';chainView.hidden=game!=='chain';butterView.hidden=game!=='butter';memoryView.hidden=game!=='memory';
+ const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':game==='cube'?'3×3 큐브':game==='chain'?'색깔 연쇄':game==='butter'?'연쇄 폭발':game==='memory'?'메모리 게임':'균형의 법칙';
  stageTitle.textContent=title;document.title=title+' | Mini Games';
- for(const key of ['cup','slots','edge','treasure','gomoku','balance','drop','cube','chain','butter'])byId('stage-actions-'+key).hidden=key!==game;
+ for(const key of ['cup','slots','edge','treasure','gomoku','balance','drop','cube','chain','butter','memory'])byId('stage-actions-'+key).hidden=key!==game;
  if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
  if(game==='slots'&&!slotState)openSlotsSetup();
  if(game==='edge'&&!edgeState)openEdgeSetup();
@@ -738,6 +800,7 @@ function enterGame(game){
  if(game==='cube'){if(!cubeState)openCubeSetup();else renderCube();}
  if(game==='chain'&&!chainState)openChainSetup();
  if(game==='butter'&&!butterState)openButterSetup();
+ if(game==='memory'){if(!memoryState)openMemorySetup();else {renderMemory();memorySchedule()}}
  back.focus();
 }
 byId('cup-toolbar-settings').addEventListener('click',()=>{const doc=frame.contentDocument;if(doc?.getElementById('setup')?.classList.contains('hidden'))doc.getElementById('restart')?.click()});
@@ -752,6 +815,7 @@ dropPlay.addEventListener('click',()=>enterGame('drop'));
 cubePlay.addEventListener('click',()=>enterGame('cube'));
 chainPlay.addEventListener('click',()=>enterGame('chain'));
 butterPlay.addEventListener('click',()=>enterGame('butter'));
+memoryPlay.addEventListener('click',()=>enterGame('memory'));
 back.addEventListener('click',()=>{
  if(activeGame==='gomoku')cancelGomokuAI();
  if(activeGame==='balance'){balanceHelpResume=false;pauseBalance();byId('balance-help').hidden=true;}
@@ -759,8 +823,9 @@ back.addEventListener('click',()=>{
  if(activeGame==='cube'){cubeHelpResume=false;pauseCube();byId('cube-help').hidden=true;}
  if(activeGame==='chain'){chainHelpResume=false;pauseChain();byId('chain-help').hidden=true;}
  if(activeGame==='butter'){butterHelpResume=false;pauseButter();byId('butter-help').hidden=true;}
+ if(activeGame==='memory'){memoryStopTimer();byId('memory-help').hidden=true;}
  stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;byId('treasure-help').hidden=true;byId('gomoku-help').hidden=true;byId('balance-help').hidden=true;
- document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:activeGame==='cube'?cubePlay:activeGame==='chain'?chainPlay:activeGame==='butter'?butterPlay:play).focus();
+ document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:activeGame==='cube'?cubePlay:activeGame==='chain'?chainPlay:activeGame==='butter'?butterPlay:activeGame==='memory'?memoryPlay:play).focus();
 });
 const slotKey='miniGames.slots.best.v1';
 let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
@@ -2174,6 +2239,90 @@ function openButterHelp(id){butterHelpTrigger=byId(id);butterHelpResume=!!butter
 function closeButterHelp(){byId('butter-help').hidden=true;butterHelpTrigger?.focus();if(butterHelpResume)resumeButter();butterHelpResume=false}
 byId('butter-setup-help').addEventListener('click',()=>openButterHelp('butter-setup-help'));byId('butter-help-open').addEventListener('click',()=>openButterHelp('butter-help-open'));byId('butter-help-close').addEventListener('click',closeButterHelp);byId('butter-help').addEventListener('click',e=>{if(e.target===byId('butter-help'))closeButterHelp()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('butter-help').hidden)closeButterHelp()});document.addEventListener('visibilitychange',()=>{if(document.hidden){butterHelpResume=false;pauseButter()}});window.addEventListener('blur',()=>{butterHelpResume=false;pauseButter()});
+
+// Memory game: paired cards, individual or local pass-and-play.
+const memorySizes={8:[4,4],12:[4,4],16:[4,4],24:[4,6],36:[6,6],48:[6,8],64:[8,8]};
+const memorySymbols=[['🍎','사과'],['🍌','바나나'],['🍇','포도'],['🍉','수박'],['🍓','딸기'],['🍍','파인애플'],['🍒','체리'],['🍋','레몬'],['🐶','강아지'],['🐱','고양이'],['🐼','판다'],['🐸','개구리'],['🦊','여우'],['🐵','원숭이'],['🐙','문어'],['🦋','나비'],['🌻','해바라기'],['🌵','선인장'],['🌈','무지개'],['🌙','달'],['☀️','태양'],['⛄','눈사람'],['🎈','풍선'],['🎁','선물'],['🚗','자동차'],['🚀','로켓'],['🚲','자전거'],['⚓','닻'],['🎸','기타'],['🎺','트럼펫'],['🏀','농구공'],['🧲','자석']];
+const memoryKey='minigames-memory-v1';
+let memoryState=null,memorySettings={players:1,count:16},memoryTimer=0,memoryRecords={};
+try{memoryRecords=JSON.parse(localStorage.getItem(memoryKey)||'{}')||{}}catch{}
+function memoryShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function memoryDeck(count){const symbols=memoryShuffle(Array.from({length:memorySymbols.length},(_,i)=>i)).slice(0,count/2);return memoryShuffle(symbols.flatMap(i=>[i,i]))}
+function memoryName(i,g=memoryState){return g.players.length===1?'나':'PLAYER '+(i+1)}
+function memorySyncSettings(){
+ for(const key of ['players','count'])for(const b of byId('memory-'+key.replace('players','player')+'-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset[key])===memorySettings[key]));
+ const {count,players}=memorySettings,record=memoryRecords[count];
+ byId('memory-setup-desc').textContent=count/2+'쌍 · '+(players===1?(record?'최고 기록 '+record+'회':'적은 시도로 모든 짝 찾기'):'짝을 맞추면 한 번 더 진행')
+}
+function memoryStopTimer(){if(memoryTimer)clearTimeout(memoryTimer);memoryTimer=0}
+function memoryUsable(){return activeGame==='memory'&&!stage.hidden&&!document.hidden&&!byId('memory-play').hidden&&byId('memory-help').hidden}
+function memorySchedule(){
+ memoryStopTimer();if(memoryState?.phase==='mismatch'&&memoryUsable())memoryTimer=setTimeout(memoryResolveMismatch,1000)
+}
+function openMemorySetup(){
+ memoryStopTimer();if(memoryState)memorySettings={players:memoryState.players.length,count:memoryState.cards.length};
+ memorySyncSettings();byId('memory-setup').hidden=false;byId('memory-play').hidden=true;byId('memory-cancel').hidden=!memoryState;memoryView.scrollTop=0
+}
+function showMemoryPlay(){byId('memory-setup').hidden=true;byId('memory-play').hidden=false;memoryView.scrollTop=0;renderMemory();memorySchedule()}
+function startMemory(config=memorySettings,deck=null){
+ memoryStopTimer();const players=[1,2,3,4].includes(config.players)?config.players:1,count=memorySizes[config.count]?Number(config.count):16;memorySettings={players,count};
+ memoryState={players:Array.from({length:players},()=>({pairs:0,attempts:0})),cards:(deck||memoryDeck(count)).map(symbol=>({symbol,owner:null})),current:0,open:[],phase:'pick',remaining:count/2,feedback:'카드를 두 장 선택하세요.',winners:[],newRecord:false};
+ showMemoryPlay()
+}
+function memoryFinish(){
+ const g=memoryState;memoryStopTimer();g.phase='finished';const max=Math.max(...g.players.map(p=>p.pairs));g.winners=g.players.map((p,i)=>p.pairs===max?i:-1).filter(i=>i>=0);
+ if(g.players.length===1){const n=g.cards.length,attempts=g.players[0].attempts;if(!memoryRecords[n]||attempts<memoryRecords[n]){memoryRecords[n]=attempts;g.newRecord=true;try{localStorage.setItem(memoryKey,JSON.stringify(memoryRecords))}catch{}}}
+ g.feedback='모든 짝을 찾았습니다!';renderMemory()
+}
+function memorySelect(i){
+ const g=memoryState,c=g?.cards[i];if(!g||!memoryUsable()||g.phase!=='pick'||!c||c.owner!==null||g.open.includes(i))return false;
+ g.open.push(i);
+ if(g.open.length===1){g.feedback='짝이 될 카드를 찾아보세요.';renderMemory();return true}
+ const [a,b]=g.open,p=g.players[g.current];p.attempts++;
+ if(g.cards[a].symbol===g.cards[b].symbol){
+  g.cards[a].owner=g.cards[b].owner=g.current;p.pairs++;g.remaining--;g.open=[];
+  if(!g.remaining){memoryFinish();return true}
+  g.feedback=g.players.length===1?'짝을 찾았습니다!':'짝을 찾았습니다! 한 번 더.';renderMemory()
+ }else{g.phase='mismatch';g.feedback='다른 그림입니다.';renderMemory();memorySchedule()}
+ return true
+}
+function memoryResolveMismatch(){
+ memoryTimer=0;const g=memoryState;if(!g||g.phase!=='mismatch'||!memoryUsable())return;
+ g.open=[];g.current=(g.current+1)%g.players.length;g.phase='pick';g.feedback='카드를 두 장 선택하세요.';renderMemory()
+}
+function memoryEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function renderMemory(){
+ const g=memoryState;if(!g)return;
+ const panel=byId('memory-scores');panel.className='memory-scores'+(g.players.length===1?' single':'');panel.style.setProperty('--memory-players',g.players.length);panel.replaceChildren();
+ g.players.forEach((p,i)=>{const e=memoryEl('div','memory-player p'+i+(g.current===i&&g.phase!=='finished'?' active':''));e.append(memoryEl('span','',memoryName(i,g)),memoryEl('strong','',p.pairs+'쌍'),memoryEl('small','',p.attempts+'회 시도'));panel.append(e)});
+ byId('memory-turn-box').className='memory-turn p'+g.current;byId('memory-turn').textContent=g.phase==='finished'?'게임 종료':g.players.length===1?'짝을 찾아보세요':'▶ '+memoryName(g.current,g)+' 차례';
+ byId('memory-progress').textContent=(g.cards.length/2-g.remaining)+' / '+g.cards.length/2+'쌍';byId('memory-feedback').textContent=g.feedback;
+ const board=byId('memory-board'),[cols,wide]=memorySizes[g.cards.length];board.className='memory-board'+(g.cards.length>=36?' dense':'');board.style.setProperty('--memory-cols',cols);board.style.setProperty('--memory-cols-wide',wide);board.replaceChildren();
+ g.cards.forEach((c,i)=>{
+  const matched=c.owner!==null,open=g.open.includes(i),faceUp=matched||open;
+  const b=memoryEl('button','memory-card '+(matched?'matched p'+c.owner:open?'revealed':'covered'));b.type='button';b.disabled=g.phase!=='pick'||matched||open;
+  b.setAttribute('aria-label',(i+1)+'번 카드'+(faceUp?', '+memorySymbols[c.symbol][1]+(matched?', '+memoryName(c.owner,g)+' 획득':''):', 뒤집지 않음'));
+  b.append(memoryEl('span','memory-face',faceUp?memorySymbols[c.symbol][0]:'?'));if(matched&&g.players.length>1)b.append(memoryEl('span','memory-owner','P'+(c.owner+1)));
+  b.addEventListener('click',()=>memorySelect(i));board.append(b)
+ });
+ byId('memory-result').hidden=g.phase!=='finished';
+ if(g.phase==='finished'){
+  const solo=g.players.length===1;
+  byId('memory-result-title').textContent=solo?(g.newRecord?'최고 기록 달성!':'모든 짝 찾기 성공!'):g.winners.length>1?'공동 우승!':memoryName(g.winners[0],g)+' 승리!';
+  byId('memory-result-desc').textContent=solo?'총 '+g.players[0].attempts+'회 시도 · 최고 '+memoryRecords[g.cards.length]+'회':g.players.map((p,i)=>memoryName(i,g)+' '+p.pairs+'쌍').join(' · ')
+ }
+}
+for(const key of ['players','count'])byId('memory-'+key.replace('players','player')+'-options').addEventListener('click',e=>{const b=e.target.closest('button[data-'+key+']');if(b){memorySettings[key]=Number(b.dataset[key]);memorySyncSettings()}});
+byId('memory-start').addEventListener('click',()=>{if(memoryState&&memoryState.phase!=='finished'&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;startMemory()});
+byId('memory-cancel').addEventListener('click',showMemoryPlay);
+byId('memory-settings').addEventListener('click',()=>{if(byId('memory-setup').hidden)openMemorySetup()});
+byId('memory-again').addEventListener('click',()=>startMemory({players:memoryState.players.length,count:memoryState.cards.length}));
+function closeMemoryHelp(){byId('memory-help').hidden=true;byId('memory-help-open').focus();memorySchedule()}
+byId('memory-help-open').addEventListener('click',()=>{memoryStopTimer();byId('memory-help').hidden=false;byId('memory-help-close').focus()});
+byId('memory-help-close').addEventListener('click',closeMemoryHelp);
+byId('memory-help').addEventListener('click',e=>{if(e.target===byId('memory-help'))closeMemoryHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('memory-help').hidden)closeMemoryHelp()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)memoryStopTimer();else memorySchedule()});
 
 const installButton=document.getElementById('install-app');
 let installPrompt=null;
