@@ -308,6 +308,10 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .drop-overlay{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111a2be8;padding:14px;text-align:center;border-radius:7px}.drop-overlay h2{color:#ffce72;font-size:23px;margin:0 0 7px}.drop-overlay p{font-size:13px;color:#c7d7eb;line-height:1.5;margin:0 0 12px}.drop-overlay .slots-primary{max-width:190px;padding:10px 8px}
 .drop-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:9px 0 2px;touch-action:none}.drop-controls button{min-width:0;height:61px;background:#303d59;border:1px solid #6a7c99;border-radius:11px;color:#eef4ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;cursor:pointer;user-select:none}.drop-controls button b{font-size:25px;line-height:1}.drop-controls button small{font-size:10px;font-weight:700}.drop-controls button[data-action="hard"]{background:#ffce72;border-color:#ffda94;color:#292333}.drop-controls button:active:not(:disabled){transform:translateY(2px);filter:brightness(1.2)}.drop-controls button:disabled{opacity:.45}
 @media(min-width:600px){.drop-inner{max-width:475px}.drop-side{flex-basis:93px;padding:9px 6px}.drop-board-wrap{width:min(calc(100% - 101px),calc((100dvh - 223px) * var(--drop-ratio)),var(--drop-max))}.drop-preview-cell{width:16px;height:16px}.drop-preview{min-height:61px}.drop-controls button{height:68px}}
+.cube-view{flex:1;min-height:0;overflow:auto;padding:10px 10px max(18px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#29334f,#111522 75%)}.cube-setup{max-width:480px;margin:auto;padding:22px 18px;border-radius:20px;background:#20283e;border:1px solid #424c65}.cube-setup h2{font-size:25px;margin:0 0 10px}.cube-setup p{color:#becbe1;font-size:14px;line-height:1.6}.cube-setup>label:not(.cube-check){display:block;font-weight:850;font-size:14px;margin:18px 0 8px}.cube-setup .slots-choice{padding:11px 3px;font-size:13px}.cube-setup .slots-primary{margin-top:15px}.cube-setup>.slots-ghost{width:100%;margin-top:8px}.cube-check{display:flex;align-items:center;gap:7px;color:#dce7f9;font-size:13px;font-weight:750;cursor:pointer}.cube-check input{width:19px;height:19px;accent-color:#ffce72;margin:0}.cube-setup .cube-check{margin-top:18px}
+.cube-inner{max-width:650px;margin:auto;user-select:none;-webkit-user-select:none}.cube-stats{display:flex;align-items:center;gap:6px;margin-bottom:7px}.cube-stats>div{flex:1;min-width:0;padding:7px 9px;background:#202b40;border:1px solid #475872;border-radius:10px}.cube-stats>div span{font-size:10px;color:#bbc8df;display:block}.cube-stats strong{display:block;color:#ffce72;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.cube-stats .slots-ghost{font-size:11px;padding:8px 7px}.cube-scene{position:relative;isolation:isolate;border:1px solid #526581;border-radius:16px;background:radial-gradient(ellipse at 50% 38%,#43536e,#18263c 83%);overflow:hidden}.cube-scene canvas{display:block;width:100%;height:clamp(210px,65vw,350px);touch-action:none;cursor:grab}.cube-scene canvas:active{cursor:grabbing}.cube-view-btn{position:absolute;bottom:8px;right:8px;background:#27374f;border:1px solid #63758e;color:#e8eefb;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:750;touch-action:manipulation}.cube-overlay{position:absolute;inset:0;background:#111b2cea;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;z-index:2}.cube-overlay h2{font-size:25px;color:#ffce72;margin:0 0 8px}.cube-overlay p{font-size:13px;color:#d5dff3;margin:0 0 12px}.cube-overlay button{max-width:210px}
+.cube-choose{display:flex;align-items:center;justify-content:space-between;color:#c2d0e5;font-size:12px;font-weight:750;margin:9px 0 6px}.cube-choose span:last-child{color:#ffce72;font-size:14px}.cube-faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cube-face{border:1px solid #526580;background:#25344c;color:#dce6f4;border-radius:8px;padding:5px 2px;min-width:0;cursor:pointer;touch-action:manipulation}.cube-face.selected{border:2px solid #ffdb89;padding:4px 1px;background:#3c4055}.cube-face.hint:not(.selected){border-color:#a7e0b8;box-shadow:inset 0 0 0 1px #a7e0b8}.cube-face span{font-size:10px;font-weight:800;white-space:nowrap;display:block}.cube-net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:1px;aspect-ratio:1;max-width:36px;margin:3px auto 0;background:#111923;padding:1px;border-radius:3px}.cube-net i{border-radius:1px;min-width:0;min-height:0}.cube-turn-controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:8px 0}.cube-turn-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;border:1px solid #607392;border-radius:10px;background:#303d57;color:#edf3ff;cursor:pointer;touch-action:manipulation}.cube-turn-controls button:nth-child(-n+2){background:#ffce72;color:#292333;border-color:#ffda94}.cube-turn-controls b{font-size:24px;line-height:1}.cube-turn-controls span{font-size:10px;font-weight:850}.cube-turn-controls button:disabled{opacity:.42}.cube-guide-switch{display:flex;align-items:center;gap:6px;margin:7px 0}.cube-guide-switch .cube-check{flex:1;font-size:12px}.cube-guide-switch .slots-ghost{font-size:11px;padding:7px 9px}.cube-guide-panel{display:flex;align-items:center;gap:9px;padding:11px;background:#263c3d;border:1px solid #729e86;border-radius:12px;margin:7px 0}.cube-guide-panel>div:first-child{flex:1;min-width:0}.cube-guide-panel strong{font-size:15px;color:#c4efca}.cube-guide-panel p{font-size:11px;line-height:1.45;color:#c4d9dc;margin:4px 0 0}.cube-guide-actions{display:flex;flex-direction:column;gap:4px;flex:0 0 77px}.cube-guide-actions .slots-primary,.cube-guide-actions .slots-ghost{font-size:11px;padding:7px 3px;white-space:nowrap}.cube-face:disabled{opacity:.65}
+@media(min-width:600px){.cube-scene canvas{height:350px}.cube-net{max-width:49px}.cube-face span{font-size:12px}.cube-turn-controls button{height:62px}}
 </style>
 </head>
 <body>
@@ -321,13 +325,13 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
 <button type="button" class="game ready" id="open-block-drop"><span class="glyph" aria-hidden="true">🧩</span><span class="tag">PLAY</span><span><span class="game-title">블록 낙하</span><span class="game-desc" style="display:block">떨어지는 블록으로 줄 완성</span></span></button>
 <button type="button" class="game tbd" id="open-color-chain" disabled><span class="glyph" aria-hidden="true">🟣</span><span class="tag">TBD</span><span><span class="game-title">색깔 연쇄</span><span class="game-desc" style="display:block">같은 색을 이어 연쇄 제거</span></span></button>
-<button type="button" class="game tbd" id="open-cube-puzzle" disabled><span class="glyph" aria-hidden="true">🧊</span><span class="tag">TBD</span><span><span class="game-title">3×3 큐브</span><span class="game-desc" style="display:block">큐브를 돌려 색깔 맞추기</span></span></button>
+<button type="button" class="game ready" id="open-cube-puzzle"><span class="glyph" aria-hidden="true">🧊</span><span class="tag">PLAY</span><span><span class="game-title">3×3 큐브</span><span class="game-desc" style="display:block">큐브를 돌려 색깔 맞추기</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">💥</span><span class="tag">TBD</span><span><span class="game-title">나비효과</span><span class="game-desc" style="display:block">연쇄반응 만들기</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
-</div><footer class="release-version">Ver 0.1.118</footer></main>
+</div><footer class="release-version">Ver 0.1.119</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -523,6 +527,31 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div class="slots-help" id="drop-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="drop-help-title"><h2 id="drop-help-title">블록 낙하 · 게임방법</h2><ol><li>기본 12×22 또는 폴드용 18×24칸의 게임판에 4칸짜리 7종의 블록이 하나씩 떨어집니다. 다음 블록 3개를 미리 볼 수 있습니다.</li><li>왼쪽·오른쪽으로 이동하거나 회전시킵니다. 아래 버튼으로 한 칸 내려가며, 낙하 버튼은 가장 아래 위치까지 즉시 떨어뜨립니다. 게임 화면의 그림자 체크박스로 착지 위치 표시를 켜거나 끌 수 있습니다.</li><li>빈칸 없이 가로줄을 채우면 그 줄이 제거됩니다. 한 번에 여러 줄을 지우면 더 높은 점수를 얻으며, 8줄마다 속도가 빨라집니다.</li><li>블록이 위까지 쌓여 다음 블록이 들어올 수 없으면 게임 종료입니다.</li><li>PC에서는 방향키와 스페이스바로 조작할 수 있습니다. 일시정지나 화면 밖으로 이동하면 게임이 멈춥니다.</li></ol><button id="drop-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
+<div id="cube-view" class="cube-view" hidden>
+<section id="cube-setup" class="cube-setup">
+ <h2>3×3 큐브</h2><p>큐브를 돌려 여섯 면의 색을 맞추세요. 처음이라면 짧게 섞고 가이드와 함께 연습해 보세요.</p>
+ <label id="cube-scramble-label">섞는 횟수</label>
+ <div id="cube-scramble-options" class="slots-options" role="group" aria-labelledby="cube-scramble-label"><button data-amount="3" class="slots-choice" type="button" aria-pressed="false">3회</button><button data-amount="8" class="slots-choice" type="button" aria-pressed="true">8회</button><button data-amount="20" class="slots-choice" type="button" aria-pressed="false">20회</button><button data-amount="30" class="slots-choice" type="button" aria-pressed="false">30회</button></div>
+ <label class="cube-check"><input id="cube-guide-setup" type="checkbox" checked>초보자 보조 가이드</label>
+ <button id="cube-start" class="slots-primary" type="button">게임 시작</button><button id="cube-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button><button id="cube-setup-help" class="slots-ghost" type="button">? 게임방법</button>
+</section>
+<div id="cube-play" class="cube-inner" hidden>
+ <div class="cube-stats"><div><span>이동 횟수</span><strong id="cube-moves">0</strong></div><div><span>시간</span><strong id="cube-time">0:00</strong></div><div><span>같은 면 색</span><strong id="cube-progress">0/54</strong></div><button id="cube-pause" class="slots-ghost" type="button">Ⅱ 정지</button></div>
+ <div class="cube-scene"><canvas id="cube-canvas" aria-label="3D 큐브. 드래그하여 관찰 방향을 바꾸고 면을 터치해 선택하세요."></canvas><button id="cube-reset-view" class="cube-view-btn" type="button">시점 초기화</button><div class="cube-overlay" id="cube-overlay" hidden><h2 id="cube-overlay-title"></h2><p id="cube-overlay-desc"></p><button id="cube-overlay-action" class="slots-primary" type="button">계속하기</button></div></div>
+ <div class="cube-choose"><span>돌릴 면 선택</span><span id="cube-selection">앞 F</span></div>
+ <div id="cube-faces" class="cube-faces" role="group" aria-label="돌릴 면 선택"></div>
+ <div class="cube-turn-controls"><button id="cube-ccw" type="button"><b>↺</b><span>반시계</span></button><button id="cube-cw" type="button"><b>↻</b><span>시계</span></button><button id="cube-face-view" type="button"><b>◎</b><span>선택 면 보기</span></button><button id="cube-undo" type="button"><b>↶</b><span>되돌리기</span></button></div>
+ <div class="cube-guide-switch"><label class="cube-check"><input id="cube-guide" type="checkbox" checked>보조 가이드</label><button id="cube-help-open" class="slots-ghost" type="button">? 방법</button><button id="cube-settings" class="slots-ghost" type="button">설정</button></div>
+ <section id="cube-guide-panel" class="cube-guide-panel" hidden><div><strong id="cube-guide-move"></strong><p id="cube-guide-desc"></p></div><div class="cube-guide-actions"><button id="cube-guide-view" class="slots-ghost" type="button">면 보기</button><button id="cube-guide-apply" class="slots-primary" type="button">힌트 실행</button></div></section>
+</div>
+<div class="slots-help" id="cube-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="cube-help-title"><h2 id="cube-help-title">3×3 큐브 · 게임방법</h2><ol>
+<li>큐브를 드래그하면 전체를 돌려 관찰할 수 있습니다. 큐브의 보이는 면을 터치하거나 아래 색상 표에서 여섯 면 중 하나를 선택하세요.</li>
+<li>시계·반시계 버튼을 누르면 선택한 면과 연결된 층 전체가 90도 회전합니다. 방향은 그 면을 정면에서 바라보는 기준입니다. 선택 면 보기를 눌러 확인하세요.</li>
+<li>보조 가이드는 섞은 기록과 이후 회전 기록을 이용해 완성으로 되돌아가는 다음 한 수를 알려줍니다. 최단 풀이 공식은 아닙니다. 직접 회전하거나 힌트 실행을 누를 수 있습니다.</li>
+<li>처음에는 3회 섞기로 시작해 가이드와 실제 색상 이동을 비교해 보세요. 혼자 풀고 싶으면 게임 화면에서 가이드를 끄세요.</li>
+<li>각 면의 가운데 색을 기준으로 모든 색을 모으면 완성입니다. 시간제한은 없습니다. 일시정지나 앱을 벗어나면 시간 측정이 멈춥니다.</li></ol><button id="cube-help-close" class="slots-primary" type="button">확인</button></section></div>
+</div>
+
 </section>
 <script>
 "use strict";
@@ -536,11 +565,12 @@ const treasurePlay=byId('open-treasure'),treasureView=byId('treasure-view');
 const gomokuPlay=byId('open-gomoku'),gomokuView=byId('gomoku-view');
 const balancePlay=byId('open-balance'),balanceView=byId('balance-view');
 const dropPlay=byId('open-block-drop'),dropView=byId('drop-view');
+const cubePlay=byId('open-cube-puzzle'),cubeView=byId('cube-view');
 let activeGame=null,initialized=false;
 function enterGame(game){
  activeGame=game;home.hidden=true;stage.hidden=false;
- frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';
- const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':'균형의 법칙';
+ frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';cubeView.hidden=game!=='cube';
+ const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':game==='cube'?'3×3 큐브':'균형의 법칙';
  stageTitle.textContent=title;document.title=title+' | Mini Games';
  if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
  if(game==='slots'&&!slotState)openSlotsSetup();
@@ -549,6 +579,7 @@ function enterGame(game){
  if(game==='gomoku'){if(!gomokuState)openGomokuSetup();else queueGomokuAI();}
  if(game==='balance'&&!balanceState)openBalanceSetup();
  if(game==='drop'&&!dropState)openDropSetup();
+ if(game==='cube'){if(!cubeState)openCubeSetup();else renderCube();}
  back.focus();
 }
 play.addEventListener('click',()=>enterGame('cup'));
@@ -558,12 +589,14 @@ treasurePlay.addEventListener('click',()=>enterGame('treasure'));
 gomokuPlay.addEventListener('click',()=>enterGame('gomoku'));
 balancePlay.addEventListener('click',()=>enterGame('balance'));
 dropPlay.addEventListener('click',()=>enterGame('drop'));
+cubePlay.addEventListener('click',()=>enterGame('cube'));
 back.addEventListener('click',()=>{
  if(activeGame==='gomoku')cancelGomokuAI();
  if(activeGame==='balance'){balanceHelpResume=false;pauseBalance();byId('balance-help').hidden=true;}
  if(activeGame==='drop'){dropHelpResume=false;pauseDrop();byId('drop-help').hidden=true;}
+ if(activeGame==='cube'){cubeHelpResume=false;pauseCube();byId('cube-help').hidden=true;}
  stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;byId('treasure-help').hidden=true;byId('gomoku-help').hidden=true;byId('balance-help').hidden=true;
- document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:play).focus();
+ document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:activeGame==='cube'?cubePlay:play).focus();
 });
 const slotKey='miniGames.slots.best.v1';
 let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
@@ -1439,6 +1472,160 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){dropHelpResume=false;pauseDrop()}});
 window.addEventListener('blur',()=>{dropHelpResume=false;pauseDrop()});
+
+// Logical cube: every sticker has an integer cubie position and an outward normal.
+const cubeFaces={
+ F:{name:'앞',axis:2,sign:1,n:[0,0,1],u:[1,0,0],v:[0,1,0],color:'#2eaa88'},
+ R:{name:'오른쪽',axis:0,sign:1,n:[1,0,0],u:[0,0,-1],v:[0,1,0],color:'#e35f62'},
+ U:{name:'위',axis:1,sign:1,n:[0,1,0],u:[1,0,0],v:[0,0,-1],color:'#f7f3df'},
+ B:{name:'뒤',axis:2,sign:-1,n:[0,0,-1],u:[-1,0,0],v:[0,1,0],color:'#4e8cd8'},
+ L:{name:'왼쪽',axis:0,sign:-1,n:[-1,0,0],u:[0,0,1],v:[0,1,0],color:'#f2a04f'},
+ D:{name:'아래',axis:1,sign:-1,n:[0,-1,0],u:[1,0,0],v:[0,0,1],color:'#f0ce51'}
+};
+const cubeFaceKeys=['F','R','U','B','L','D'];
+const cubeDot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cubeAdd=(a,b)=>a.map((v,i)=>v+b[i]);
+const cubeScale=(a,k)=>a.map(v=>v*k);
+const cubeEq=(a,b)=>a.every((x,i)=>x===b[i]);
+function cubeRotateVec(v,axis,angle){
+ const [x,y,z]=v,c=Math.cos(angle),s=Math.sin(angle);
+ if(axis===0)return [x,y*c-z*s,y*s+z*c];
+ if(axis===1)return [x*c+z*s,y,-x*s+z*c];
+ return [x*c-y*s,x*s+y*c,z];
+}
+function cubeSolvedStickers(){
+ const list=[];
+ for(const key of cubeFaceKeys){const f=cubeFaces[key];for(let row=0;row<3;row++)for(let col=0;col<3;col++){
+  const p=cubeAdd(f.n,cubeAdd(cubeScale(f.u,col-1),cubeScale(f.v,1-row)));
+  list.push({p,n:f.n.slice(),color:key})
+ }}return list;
+}
+function cubeTurnStickers(stickers,face,dir){
+ const f=cubeFaces[face],angle=-dir*f.sign*Math.PI/2;
+ return stickers.map(s=>s.p[f.axis]===f.sign?{p:cubeRotateVec(s.p,f.axis,angle).map(Math.round),n:cubeRotateVec(s.n,f.axis,angle).map(Math.round),color:s.color}:s);
+}
+function cubeStickerFace(sticker){return cubeFaceKeys.find(k=>cubeEq(sticker.n,cubeFaces[k].n))}
+function cubeProgress(stickers){return stickers.filter(s=>cubeStickerFace(s)===s.color).length}
+function cubeIsSolved(stickers){return cubeProgress(stickers)===54}
+function cubeFaceGrid(stickers,key){
+ const f=cubeFaces[key],out=Array(9).fill(key);
+ for(const s of stickers)if(cubeEq(s.n,f.n)){const col=cubeDot(s.p,f.u)+1,row=1-cubeDot(s.p,f.v);out[row*3+col]=s.color}return out
+}
+// Reduce consecutive rotations of a face; the inverse of this route always solves an internally generated cube.
+function cubePushRoute(route,face,dir){
+ let turns=dir;while(route.length&&route[route.length-1].face===face)turns+=route.pop().dir;
+ turns=((turns%4)+4)%4;if(turns===1)route.push({face,dir:1});else if(turns===2)route.push({face,dir:1},{face,dir:1});else if(turns===3)route.push({face,dir:-1});
+}
+function cubeInverseHint(g){const last=g.route.at(-1);return last?{face:last.face,dir:-last.dir}:null}
+function cubeScramble(amount){
+ let stickers=cubeSolvedStickers(),route=[];
+ do{stickers=cubeSolvedStickers();route=[];let axis=-1;
+  for(let i=0;i<amount;i++){const available=cubeFaceKeys.filter(k=>cubeFaces[k].axis!==axis),face=available[Math.floor(Math.random()*available.length)],dir=Math.random()<.5?1:-1;axis=cubeFaces[face].axis;stickers=cubeTurnStickers(stickers,face,dir);cubePushRoute(route,face,dir)}
+ }while(cubeIsSolved(stickers));return {stickers,route}
+}
+let cubeState=null,cubeAmount=8,cubeShowGuide=true,cubeClock=0,cubeAnimation=null,cubeAnimFrame=0,cubeCamera={yaw:.58,pitch:.43},cubeHitPolys=[],cubePointer=null,cubeHelpResume=false,cubeHelpTrigger=null;
+try{cubeShowGuide=localStorage.getItem('minigames-cube-guide')!=='off'}catch{}
+function cubeSetGuide(value){cubeShowGuide=!!value;try{localStorage.setItem('minigames-cube-guide',cubeShowGuide?'on':'off')}catch{}byId('cube-guide').checked=cubeShowGuide;byId('cube-guide-setup').checked=cubeShowGuide;if(cubeState)renderCube()}
+function cubeTime(g=cubeState){return g.elapsed+(g.since?Date.now()-g.since:0)}
+function cubeTimeText(ms){const sec=Math.floor(ms/1000);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function cubeUpdateClock(){if(cubeState)byId('cube-time').textContent=cubeTimeText(cubeTime())}
+function cubeStopClock(){if(cubeClock)clearInterval(cubeClock);cubeClock=0;if(cubeState?.since){cubeState.elapsed+=Date.now()-cubeState.since;cubeState.since=0}cubeUpdateClock()}
+function cubeStartClock(){cubeStopClock();if(cubeState&&!cubeState.paused&&!cubeState.finished){cubeState.since=Date.now();cubeClock=setInterval(cubeUpdateClock,250)}}
+function cubeStopAnimation(){if(cubeAnimFrame)cancelAnimationFrame(cubeAnimFrame);cubeAnimFrame=0;cubeAnimation=null}
+function pauseCube(){const g=cubeState;if(!g||g.paused||g.finished)return;g.paused=true;cubeStopClock();cubeStopAnimation();cubePointer=null;renderCube()}
+function resumeCube(){const g=cubeState;if(!g||!g.paused||g.finished||activeGame!=='cube'||stage.hidden||document.hidden||byId('cube-play').hidden||!byId('cube-help').hidden)return;g.paused=false;cubeStartClock();renderCube()}
+function cubeSyncSetup(){for(const b of byId('cube-scramble-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.amount)===cubeAmount));byId('cube-guide-setup').checked=cubeShowGuide}
+function openCubeSetup(){pauseCube();if(cubeState)cubeAmount=cubeState.amount;cubeSyncSetup();byId('cube-setup').hidden=false;byId('cube-play').hidden=true;cubeView.scrollTop=0;byId('cube-cancel').hidden=!cubeState}
+function showCubePlay(){byId('cube-setup').hidden=true;byId('cube-play').hidden=false;cubeView.scrollTop=0}
+function startCube(amount=cubeAmount){
+ if(![3,8,20,30].includes(Number(amount)))amount=8;cubeAmount=Number(amount);cubeStopClock();cubeStopAnimation();const shuffled=cubeScramble(cubeAmount);
+ cubeState={...shuffled,amount:cubeAmount,moves:0,userTurns:[],selected:'F',elapsed:0,since:0,paused:false,finished:false};cubeCamera={yaw:.58,pitch:.43};cubePointer=null;showCubePlay();cubeStartClock();renderCube()
+}
+function cubeCanTurn(){const g=cubeState;return !!g&&!g.finished&&!g.paused&&!cubeAnimation&&activeGame==='cube'&&!stage.hidden&&!byId('cube-play').hidden}
+function cubeAnimate(from,face,dir){cubeStopAnimation();cubeAnimation={from,face,dir,start:null};cubeAnimFrame=requestAnimationFrame(cubeAnimationTick)}
+function cubeAnimationTick(now){cubeAnimFrame=0;if(!cubeAnimation)return;if(cubeAnimation.start===null)cubeAnimation.start=now;const t=Math.min(1,(now-cubeAnimation.start)/190);if(t>=1){cubeAnimation=null;renderCube();return}drawCube(1-Math.pow(1-t,3));cubeAnimFrame=requestAnimationFrame(cubeAnimationTick)}
+function cubeMove(face,dir,undo=false){
+ const g=cubeState;if(!cubeCanTurn()||!cubeFaces[face]||![-1,1].includes(dir))return false;
+ const from=g.stickers;g.stickers=cubeTurnStickers(from,face,dir);cubePushRoute(g.route,face,dir);g.selected=face;
+ if(undo){g.userTurns.pop();g.moves=Math.max(0,g.moves-1)}else{g.userTurns.push({face,dir});g.moves++}
+ if(cubeIsSolved(g.stickers)){g.finished=true;g.route=[];cubeStopClock();renderCube()}else{cubeAnimate(from,face,dir);renderCube()}
+ return true
+}
+function cubeUndo(){const g=cubeState,last=g?.userTurns.at(-1);if(last)cubeMove(last.face,-last.dir,true)}
+function cubeSelectFace(face,view=false){const g=cubeState;if(!g||!cubeFaces[face]||g.paused||g.finished||cubeAnimation)return;g.selected=face;if(view)cubeLookAt(face);renderCube()}
+function cubeLookAt(face){
+ const views={F:[0,.14],R:[Math.PI/2,.14],B:[Math.PI,.14],L:[-Math.PI/2,.14],U:[.45,1.38],D:[.45,-1.38]};const [yaw,pitch]=views[face];cubeCamera={yaw,pitch}
+}
+function cubeCameraBasis(){const {yaw,pitch}=cubeCamera,sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);return {forward:[sy*cp,sp,cy*cp],right:[cy,0,-sy],up:[-sy*sp,cp,-cy*sp]}}
+function cubePolygon(center,u,v,r){return [[-r,-r],[r,-r],[r,r],[-r,r]].map(([x,y])=>cubeAdd(center,cubeAdd(cubeScale(u,x),cubeScale(v,y))))}
+function cubePath(ctx,points){ctx.beginPath();ctx.moveTo(...points[0]);for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);ctx.closePath()}
+function drawCube(animT=0){
+ const g=cubeState,canvas=byId('cube-canvas');if(!g||typeof canvas.getContext!=='function')return;
+ const rect=canvas.getBoundingClientRect();if(rect.width<2||rect.height<2)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1),w=rect.width,h=rect.height,px=Math.round(w*dpr),py=Math.round(h*dpr);if(canvas.width!==px||canvas.height!==py){canvas.width=px;canvas.height=py}
+ const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const {forward,right,up}=cubeCameraBasis(),scale=Math.min(w,h)/4.85;
+ const project=v=>[w/2+cubeDot(v,right)*scale,h/2-cubeDot(v,up)*scale];
+ const items=[],animation=cubeAnimation,stickers=animation?animation.from:g.stickers;
+ for(const sticker of stickers){
+  const face=cubeStickerFace(sticker),f=cubeFaces[face],rot=animation&&sticker.p[cubeFaces[animation.face].axis]===cubeFaces[animation.face].sign;
+  const transform=v=>rot?cubeRotateVec(v,cubeFaces[animation.face].axis,-animation.dir*cubeFaces[animation.face].sign*Math.PI/2*animT):v;
+  const normal=transform(sticker.n);if(cubeDot(normal,forward)<=.01)continue;
+  const center=cubeAdd(sticker.p,cubeScale(sticker.n,.505));
+  const outer=cubePolygon(center,f.u,f.v,.496).map(transform),inner=cubePolygon(center,f.u,f.v,.407).map(transform);
+  items.push({depth:cubeDot(transform(center),forward),outer:outer.map(project),inner:inner.map(project),center:project(transform(center)),normal,face,color:sticker.color,isCenter:cubeEq(sticker.p,sticker.n)})
+ }
+ items.sort((a,b)=>a.depth-b.depth);cubeHitPolys=[];
+ const hint=cubeShowGuide&&!g.finished?cubeInverseHint(g):null;
+ for(const tile of items){
+  cubePath(ctx,tile.outer);ctx.fillStyle='#162033';ctx.fill();ctx.strokeStyle='#0b1320';ctx.lineWidth=1.1;ctx.stroke();
+  cubePath(ctx,tile.inner);ctx.fillStyle=cubeFaces[tile.color].color;ctx.fill();ctx.lineWidth=tile.face===g.selected?1.8:1;ctx.strokeStyle=tile.face===g.selected?'#ffe29b':'#00000022';ctx.stroke();
+  if(tile.isCenter&&!animation){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+Math.max(10,scale*.2)+'px system-ui';ctx.fillStyle=['U','D','L'].includes(tile.color)?'#33333c':'#fff';ctx.fillText(tile.face,tile.center[0],tile.center[1]);if(hint&&hint.face===tile.face){ctx.strokeStyle='#caffd1';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(tile.center[0],tile.center[1],Math.max(8,scale*.24),0,Math.PI*2);ctx.stroke()}}
+  if(!animation)cubeHitPolys.push({face:tile.face,poly:tile.outer})
+ }
+}
+function cubeInside(x,y,points){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [xi,yi]=points[i],[xj,yj]=points[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside}return inside}
+function cubePointerDown(e){
+ if(!cubeState||cubeState.paused||cubeState.finished||cubeAnimation||e.button!==undefined&&e.button!==0)return;
+ e.preventDefault();const canvas=byId('cube-canvas');canvas.setPointerCapture?.(e.pointerId);cubePointer={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false}
+}
+function cubePointerMove(e){
+ const p=cubePointer;if(!p||p.id!==e.pointerId)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.hypot(e.clientX-p.startX,e.clientY-p.startY)>5)p.moved=true;
+ if(p.moved){cubeCamera.yaw-=dx*.012;cubeCamera.pitch=Math.max(-1.48,Math.min(1.48,cubeCamera.pitch+dy*.012));drawCube()}p.x=e.clientX;p.y=e.clientY;
+}
+function cubePointerUp(e){
+ const p=cubePointer;if(!p||p.id!==e.pointerId)return;cubePointer=null;if(p.moved)return;const rect=byId('cube-canvas').getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+ const hit=cubeHitPolys.slice().reverse().find(item=>cubeInside(x,y,item.poly));if(hit)cubeSelectFace(hit.face)
+}
+function cubeEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function renderCube(){
+ const g=cubeState;if(!g)return;const hint=cubeShowGuide&&!g.finished?cubeInverseHint(g):null,can=cubeCanTurn();
+ byId('cube-moves').textContent=g.moves;byId('cube-progress').textContent=cubeProgress(g.stickers)+'/54';cubeUpdateClock();byId('cube-selection').textContent=cubeFaces[g.selected].name+' '+g.selected;
+ byId('cube-pause').disabled=g.finished;byId('cube-pause').textContent=g.paused?'▶ 계속':'Ⅱ 정지';byId('cube-overlay').hidden=!g.paused&&!g.finished;byId('cube-overlay-title').textContent=g.finished?'큐브 완성!':'일시정지';byId('cube-overlay-desc').textContent=g.finished?g.moves+'회 이동 · '+cubeTimeText(cubeTime()):'';byId('cube-overlay-action').textContent=g.finished?'다시 섞기':'계속하기';
+ const root=byId('cube-faces');root.replaceChildren();
+ for(const face of cubeFaceKeys){const f=cubeFaces[face],b=cubeEl('button','cube-face'+(face===g.selected?' selected':'')+(hint&&hint.face===face?' hint':''));b.type='button';b.disabled=!can;b.setAttribute('aria-pressed',String(face===g.selected));b.setAttribute('aria-label',f.name+' '+face+' 면 선택');b.append(cubeEl('span','',f.name+' '+face));const net=cubeEl('div','cube-net');for(const color of cubeFaceGrid(g.stickers,face)){const cell=cubeEl('i');cell.style.background=cubeFaces[color].color;net.append(cell)}b.append(net);b.addEventListener('click',()=>cubeSelectFace(face));root.append(b)}
+ for(const id of ['cube-cw','cube-ccw','cube-face-view'])byId(id).disabled=!can;byId('cube-undo').disabled=!can||!g.userTurns.length;
+ byId('cube-guide').checked=cubeShowGuide;byId('cube-guide-panel').hidden=!hint;
+ if(hint){byId('cube-guide-move').textContent=cubeFaces[hint.face].name+' '+hint.face+' · '+(hint.dir===1?'↻ 시계':'↺ 반시계')+' 90°';byId('cube-guide-desc').textContent='기록 기반 되돌리기 · 남은 안내 '+g.route.length+'수';byId('cube-guide-view').disabled=!can;byId('cube-guide-apply').disabled=!can}
+ if(!cubeAnimation)drawCube()
+}
+byId('cube-scramble-options').addEventListener('click',e=>{const b=e.target.closest('button[data-amount]');if(b){cubeAmount=Number(b.dataset.amount);cubeSyncSetup()}});
+byId('cube-guide-setup').addEventListener('change',e=>cubeSetGuide(e.target.checked));byId('cube-guide').addEventListener('change',e=>cubeSetGuide(e.target.checked));
+byId('cube-start').addEventListener('click',()=>{if(cubeState&&!cubeState.finished&&cubeState.moves&&!confirm('현재 큐브를 종료하고 다시 섞을까요?'))return;startCube()});
+byId('cube-cancel').addEventListener('click',()=>{showCubePlay();renderCube()});
+byId('cube-settings').addEventListener('click',openCubeSetup);byId('cube-pause').addEventListener('click',()=>cubeState?.paused?resumeCube():pauseCube());byId('cube-overlay-action').addEventListener('click',()=>cubeState?.finished?startCube(cubeState.amount):resumeCube());
+byId('cube-cw').addEventListener('click',()=>cubeMove(cubeState.selected,1));byId('cube-ccw').addEventListener('click',()=>cubeMove(cubeState.selected,-1));byId('cube-undo').addEventListener('click',cubeUndo);
+byId('cube-face-view').addEventListener('click',()=>cubeSelectFace(cubeState.selected,true));byId('cube-reset-view').addEventListener('click',()=>{cubeCamera={yaw:.58,pitch:.43};drawCube()});
+byId('cube-guide-view').addEventListener('click',()=>{const h=cubeInverseHint(cubeState);if(h)cubeSelectFace(h.face,true)});
+byId('cube-guide-apply').addEventListener('click',()=>{const h=cubeInverseHint(cubeState);if(h){cubeLookAt(h.face);cubeMove(h.face,h.dir)}});
+byId('cube-canvas').addEventListener('pointerdown',cubePointerDown);byId('cube-canvas').addEventListener('pointermove',cubePointerMove);byId('cube-canvas').addEventListener('pointerup',cubePointerUp);byId('cube-canvas').addEventListener('pointercancel',()=>{cubePointer=null});byId('cube-canvas').addEventListener('lostpointercapture',()=>{cubePointer=null});
+function openCubeHelp(id){cubeHelpTrigger=byId(id);cubeHelpResume=!!cubeState&&!cubeState.finished&&!cubeState.paused;pauseCube();byId('cube-help').hidden=false;byId('cube-help-close').focus()}
+function closeCubeHelp(){byId('cube-help').hidden=true;cubeHelpTrigger?.focus();if(cubeHelpResume)resumeCube();cubeHelpResume=false}
+byId('cube-setup-help').addEventListener('click',()=>openCubeHelp('cube-setup-help'));byId('cube-help-open').addEventListener('click',()=>openCubeHelp('cube-help-open'));byId('cube-help-close').addEventListener('click',closeCubeHelp);byId('cube-help').addEventListener('click',e=>{if(e.target===byId('cube-help'))closeCubeHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('cube-help').hidden)closeCubeHelp()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cubeHelpResume=false;pauseCube()}});
+window.addEventListener('blur',()=>{cubeHelpResume=false;pauseCube()});window.addEventListener('resize',()=>{if(activeGame==='cube'&&!stage.hidden)drawCube()});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(activeGame==='cube'&&!stage.hidden)drawCube()}).observe(byId('cube-canvas'));
 
 const installButton=document.getElementById('install-app');
 let installPrompt=null;
