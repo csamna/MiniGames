@@ -320,6 +320,17 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .butter-view{flex:1;min-height:0;overflow:auto;padding:10px 10px max(18px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#30364c,#111522 75%)}.butter-setup{max-width:470px;margin:auto;padding:21px 17px;border:1px solid #424c65;border-radius:20px;background:#20283e}.butter-setup h2{font-size:25px;margin:0 0 10px}.butter-setup p{font-size:13px;color:#c5d1e5;line-height:1.6}.butter-setup label{display:block;color:#e2eaf9;font-size:14px;font-weight:850;margin:16px 0 8px}.butter-setup .slots-primary{margin-top:8px}.butter-setup>.slots-ghost{width:100%;margin-top:8px}
 .butter-inner{max-width:480px;margin:auto}.butter-inner.wide{max-width:620px}.butter-scores{display:flex;gap:7px;margin-bottom:8px}.butter-score{flex:1;min-width:0;padding:8px 10px;background:#202b40;border:1px solid #4a5c77;border-radius:11px}.butter-score.active{border-color:#ffce72;background:#33364a}.butter-score span{font-size:11px;color:#bdcbe2;display:block}.butter-score strong{font-size:23px;color:#ffce72;display:block;font-variant-numeric:tabular-nums}.butter-score small{font-size:11px;color:#bbcbe6}.butter-turn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;background:#29364e;border:1px solid #526781;border-radius:12px}.butter-turn strong{font-size:18px;color:#ffce72;display:block}.butter-turn span{font-size:11px;color:#c1cee4;display:block;margin-top:2px}.butter-turn button{font-size:11px;padding:8px 9px;flex:none}
 .butter-legend{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:10px;color:#c4d1e4;margin:8px 2px 5px}.butter-legend>span:first-child{display:flex;align-items:center;gap:3px}.butter-legend>span:last-child{color:#ffce72;white-space:nowrap}.butter-board{display:grid;grid-template-columns:repeat(var(--butter-size,6),minmax(0,1fr));gap:5px;padding:6px;border-radius:13px;background:#192338;border:1px solid #536982;width:100%;aspect-ratio:1}.butter-cell{position:relative;min-width:0;min-height:0;display:grid;place-items:center;border:1px solid #496287;background:#293956;color:#c8d8ef;border-radius:10px;touch-action:manipulation;padding:1px;font:inherit;cursor:pointer}.butter-cell.charge1{background:#325363;border-color:#67979b}.butter-cell.charge2{background:#3b6260;border-color:#91d3b5;box-shadow:inset 0 0 13px #9beec138}.butter-cell.star-locked{border:2px solid #edc471;box-shadow:inset 0 0 10px #e5b66030}.butter-cell.empty{background:#131d2d;border-color:#28374b;cursor:default}.butter-cell:disabled{cursor:default}.butter-cell.preview{border:2px solid #ffce72;background:#514b3b;color:#ffe199}.butter-cell.selected{outline:2px solid #fff0b8;outline-offset:1px;background:#765c34}.butter-cell.burst{background:#ffcc73;color:#44301f;animation:butterFlash .3s ease-out;border-color:#ffe7b0;font-size:clamp(16px,5vw,26px);font-weight:950;box-shadow:0 0 16px #ffcf7290}@keyframes butterFlash{0%{transform:scale(.9);filter:brightness(1.7)}100%{transform:scale(1);filter:brightness(1)}}.butter-energy{display:grid;gap:5px;align-items:center;justify-content:center;grid-template-columns:repeat(2,1fr)}.butter-dot{display:block;width:clamp(6px,2.1vw,11px);height:clamp(6px,2.1vw,11px);border-radius:50%;background:#111e30;border:1px solid #69829c}.butter-dot.lit{background:#b5f0cd;border-color:#d9ffe6;box-shadow:0 0 6px #a7f5cd70}.butter-cell .butter-star{position:absolute;right:3px;top:2px;color:#ffdc83;font-size:clamp(12px,3.3vw,19px);line-height:1}.butter-cell .butter-wave{position:absolute;left:3px;top:2px;color:#fff0b8;font-size:10px;font-weight:900}.butter-cell .butter-empty{font-size:12px;color:#53647d}.butter-cell:focus-visible{outline:2px solid #ffe7a2;outline-offset:1px}
+#butter-size-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
+.butter-last-move{font-size:11px;color:#ffad58;margin:4px 2px 6px}
+.butter-cell.last-move{border:2px solid #ff932e;box-shadow:inset 0 0 0 1px #ff932e,0 0 5px #ff932e80;z-index:1}
+.butter-inner.wide.dense{max-width:760px}
+.butter-inner.dense .butter-board{gap:2px;padding:4px}
+.butter-inner.dense .butter-cell{border-radius:5px}
+.butter-inner.dense .butter-dot{width:clamp(4px,1.4vw,8px);height:clamp(4px,1.4vw,8px)}
+.butter-inner.dense .butter-energy{gap:2px}
+.butter-inner.dense .butter-cell.star-locked .butter-energy{align-self:end;margin-bottom:2px}
+.butter-inner.dense .butter-cell .butter-star{font-size:clamp(9px,2.8vw,15px);left:50%;right:auto;top:1px;transform:translateX(-50%)}
+.butter-inner.dense .butter-cell.burst{font-size:clamp(12px,3.5vw,24px)}
 .butter-preview{display:flex;align-items:center;gap:9px;margin-top:8px;padding:9px 10px;border:1px solid #526680;border-radius:12px;background:#29364e}.butter-preview>div{flex:1;min-width:0}.butter-preview strong{font-size:13px;color:#ffdc93}.butter-preview p{font-size:11px;color:#c6d3e9;margin:4px 0 0;line-height:1.45}.butter-preview .slots-primary{flex:0 0 79px;width:auto;padding:12px 7px}.butter-preview .slots-primary:disabled{opacity:.43}.butter-feedback{min-height:20px;font-size:12px;text-align:center;margin:6px 0;color:#c3eec8;line-height:1.4;font-weight:750}.butter-message{border:1px solid #64758f;border-radius:13px;background:#28344b;padding:15px;text-align:center;margin:8px 0}.butter-message h2{font-size:22px;color:#ffce72;margin:0 0 8px}.butter-message p{font-size:13px;color:#c8d5ec;line-height:1.5}.butter-actions{display:flex;justify-content:center;gap:8px;margin-top:9px}
 @media(max-width:380px){.butter-inner.wide .butter-board{gap:3px;padding:4px}.butter-inner.wide .butter-cell{border-radius:6px}.butter-inner.wide .butter-dot{width:5px;height:5px}.butter-inner.wide .butter-energy{gap:3px}.butter-inner.wide .butter-star{font-size:10px;right:1px}.butter-inner.wide .butter-wave{font-size:9px;left:1px}}
 </style>
@@ -342,7 +353,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
-</div><footer class="release-version">Ver 0.1.131</footer></main>
+</div><footer class="release-version">Ver 0.1.132</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -590,7 +601,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <section id="butter-setup" class="butter-setup">
  <h2>나비효과</h2><p>한 칸을 충전하면 에너지가 쌓이고, 가득 찬 칸이 다시 폭발합니다. 작은 선택으로 별을 모두 찾아 보세요.</p>
  <label id="butter-mode-label">플레이 모드</label><div id="butter-mode-options" class="slots-options" role="group" aria-labelledby="butter-mode-label"><button class="slots-choice" data-mode="solo" aria-pressed="true" type="button">1인 도전</button><button class="slots-choice" data-mode="ai" aria-pressed="false" type="button">AI 대결</button><button class="slots-choice" data-mode="versus" aria-pressed="false" type="button">2인 대결</button></div>
- <label id="butter-size-label">게임판 크기</label><div id="butter-size-options" class="slots-options" role="group" aria-labelledby="butter-size-label"><button class="slots-choice" data-size="small" aria-pressed="false" type="button">5×5</button><button class="slots-choice" data-size="normal" aria-pressed="true" type="button">6×6</button><button class="slots-choice" data-size="fold" aria-pressed="false" type="button">8×8</button></div>
+ <label id="butter-size-label">게임판 크기</label><div id="butter-size-options" class="slots-options" role="group" aria-labelledby="butter-size-label"><button class="slots-choice" data-size="small" aria-pressed="false" type="button">5×5</button><button class="slots-choice" data-size="normal" aria-pressed="true" type="button">6×6</button><button class="slots-choice" data-size="fold" aria-pressed="false" type="button">8×8</button><button class="slots-choice" data-size="large" aria-pressed="false" type="button">10×10</button><button class="slots-choice" data-size="huge" aria-pressed="false" type="button">12×12</button></div>
  <p id="butter-mode-desc"></p>
  <button id="butter-start" class="slots-primary" type="button">게임 시작</button><button id="butter-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button><button id="butter-setup-help" class="slots-ghost" type="button">? 게임방법</button>
 </section>
@@ -598,6 +609,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
  <div id="butter-scores" class="butter-scores"></div>
  <div class="butter-turn"><div><strong id="butter-turn"></strong><span id="butter-turn-detail"></span></div><button id="butter-pause" class="slots-ghost" type="button">Ⅱ 정지</button></div>
  <div class="butter-legend"><span><i class="butter-dot lit"></i><i class="butter-dot lit"></i> 에너지 2 · 한 번 더 받으면 폭발</span><span>★ 직접 충전 불가</span></div>
+ <p id="butter-last-move" class="butter-last-move" hidden></p>
  <div id="butter-board" class="butter-board" role="group" aria-label="충전할 칸 선택"></div>
  <div class="butter-preview"><div><strong id="butter-preview-title">충전할 칸을 선택하세요.</strong><p id="butter-preview-detail">별은 주변 연쇄로만 터뜨릴 수 있어요.</p></div><button id="butter-ignite" class="slots-primary" type="button" disabled>충전 +1</button></div>
  <p id="butter-feedback" class="butter-feedback" aria-live="polite"></p>
@@ -605,7 +617,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
  <section id="butter-paused" class="butter-message" hidden><h2>일시정지</h2><button id="butter-resume" class="slots-primary" type="button">계속하기</button></section>
  <div class="butter-actions"><button id="butter-settings" class="slots-ghost" type="button">게임 설정</button><button id="butter-help-open" class="slots-ghost" type="button">? 게임방법</button></div>
 </div>
-<div class="slots-help" id="butter-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="butter-help-title"><h2 id="butter-help-title">나비효과 · 게임방법</h2><ol><li>각 칸에는 에너지가 0~2개 쌓여 있습니다. 별이 없는 칸을 선택하면 에너지가 1개 증가합니다. 에너지가 3개로 가득 차야 폭발합니다. 별이 있는 칸은 직접 충전할 수 없습니다.</li><li>폭발한 칸은 사라지며 상하좌우의 남은 칸에 에너지 1개를 전달합니다. 에너지가 3개가 된 칸은 다음 연쇄에서 폭발합니다. 여러 폭발이 한 칸에 겹치면 에너지가 합쳐집니다.</li><li>칸을 선택한 뒤 충전 버튼을 누르면 에너지가 1개 증가합니다. 예상 범위나 점수는 공개되지 않으니 주변 에너지를 보고 판단하세요.</li><li>첫 번째 연쇄는 칸당 1점, 두 번째 연쇄는 칸당 2점, 세 번째 연쇄는 칸당 3점처럼 점수가 커집니다. 별이 있는 칸은 연쇄로 폭발하면 별 하나를 획득하고 추가 5점을 얻습니다.</li><li>1인 도전은 제한된 충전 횟수 안에 모든 별을 모으면 성공입니다. AI·2인 대결은 같은 게임판에서 번갈아 충전하며 별을 더 많이 모은 사람이 이깁니다. 별 개수가 같으면 연쇄 점수로 승부를 결정합니다. 남은 칸의 에너지는 다음 차례에도 유지됩니다.</li><li>모든 별을 모았거나 남은 충전 가능한 칸이 없거나 정해진 충전 횟수를 다 쓰면 종료됩니다. 시간제한은 없습니다.</li></ol><button id="butter-help-close" class="slots-primary" type="button">확인</button></section></div>
+<div class="slots-help" id="butter-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="butter-help-title"><h2 id="butter-help-title">나비효과 · 게임방법</h2><ol><li>각 칸에는 에너지가 0~2개 쌓여 있습니다. 별이 없는 칸을 선택하면 에너지가 1개 증가합니다. 에너지가 3개로 가득 차야 폭발합니다. 별이 있는 칸은 직접 충전할 수 없습니다.</li><li>폭발한 칸은 사라지며 상하좌우의 남은 칸에 에너지 1개를 전달합니다. 에너지가 3개가 된 칸은 다음 연쇄에서 폭발합니다. 여러 폭발이 한 칸에 겹치면 에너지가 합쳐집니다.</li><li>칸을 선택한 뒤 충전 버튼을 누르면 에너지가 1개 증가합니다. 예상 범위나 점수는 공개되지 않으니 주변 에너지를 보고 판단하세요.</li><li>일반 칸은 1점, 별은 10점입니다. 연쇄 가산점은 각 단계마다 한 번 추가됩니다. 1차 +0점, 2차 +1점, 3차 +3점, 4차 +6점, 5차 +10점… 깊어질수록 더 큰 보너스를 얻습니다.</li><li>1인 도전은 제한된 충전 횟수 안에 모든 별을 모으면 성공입니다. AI·2인 대결은 같은 게임판에서 번갈아 충전하며 총점이 높은 사람이 이깁니다. 총점이 같으면 무승부입니다. 주황색 테두리는 직전에 충전한 칸입니다. 남은 칸의 에너지는 다음 차례에도 유지됩니다.</li><li>1인 도전은 모든 별을 모으면 성공합니다. 대결은 별을 모두 모은 뒤에도 남은 일반 칸을 폭발시켜 역전할 수 있습니다. 충전 가능한 칸이 없거나 충전 횟수를 다 쓰면 종료됩니다. 시간제한은 없습니다.</li></ol><button id="butter-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
 </section>
@@ -1930,8 +1942,8 @@ document.addEventListener('keydown',e=>{if(activeGame!=='chain'||stage.hidden)re
 document.addEventListener('visibilitychange',()=>{if(document.hidden){chainHelpResume=false;pauseChain()}});window.addEventListener('blur',()=>{chainHelpResume=false;pauseChain()});
 
 // Butterfly effect: incremental charging, simultaneous energy transfer, then successive reaction waves.
-const butterSizes={small:{n:5,solo:8,duel:6,stars:3},normal:{n:6,solo:12,duel:8,stars:4},fold:{n:8,solo:18,duel:10,stars:6}};
-const butterRecordKey='minigames-butterfly-v3';
+const butterSizes={small:{n:5,solo:8,duel:6,stars:3},normal:{n:6,solo:12,duel:8,stars:4},fold:{n:8,solo:18,duel:10,stars:6},large:{n:10,solo:24,duel:14,stars:8},huge:{n:12,solo:30,duel:18,stars:10}};
+const butterRecordKey='minigames-butterfly-v4';
 let butterRecords={};try{butterRecords=JSON.parse(localStorage.getItem(butterRecordKey)||'{}')||{}}catch{}
 let butterState=null,butterSettings={mode:'solo',size:'normal'},butterTimer=0,butterHelpResume=false,butterHelpTrigger=null;
 // Construct a solvable puzzle without exposing its private validation path.
@@ -1962,33 +1974,35 @@ function butterGentleStart(board,n){
  return true
 }
 function butterNewBoard(size){
- const minMoves={small:4,normal:5,fold:7}[size],{n,stars}=butterSizes[size];
+ const minMoves={small:4,normal:5,fold:7,large:9,huge:11}[size],{n,stars}=butterSizes[size];
  for(const sparse of [false,true])for(let i=0;i<24;i++){const puzzle=butterPlantedBoard(size,sparse);if(puzzle&&puzzle.path.length>=minMoves&&butterGentleStart(puzzle.board,n))return puzzle.board}
  // Isolated star/neighbor pairs take two charges each and cannot trigger each other.
- const board=Array.from({length:n*n},()=>({energy:0,star:false})),pairs=[[0,1],[n-1,n-2],[n*(n-1),n*(n-1)+1],[n*n-1,n*n-2],[3,n+3],[n*(n-1)+4,n*(n-2)+4]];
+ const board=Array.from({length:n*n},()=>({energy:0,star:false})),pairs=[];
+ for(let y=0;y<n;y+=3)for(let x=0;x+1<n;x+=3)pairs.push([y*n+x,y*n+x+1]);
+ butterShuffle(pairs);
  for(const [i,j] of pairs.slice(0,stars)){board[i]={star:true,energy:2};board[j].energy=1}
  return board
 }
-function butterPotential(board,n){let value=0;for(let i=0;i<board.length;i++)if(board[i]?.star){value+=board[i].energy*16;for(const j of butterNeighbors(i,n))if(board[j]&&!board[j].star)value+=board[j].energy*2}return value}
+function butterPotential(board,n){let value=0;for(let i=0;i<board.length;i++){const c=board[i];if(!c)continue;if(c.star){value+=c.energy*10;for(const j of butterNeighbors(i,n))if(board[j]&&!board[j].star)value+=board[j].energy*2}else{value+=c.energy*.3;for(const j of butterNeighbors(i,n))if(j>i&&board[j]&&!board[j].star)value+=c.energy*board[j].energy*.5}}return value}
 
 function butterClone(board){return board.map(c=>c?{...c}:null)}
 function butterNeighbors(i,n){const x=i%n,y=Math.floor(i/n),res=[];if(x>0)res.push(i-1);if(x<n-1)res.push(i+1);if(y>0)res.push(i-n);if(y<n-1)res.push(i+n);return res}
 function butterSimulate(board,n,start){
  if(!Number.isInteger(start)||!board[start]||board[start].star)return null;
- const next=butterClone(board),waves=[],order=new Map();next[start].energy++;let wave=next[start].energy>=3?[start]:[],points=0,stars=0,total=0;
+ const next=butterClone(board),waves=[],order=new Map();next[start].energy++;let wave=next[start].energy>=3?[start]:[],points=0,stars=0,total=0,bonusTotal=0;
  while(wave.length){
   const depth=waves.length+1;let starCount=0;for(const i of wave){if(next[i].star)starCount++;next[i]=null;order.set(i,depth)}
   const pulse=new Map();for(const i of wave)for(const j of butterNeighbors(i,n))if(next[j])pulse.set(j,(pulse.get(j)||0)+1);
   const following=[];for(const [j,amount] of pulse){next[j].energy+=amount;if(next[j].energy>=3)following.push(j)}
-  const score=depth*wave.length+starCount*5;points+=score;stars+=starCount;total+=wave.length;waves.push({burst:wave.slice(),board:butterClone(next),score,stars:starCount,depth});
+  const bonus=depth*(depth-1)/2,score=wave.length-starCount+starCount*10+bonus;points+=score;bonusTotal+=bonus;stars+=starCount;total+=wave.length;waves.push({burst:wave.slice(),board:butterClone(next),score,bonus,stars:starCount,depth});
   wave=following;
  }
- return {waves,board:next,points,stars,total,order}
+ return {waves,board:next,points,stars,total,bonus:bonusTotal,order}
 }
 function butterName(i,g=butterState){return g.mode==='solo'?'나':g.mode==='ai'?(i===0?'나':'AI'):'PLAYER '+(i+1)}
 function butterSyncSettings(){
  for(const key of ['mode','size'])for(const b of byId('butter-'+key+'-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[key]===butterSettings[key]));
- const rule=butterSizes[butterSettings.size],best=butterRecords[butterSettings.size];byId('butter-mode-desc').textContent=butterSettings.mode==='solo'?rule.solo+'번 안에 별 '+rule.stars+'개를 모두 모으세요. '+(best?'최고 '+best.stars+'/'+rule.stars+'개':''):'각자 '+rule.duel+'번 충전합니다. 더 많은 별을 획득한 사람이 승리하며, 동점이면 연쇄 점수로 결정합니다.'
+ const rule=butterSizes[butterSettings.size],best=butterRecords[butterSettings.size];byId('butter-mode-desc').textContent=butterSettings.mode==='solo'?rule.solo+'번 안에 별 '+rule.stars+'개를 모두 모으세요. '+(best?'최고 '+best.stars+'/'+rule.stars+'개 · '+best.score+'점':''):'각자 '+rule.duel+'번 충전합니다. 일반 칸 1점, 별 10점, 연쇄 가산점의 총합이 높은 사람이 승리합니다.'
 }
 function butterStopTimer(){if(butterTimer)clearTimeout(butterTimer);butterTimer=0}
 function butterSchedule(){butterStopTimer();const g=butterState;if(!g||g.paused||g.finished)return;if(g.phase==='wave')butterTimer=setTimeout(butterWaveTick,560);else if(g.phase==='ai')butterTimer=setTimeout(butterAITick,650)}
@@ -1998,30 +2012,30 @@ function openButterSetup(){pauseButter();if(butterState)butterSettings={mode:but
 function showButterPlay(){byId('butter-setup').hidden=true;byId('butter-play').hidden=false;butterView.scrollTop=0}
 function startButter(config=butterSettings){
  butterStopTimer();const mode=['solo','ai','versus'].includes(config.mode)?config.mode:'solo',size=butterSizes[config.size]?config.size:'normal',rule=butterSizes[size];butterSettings={mode,size};
- const g=butterState={mode,size,n:rule.n,board:butterNewBoard(size),scores:Array(mode==='solo'?1:2).fill(0),starScores:Array(mode==='solo'?1:2).fill(0),initialStars:rule.stars,initialTurns:mode==='solo'?rule.solo:rule.duel,turns:Array(mode==='solo'?1:2).fill(mode==='solo'?rule.solo:rule.duel),current:0,selected:null,pending:null,waveIndex:0,lastBurst:[],phase:'choose',paused:false,finished:false,winner:null,bestWave:0,bestTotal:0,stars:0,feedback:'별은 직접 충전할 수 없습니다. 주변 칸에 에너지를 쌓으세요.'};showButterPlay();renderButter();
+ const g=butterState={mode,size,n:rule.n,board:butterNewBoard(size),scores:Array(mode==='solo'?1:2).fill(0),starScores:Array(mode==='solo'?1:2).fill(0),initialStars:rule.stars,initialTurns:mode==='solo'?rule.solo:rule.duel,turns:Array(mode==='solo'?1:2).fill(mode==='solo'?rule.solo:rule.duel),current:0,selected:null,lastMove:null,pending:null,waveIndex:0,lastBurst:[],phase:'choose',paused:false,finished:false,winner:null,bestWave:0,bestTotal:0,stars:0,feedback:'별은 직접 충전할 수 없습니다. 주변 칸에 에너지를 쌓으세요.'};showButterPlay();renderButter();
 }
 function butterCanChoose(){const g=butterState;return !!g&&!g.paused&&!g.finished&&g.phase==='choose'&&activeGame==='butter'&&!stage.hidden&&!byId('butter-play').hidden}
 function butterSelect(index){if(!butterCanChoose())return;const g=butterState;if(!g.board[index]||g.board[index].star)return;g.selected=index;renderButter()}
 function butterIgnite(index,ai=false){const g=butterState;if(!g||g.finished||g.paused||!g.board[index]||g.board[index].star||g.turns[g.current]<=0||g.phase!==(ai?'ai':'choose'))return false;
- const p=butterSimulate(g.board,g.n,index);if(!p)return false;g.turns[g.current]--;g.selected=null;g.lastBurst=[];
+ const p=butterSimulate(g.board,g.n,index);if(!p)return false;g.turns[g.current]--;g.selected=null;g.lastMove={index,player:g.current};g.lastBurst=[];
  if(!p.waves.length){g.board=p.board;g.feedback=butterName(g.current,g)+' · 에너지 '+g.board[index].energy+'/3 충전';butterNextTurn();return true}
  g.pending=p;g.waveIndex=0;g.phase='wave';butterWaveTick();return true
 }
 function butterWaveTick(){
  butterTimer=0;const g=butterState;if(!g||g.finished||g.paused||g.phase!=='wave')return;
- const p=g.pending;if(g.waveIndex<p.waves.length){const w=p.waves[g.waveIndex++];g.board=w.board;g.lastBurst=w.burst;g.scores[g.current]+=w.score;g.starScores[g.current]+=w.stars;g.stars+=w.stars;g.feedback=w.depth+'차 연쇄 · '+w.burst.length+'칸'+(w.stars?' · 별 '+w.stars+'개 획득!':'')+' · +'+w.score+'점';renderButter();butterSchedule();return}
- g.lastBurst=[];g.bestWave=Math.max(g.bestWave,p.waves.length);g.bestTotal=Math.max(g.bestTotal,p.total);g.feedback=butterName(g.current,g)+' · '+p.waves.length+'차 연쇄 · '+p.total+'칸 · 별 '+p.stars+'개 · +'+p.points+'점';g.pending=null;butterNextTurn()
+ const p=g.pending;if(g.waveIndex<p.waves.length){const w=p.waves[g.waveIndex++];g.board=w.board;g.lastBurst=w.burst;g.scores[g.current]+=w.score;g.starScores[g.current]+=w.stars;g.stars+=w.stars;g.feedback=w.depth+'차 연쇄 · '+w.burst.length+'칸'+(w.stars?' · 별 '+w.stars+'개 획득!':'')+' · +'+w.score+'점'+(w.bonus?' (연쇄 +'+w.bonus+')':'');renderButter();butterSchedule();return}
+ g.lastBurst=[];g.bestWave=Math.max(g.bestWave,p.waves.length);g.bestTotal=Math.max(g.bestTotal,p.total);g.feedback=butterName(g.current,g)+' · '+p.waves.length+'차 연쇄 · '+p.total+'칸 · 별 '+p.stars+'개 · +'+p.points+'점'+(p.bonus?' (연쇄 +'+p.bonus+')':'');g.pending=null;butterNextTurn()
 }
 function butterFinish(){
  const g=butterState;g.finished=true;g.phase='finished';g.paused=false;g.selected=null;butterStopTimer();
- if(g.mode==='solo'){const record={stars:g.starScores[0],moves:g.initialTurns-g.turns[0]},old=butterRecords[g.size];if(!old||record.stars>old.stars||record.stars===old.stars&&record.moves<old.moves){butterRecords[g.size]=record;try{localStorage.setItem(butterRecordKey,JSON.stringify(butterRecords))}catch{}}}
- else g.winner=g.starScores[0]!==g.starScores[1]?(g.starScores[0]>g.starScores[1]?0:1):g.scores[0]===g.scores[1]?null:g.scores[0]>g.scores[1]?0:1;renderButter()
+ if(g.mode==='solo'){const record={stars:g.starScores[0],score:g.scores[0],moves:g.initialTurns-g.turns[0]},old=butterRecords[g.size];if(!old||record.stars>old.stars||record.stars===old.stars&&(record.score>old.score||record.score===old.score&&record.moves<old.moves)){butterRecords[g.size]=record;try{localStorage.setItem(butterRecordKey,JSON.stringify(butterRecords))}catch{}}}
+ else g.winner=g.scores[0]===g.scores[1]?null:g.scores[0]>g.scores[1]?0:1;renderButter()
 }
-function butterNextTurn(){const g=butterState;if(!butterRemainingStars(g.board)||!butterHasIgnition(g.board)||g.turns.every(n=>n===0)){butterFinish();return}
+function butterNextTurn(){const g=butterState;if((g.mode==='solo'&&!butterRemainingStars(g.board))||!butterHasIgnition(g.board)||g.turns.every(n=>n===0)){butterFinish();return}
  if(g.mode!=='solo'){const next=1-g.current;g.current=g.turns[next]>0?next:g.current}g.phase=g.mode==='ai'&&g.current===1?'ai':'choose';renderButter();butterSchedule()
 }
 function butterChooseAI(g){
- const value=(p,base)=>p.stars*1000+p.points+3*(butterPotential(p.board,g.n)-butterPotential(base,g.n));
+ const value=(p,base)=>p.points+.18*(butterPotential(p.board,g.n)-butterPotential(base,g.n));
  const candidates=g.board.flatMap((c,i)=>c&&!c.star?[{i,p:butterSimulate(g.board,g.n,i)}]:[]).sort((a,b)=>value(b.p,g.board)-value(a.p,g.board)).slice(0,8);let best=null;
  for(const c of candidates){let response=0;if(g.turns[0]>0)for(let j=0;j<c.p.board.length;j++)if(c.p.board[j]&&!c.p.board[j].star)response=Math.max(response,value(butterSimulate(c.p.board,g.n,j),c.p.board));const score=value(c.p,g.board)-.65*response+.01*c.p.total;if(!best||score>best.score)best={i:c.i,score}}
  return best?.i??null
@@ -2030,13 +2044,14 @@ function butterAITick(){butterTimer=0;const g=butterState;if(!g||g.paused||g.fin
 function butterEl(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function renderButter(){
  const g=butterState;if(!g)return;const can=butterCanChoose(),scores=byId('butter-scores');scores.replaceChildren();
- g.scores.forEach((score,i)=>{const el=butterEl('div','butter-score'+(i===g.current&&!g.finished?' active':''));el.append(butterEl('span','',butterName(i,g)),butterEl('strong','','★ '+g.starScores[i]+(g.mode==='solo'?'/'+g.initialStars:'')),butterEl('small','','남은 충전 '+g.turns[i]+'회 · 연쇄 '+score+'점'));scores.append(el)});
+ g.scores.forEach((score,i)=>{const el=butterEl('div','butter-score'+(i===g.current&&!g.finished?' active':''));el.append(butterEl('span','',butterName(i,g)),butterEl('strong','',score+'점'),butterEl('small','','★ '+g.starScores[i]+(g.mode==='solo'?'/'+g.initialStars:'')+' · 남은 충전 '+g.turns[i]+'회'));scores.append(el)});
  byId('butter-turn').textContent=g.finished?'게임 종료':g.paused?'일시정지':g.phase==='wave'?'연쇄 진행 중':g.phase==='ai'?'AI 생각 중':g.mode==='solo'?'별을 모두 모으세요':'▶ '+butterName(g.current,g)+' 차례';
  byId('butter-turn-detail').textContent='남은 별 '+butterRemainingStars(g.board)+'개 · 남은 칸 '+g.board.filter(Boolean).length+'개';
+ const last=byId('butter-last-move');last.hidden=g.mode==='solo'||!g.lastMove;last.textContent=g.lastMove?butterName(g.lastMove.player,g)+' 직전 충전: '+(Math.floor(g.lastMove.index/g.n)+1)+'행 '+(g.lastMove.index%g.n+1)+'열':'';
  byId('butter-pause').disabled=g.finished;byId('butter-pause').textContent=g.paused?'▶ 계속':'Ⅱ 정지';
- const play=byId('butter-play');play.className='butter-inner'+(g.size==='fold'?' wide':'');const root=byId('butter-board');root.style.setProperty('--butter-size',g.n);root.replaceChildren();
+ const play=byId('butter-play');play.className='butter-inner'+(g.n>=10?' wide dense':g.n>=8?' wide':'');const root=byId('butter-board');root.style.setProperty('--butter-size',g.n);root.replaceChildren();
  g.board.forEach((cell,i)=>{
-  const burst=g.lastBurst.includes(i),b=butterEl('button','butter-cell'+(burst?' burst':cell?' charge'+Math.min(2,cell.energy):' empty')+(cell?.star?' star-locked':'')+(g.selected===i?' selected':''));b.type='button';b.disabled=!can||!cell||cell.star;b.setAttribute('aria-label',(Math.floor(i/g.n)+1)+'행 '+(i%g.n+1)+'열 '+(cell?'에너지 '+cell.energy+(cell.star?' 별, 직접 충전 불가':''):'빈 칸'));
+  const burst=g.lastBurst.includes(i),b=butterEl('button','butter-cell'+(burst?' burst':cell?' charge'+Math.min(2,cell.energy):' empty')+(cell?.star?' star-locked':'')+(g.selected===i?' selected':'')+(g.mode!=='solo'&&g.lastMove?.index===i?' last-move':''));b.type='button';b.disabled=!can||!cell||cell.star;b.setAttribute('aria-label',(Math.floor(i/g.n)+1)+'행 '+(i%g.n+1)+'열 '+(cell?'에너지 '+cell.energy+(cell.star?' 별, 직접 충전 불가':''):'빈 칸')+(g.mode!=='solo'&&g.lastMove?.index===i?' · '+butterName(g.lastMove.player,g)+' 직전 충전':''));
   if(burst)b.textContent='✹';else if(cell){const dots=butterEl('div','butter-energy');for(let j=0;j<2;j++)dots.append(butterEl('i','butter-dot'+(cell.energy>j?' lit':'')));b.append(dots);if(cell.star)b.append(butterEl('span','butter-star','★'))}else b.append(butterEl('span','butter-empty','·'));
   b.addEventListener('click',()=>butterSelect(i));root.append(b)
  });
@@ -2045,7 +2060,7 @@ function renderButter(){
  byId('butter-preview-detail').textContent=g.phase==='choose'?'충전 한 번에 에너지 1개가 증가합니다. 3개가 되면 폭발합니다.':'';
  byId('butter-feedback').textContent=g.feedback;byId('butter-paused').hidden=!g.paused||g.finished;byId('butter-result').hidden=!g.finished;
  if(g.finished){const win=g.starScores[0]===g.initialStars;byId('butter-result-title').textContent=g.mode==='solo'?(win?'모든 별 획득 성공!':'도전 종료'):g.winner===null?'무승부!':butterName(g.winner,g)+' 승리!';
-  byId('butter-result-desc').textContent=g.mode==='solo'?'별 '+g.starScores[0]+'/'+g.initialStars+'개 · 충전 '+(g.initialTurns-g.turns[0])+'회 · 최고 '+(butterRecords[g.size]?.stars||0)+'개':g.scores.map((s,i)=>butterName(i,g)+' ★ '+g.starScores[i]+'개 / '+s+'점').join(' · ')
+  byId('butter-result-desc').textContent=g.mode==='solo'?'별 '+g.starScores[0]+'/'+g.initialStars+'개 · 충전 '+(g.initialTurns-g.turns[0])+'회 · '+g.scores[0]+'점 · 최고 '+(butterRecords[g.size]?.score||0)+'점':g.scores.map((s,i)=>butterName(i,g)+' ★ '+g.starScores[i]+'개 / '+s+'점').join(' · ')
  }
 }
 for(const key of ['mode','size'])byId('butter-'+key+'-options').addEventListener('click',e=>{const b=e.target.closest('button[data-'+key+']');if(b){butterSettings[key]=b.dataset[key];butterSyncSettings()}});
