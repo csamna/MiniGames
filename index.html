@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111522">
+<title>Mini Games</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;color:#f5f1e9;background:#111522;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 68%);min-height:100vh;min-height:100dvh}
+button{font:inherit}
+[hidden]{display:none!important}
+.home{max-width:760px;margin:auto;padding:clamp(24px,5vw,44px) 16px 32px;padding-top:max(28px,env(safe-area-inset-top))}
+.heading{margin-bottom:24px}
+h1{font-size:clamp(30px,6vw,42px);letter-spacing:-.045em;margin:0;color:#f5f1e9;line-height:1.15;font-weight:900}
+h1 span{color:#ffce72}
+.subtitle{color:#b9bfd3;margin:7px 0 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{min-height:145px;text-align:left;position:relative;border:1px solid #424c65;border-radius:18px;background:#20283e;color:#c5ccdf;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 13px;overflow:hidden}
+.game.ready{border-color:#dba85b;background:linear-gradient(145deg,#3f3849,#272d43);color:#fff;cursor:pointer;box-shadow:0 5px 18px #0004}
+.game.ready:hover{border-color:#ffce72;background:#3a3549}
+.game.ready:active{transform:scale(.98)}
+.game:focus-visible,.back:focus-visible{outline:3px solid #ffce72;outline-offset:2px}
+.game:disabled{cursor:default}
+.glyph{font-size:29px;line-height:1.15}
+.game-title{font-size:17px;font-weight:850;word-break:keep-all;margin-bottom:4px}
+.game-desc{color:#aab4ca;font-size:12px;line-height:1.4;word-break:keep-all}
+.tag{position:absolute;right:11px;top:12px;font-size:10px;letter-spacing:.03em;font-weight:800;border-radius:999px;padding:5px 8px;background:#303b53;color:#aeb9d0}
+.ready .tag{background:#ffce72;color:#241c13}
+.stage{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#111522}
+.toolbar{flex:none;display:flex;gap:12px;align-items:center;padding:9px 12px;padding-top:max(9px,env(safe-area-inset-top));border-bottom:1px solid #3b455e;background:#20283e}
+.back{border:1px solid #61708b;border-radius:10px;background:#303a53;color:#f5f1e9;font-weight:750;padding:9px 14px;cursor:pointer}
+.toolbar strong{font-size:15px;color:#ffce72}
+iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:160px;padding:18px}}
+@media(max-width:350px){.home{padding-left:10px;padding-right:10px}.grid{gap:8px}.game{padding:14px 10px}.game-title{font-size:15px}.game-desc{font-size:11px}}
+
+.slots-view{flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 75%);padding:18px 16px max(24px,env(safe-area-inset-bottom))}
+.slots-inner{max-width:490px;margin:0 auto}
+.slots-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.slots-stat{flex:1;background:#20283e;border:1px solid #424c65;border-radius:14px;padding:11px 14px}
+.slots-stat span{display:block;color:#b9bfd3;font-size:12px}
+.slots-stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;margin-top:3px}
+.slots-stat strong small{font-size:13px;color:#aab4ca}
+.slots-tools{display:flex;align-items:center;gap:8px}
+.slots-ghost{border:1px solid #596984;background:#303a53;color:#f5f1e9;border-radius:11px;padding:9px 12px;font-size:13px;cursor:pointer;font-weight:700}
+.slots-draw{padding:16px 16px 18px;background:linear-gradient(145deg,#3b405a,#252d43);border:1px solid #656e8a;border-radius:20px;text-align:center}
+.slots-draw span{color:#c9d0e0;font-size:13px}
+.slots-draw strong{display:block;font-size:clamp(58px,14vw,86px);line-height:1.1;color:#ffce72;font-weight:950;font-variant-numeric:tabular-nums}
+.slots-lane{margin-top:22px}
+.slots-order{color:#b9bfd3;display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
+.slots-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.slot{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:78px;padding:8px 2px;background:#1c263d;color:#b6c3db;border:1.5px dashed #536485;border-radius:13px;font-size:clamp(19px,5.5vw,28px);font-weight:850;cursor:pointer;touch-action:manipulation}
+.slot span{font-size:10px;color:#a7b4cd;font-weight:650}
+.slot.filled{background:#3b4052;color:#ffdf9c;border:1px solid #c99b53;cursor:default}
+.slot:disabled:not(.filled){cursor:default}
+.slot.filled:disabled{opacity:1}
+.slot:not(:disabled):hover{border-color:#ffce72}
+.slot:focus-visible,.slots-ghost:focus-visible,.slots-primary:focus-visible{outline:3px solid #ffce72;outline-offset:2px}
+.slots-message{min-height:44px;margin:15px 0 2px;color:#c5cfe4;text-align:center;font-size:14px;line-height:1.5}
+.slots-message.error{color:#ff9f9f}
+.slots-result{border:1px solid #66738e;background:#242e45;border-radius:16px;padding:20px 16px;text-align:center;margin-top:12px}
+.slots-result h2{font-size:23px;margin:0 0 8px;color:#ffce72}
+.slots-result p{color:#c6d0e2;font-size:14px;margin:0 0 14px;line-height:1.6}
+.slots-primary{border:0;border-radius:12px;background:#ffce72;color:#282137;font-weight:900;padding:13px 20px;width:100%;cursor:pointer}
+.slots-help{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:#080c16d9}
+.slots-help-card{max-width:410px;width:100%;max-height:90dvh;overflow:auto;border:1px solid #697690;border-radius:20px;background:#28334c;padding:22px}
+.slots-help-card h2{margin:0 0 12px;font-size:22px}.slots-help-card ol{font-size:14px;line-height:1.7;padding-left:20px;color:#d3dcec}.slots-help-card li{margin-bottom:8px}.slots-help-card p{color:#b9bfd3;font-size:13px;line-height:1.6}
+@media(max-width:350px){.slots-view{padding-left:10px;padding-right:10px}.slots-board{gap:5px}.slot{min-height:66px}.slots-stat{padding:9px}}
+
+.slots-setup{max-width:490px;margin:0 auto;padding:22px 18px;border:1px solid #424c65;border-radius:20px;background:#20283e}
+.slots-setup h2{font-size:24px;margin:0 0 20px}
+.slots-setup label{display:block;font-size:14px;font-weight:800;color:#e6eaf5;margin:16px 0 7px}
+.slots-options{display:flex;gap:8px}
+.slots-choice{flex:1;background:#172136;border:1px solid #52617f;color:#dbe3f3;border-radius:11px;padding:12px 7px;font-weight:750;cursor:pointer;touch-action:manipulation}
+.slots-choice[aria-pressed=true]{background:#ffce72;color:#242336;border-color:#ffce72}
+.slots-choice:focus-visible{outline:3px solid #ffce72;outline-offset:3px}
+.slots-mode-desc{font-size:13px;line-height:1.5;color:#bac6dd;margin:9px 0 18px}
+.slots-setup .slots-primary{margin-top:15px}
+.slots-setup .slots-ghost{width:100%;margin-top:8px}
+.slots-player-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.slots-player-head strong{font-size:14px}
+.slots-player-head span{color:#b9bfd3;font-size:12px}
+.slots-player{border:1px solid #424c65;background:#20283e;padding:10px;border-radius:15px;margin-bottom:9px}
+.slots-player.active{border-color:#ffce72;box-shadow:0 0 0 1px #ffce7255}
+.slots-player.active .slots-player-head strong{color:#ffce72}
+.slots-player.failed{opacity:.66}
+.slots-player .slot{min-height:45px;border-radius:8px;font-size:18px;gap:0;padding:4px 1px}
+.slots-player .slot span{font-size:9px}
+.slots-player .slots-board{gap:5px}
+.slots-multi .slots-draw{display:flex;justify-content:space-between;align-items:center;text-align:left;position:sticky;top:0;z-index:2;padding:10px 16px;background:#303a53;border-radius:14px;box-shadow:0 4px 16px #111522a0}
+.slots-multi .slots-draw strong{font-size:47px;flex:none}
+.slots-multi .slots-draw span{display:block}
+.slots-turn{color:#ffce72;font-weight:800;margin-top:4px;font-size:16px}
+.slots-multi .slots-lane{margin-top:13px}
+.slots-multi .slots-message{min-height:20px;margin:9px 0;font-size:13px}
+.slots-ranks{display:grid;gap:7px;margin-bottom:14px;text-align:left}
+.slots-rank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#182136;color:#d8e1f4;font-size:14px}
+.slots-rank-row.winner{border:1px solid #ffce72;color:#ffce72}
+.slots-handoff{text-align:center;border:1px solid #65718e;background:#242e45;padding:24px 18px;border-radius:18px;margin-top:12px}
+.slots-handoff strong{color:#ffce72;font-size:22px;display:block;margin-bottom:9px}
+.slots-handoff p{font-size:14px;color:#c8d2e7;line-height:1.5}
+.install-app{margin-top:18px;border:1px solid #dba85b;background:#ffce72;color:#242336;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="home" class="home">
+<header class="heading"><h1>MINI <span>GAMES</span></h1><p class="subtitle">게임을 선택하세요.</p><button type="button" class="install-app" id="install-app" hidden>앱 설치</button></header>
+<div class="grid" aria-label="게임 목록">
+<button type="button" class="game ready" id="open-cup"><span class="glyph" aria-hidden="true">🥤</span><span class="tag">PLAY</span><span><span class="game-title">컵 게임</span><span class="game-desc" style="display:block">CUP RISK</span></span></button>
+<button type="button" class="game ready" id="open-slots"><span class="glyph" aria-hidden="true">🔢</span><span class="tag">PLAY</span><span><span class="game-title">빈자리</span><span class="game-desc" style="display:block">숫자를 순서대로 배치</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">👣</span><span class="tag">TBD</span><span><span class="game-title">아슬아슬</span><span class="game-desc" style="display:block">무너지는 발판 탈출</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">TBD</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">균형을 유지해 물체 배치</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">💥</span><span class="tag">TBD</span><span><span class="game-title">나비효과</span><span class="game-desc" style="display:block">연쇄반응 만들기</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
+</div></main>
+<section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
+
+<div id="slots-view" class="slots-view" hidden>
+<section class="slots-setup" id="slots-setup">
+<h2>빈자리 · 게임 설정</h2>
+<label id="slots-count-label">참여 인원</label>
+<div id="slots-players" class="slots-options" role="group" aria-labelledby="slots-count-label">
+<button class="slots-choice" type="button" data-count="1" aria-pressed="true">1명</button>
+<button class="slots-choice" type="button" data-count="2" aria-pressed="false">2명</button>
+<button class="slots-choice" type="button" data-count="3" aria-pressed="false">3명</button>
+<button class="slots-choice" type="button" data-count="4" aria-pressed="false">4명</button>
+</div>
+<div id="slots-mode-row" hidden>
+<label id="slots-mode-label">화면 표시 방식</label>
+<div class="slots-options" role="group" aria-labelledby="slots-mode-label"><button class="slots-choice" type="button" id="slots-open-mode" aria-pressed="true">공개형</button><button class="slots-choice" type="button" id="slots-private-mode" aria-pressed="false">개별형</button></div>
+<p id="slots-mode-desc" class="slots-mode-desc"></p>
+</div>
+<button id="slots-start" class="slots-primary" type="button">게임 시작</button>
+<button id="slots-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button>
+<button id="slots-setup-help" class="slots-ghost" type="button">? 게임방법</button>
+</section>
+<div class="slots-inner" id="slots-play-screen" hidden>
+<div class="slots-top" id="slots-stats">
+  <div class="slots-stat"><span>배치 완료</span><strong><b id="slots-score">0</b><small> / 10</small></strong></div>
+  <div class="slots-stat"><span>최고 기록</span><strong><b id="slots-best">0</b><small> / 10</small></strong></div>
+</div>
+<div class="slots-draw" id="slots-draw"><div><span id="slots-round">이번 숫자</span><div id="slots-turn" class="slots-turn" hidden></div></div><strong id="slots-current" aria-live="polite">–</strong></div>
+<div id="slots-handoff" class="slots-handoff" hidden><strong id="slots-handoff-title"></strong><p>휴대폰을 다음 플레이어에게 넘겨주세요.</p><button id="slots-handoff-next" type="button" class="slots-primary">내 차례 시작</button></div>
+<div class="slots-lane" id="slots-lane">
+<div class="slots-order"><span>작은 수부터</span><span>큰 수까지 ↗</span></div>
+<div class="slots-board" id="slots-board" aria-label="1번부터 10번까지 숫자 배치"></div>
+<div id="slots-boards" hidden></div>
+</div>
+<p id="slots-feedback" class="slots-message" aria-live="polite">숫자를 넣을 빈칸을 선택하세요.</p>
+<section id="slots-result" class="slots-result" hidden><h2 id="slots-result-title"></h2><p id="slots-result-desc"></p><div id="slots-ranks" class="slots-ranks" hidden></div><button id="slots-again" class="slots-primary" type="button">다시 도전</button></section>
+<div class="slots-tools" style="justify-content:center;margin-top:12px"><button id="slots-help-open" class="slots-ghost" type="button">? 게임방법</button><button id="slots-reset" class="slots-ghost" type="button">새 게임 · 설정</button></div>
+</div>
+<div class="slots-help" id="slots-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="slots-help-title"><h2 id="slots-help-title">빈자리 · 게임방법</h2><ol><li>1~100 사이의 서로 다른 숫자가 하나씩 등장합니다.</li><li>빈칸을 눌러 현재 숫자를 배치하세요. 1번부터 10번까지 오름차순을 유지해야 합니다.</li><li>배치한 숫자는 이동할 수 없습니다. 아직 공개되지 않은 숫자를 고려해 빈자리를 남겨두세요.</li><li>배치할 자리가 없는 플레이어는 탈락합니다. 10개를 모두 채우면 성공!</li><li>여러 명이 할 때는 같은 숫자를 각자의 판에 배치합니다. 남은 플레이어가 모두 배치하면 다음 숫자가 공개됩니다. 매 라운드 선 플레이어가 바뀝니다.</li><li>공개형은 모두의 판을, 개별형은 현재 플레이어의 판만 보여줍니다. 가장 많이 배치한 사람이 승리하며 같은 점수는 공동 순위입니다.</li></ol><p>순서를 위반하는 빈칸을 눌러도 점수가 차감되지 않습니다.</p><button type="button" id="slots-help-close" class="slots-primary">확인</button></section></div>
+</div>
+
+</section>
+<script>
+"use strict";
+const cupSource = "\u003c!doctype html>\n\u003chtml lang=\"ko\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1\">\u003ctitle>Cup Risk — 컵 챌린지\u003c/title>\u003cstyle>\n:root{font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif;color:#f5f1e9;background:#111522}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 63%)}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45} .wrap{max-width:1120px;margin:auto;padding:22px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.logo{font-weight:1000;letter-spacing:.06em;font-size:clamp(25px,4vw,38px)}.logo span{color:#ffce72}.sub{color:#b9bfd3;font-size:13px;margin-top:3px}.pill{border:1px solid #48516c;background:#29324a;border-radius:50px;padding:9px 13px;color:#d8dded;font-size:13px}.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}.score{min-width:0;border:1px solid #3c4864;background:#20283e;padding:15px;border-radius:17px;position:relative;transition:.2s}.score.active{border-color:#ffd278;box-shadow:0 0 0 2px #dba44333;background:#353347}.player-name{color:#bfc9e0;font-size:13px}.player-score{font-size:clamp(22px,3vw,34px);font-weight:900;margin-top:5px}.score.active .player-name{color:#ffdb99}.score small{font-size:12px;color:#a3abc1}.playbar{margin:16px 0 20px;padding:17px 20px;border:1px solid #4b5370;border-radius:20px;background:linear-gradient(110deg,#353c58,#242c42);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.turn{font-size:21px;font-weight:850}.turn strong{color:#ffd47d}.hint{color:#c2c9db;font-size:13px;margin-top:5px}.temp{text-align:center}.temp strong{font-size:31px;color:#ffd47d}.primary{background:#ffcd6c;color:#222334;border:none;border-radius:13px;font-weight:900;padding:15px 28px;box-shadow:0 5px 0 #ba8940}.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #ba8940}.ghost{border:1px solid #606a82;color:#f0f0f9;background:#303a53;border-radius:12px;padding:12px 16px}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.stack{border:1px solid #3e4966;border-radius:18px;background:linear-gradient(165deg,#2b3650,#1b2336);padding:15px 8px 11px;min-height:218px;color:inherit;display:flex;align-items:center;flex-direction:column;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}.stack:not(:disabled):hover{transform:translateY(-4px);border-color:#f8c875;background:#323c53}.stack:disabled{opacity:.55}.stack-num{align-self:flex-start;margin-left:9px;color:#abb6d0;font-size:12px;font-weight:800}.cups{height:117px;width:100%;position:relative;margin-top:8px}.cup{position:absolute;left:50%;height:46px;width:72px;transform:translateX(-50%);background:linear-gradient(95deg,#a95646 0%,#efbb93 22%,#e19a70 63%,#b35b49 100%);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border-radius:13px 13px 6px 6px;box-shadow:0 5px 0 #0003;filter:drop-shadow(0 1px 1px #0003)}.cup:before{content:'';position:absolute;left:-1px;right:-1px;bottom:0;height:10px;background:#fff0cc;border-radius:50%;box-shadow:inset 0 2px 0 #00000014}.cup:after{content:'';position:absolute;left:50%;top:5px;transform:translateX(-50%);width:20px;height:6px;border-radius:999px;background:#8f463c66}.cup.lid{background:linear-gradient(90deg,#446eb1,#9ac6f0 40%,#416da6);filter:drop-shadow(0 1px 3px #0006)}.cup.lid:before{background:#c0e0fa}.cup.lid:after{background:#244b8070}.emptycup{position:absolute;inset:40px 0 0;color:#78859e;display:grid;place-items:center;font-size:13px}.remain{font-size:14px;font-weight:850}.history{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-top:8px;min-height:24px}.token{display:inline-grid;place-items:center;min-width:20px;height:23px;padding:0 3px;border-radius:6px;font-size:12px;background:#53607d;color:#fff;font-weight:800}.token.bust{background:#a84853}.history-option{display:flex;align-items:center;gap:8px;font-size:13px;color:#dce4f5;cursor:pointer;user-select:none}.history-option input{width:17px;height:17px;accent-color:#ffcd6c;cursor:pointer}.board-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;flex-wrap:wrap}.board-options h3{margin:0;font-size:15px;color:#cbd5ea}.footer{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:20px;color:#acb7cf;font-size:13px;flex-wrap:wrap}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:#080c16d9;z-index:5;padding:16px;backdrop-filter:blur(6px)}.modal{width:min(460px,100%);background:linear-gradient(#333f5a,#1c2538);border:1px solid #7784a4;border-radius:24px;padding:27px;box-shadow:0 24px 90px #000a}.modal h2{margin:0 0 8px;font-size:26px}.modal p{color:#c7d0e2;line-height:1.6;font-size:14px}.field{display:block;margin:19px 0;color:#e6eaf5;font-size:14px;font-weight:750}.field select,.field input{display:block;width:100%;padding:13px 14px;margin-top:8px;background:#182136;border:1px solid #65718e;border-radius:12px;color:white;outline:none}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.actions button{flex:1}.notice{text-align:center}.resultBig{font-size:65px;font-weight:1000;margin:14px 0}.resultBig.good{color:#ffdc87}.resultBig.bad{color:#ff777d}.ranking{display:grid;gap:8px;text-align:left;margin:15px 0}.rank{display:flex;justify-content:space-between;background:#202940;padding:11px;border-radius:10px}.help-modal{max-height:min(88vh,780px);display:flex;flex-direction:column}.help-scroll{overflow-y:auto;min-height:0;padding-right:5px}.help-scroll ol{padding-left:22px;color:#e3e8f3;font-size:14px;line-height:1.75}.help-scroll li{margin-bottom:10px}.help-scroll strong{color:#ffdc87}.hidden{display:none!important}.small{font-size:12px;color:#aab5ca}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#42506d;color:#fff;border:1px solid #8291b0;border-radius:12px;padding:12px 18px;z-index:8;box-shadow:0 10px 30px #0006}.shake{animation:shake .4s}.pop{animation:pop .45s}@keyframes pop{0%{transform:scale(.5) rotate(-15deg);opacity:0}70%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1);opacity:1}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}@media(max-width:680px){.wrap{padding:15px 11px 35px}.scores{grid-template-columns:repeat(2,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stack{min-height:194px;padding:10px 5px}.cups{height:108px}.playbar{padding:14px}.turn{font-size:18px}.primary{padding:13px 17px}.top .pill{font-size:11px}}\n .setup-modal{position:relative}.setup-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.setup-heading h2{margin:0;min-width:0}.help-top-btn{position:static;flex-shrink:0;padding:6px 10px;font-size:12px;border-radius:9px} \u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"wrap\">\u003cheader class=\"top\">\u003cdiv>\u003cdiv class=\"logo\">CUP \u003cspan>RISK\u003c/span>\u003c/div>\u003cdiv class=\"sub\">뽑을 것인가, 멈출 것인가?\u003c/div>\u003c/div>\u003cdiv style=\"display:flex;gap:8px\">\u003cbutton class=\"ghost\" id=\"sound\">🔊 소리 켜짐\u003c/button>\u003cbutton class=\"ghost\" id=\"restart\">새 게임\u003c/button>\u003c/div>\u003c/header>\u003csection class=\"scores\" id=\"scores\">\u003c/section>\u003csection class=\"playbar\">\u003cdiv>\u003cdiv class=\"turn\" id=\"turn\">게임을 시작하세요\u003c/div>\u003cdiv class=\"hint\" id=\"hint\">컵을 선택해 점수를 쌓고, 원하는 순간 STOP!\u003c/div>\u003c/div>\u003cdiv class=\"temp\">\u003cdiv class=\"small\">이번 턴 임시 점수\u003c/div>\u003cstrong id=\"temp\">0\u003c/strong>점\u003c/div>\u003cbutton class=\"primary\" id=\"stop\" disabled>STOP · 점수 확정\u003c/button>\u003c/section>\u003cdiv class=\"board-options\">\u003ch3>컵 더미 10개\u003c/h3>\u003clabel class=\"history-option\">\u003cinput type=\"checkbox\" id=\"showHistory\" checked> 지금까지 나온 결과 모두 보기 (순서대로)\u003c/label>\u003c/div>\u003cmain class=\"board\" id=\"board\">\u003c/main>\u003cfooter class=\"footer\">\u003cspan id=\"status\">총 70개 컵 · 10개 더미\u003c/span>\u003cspan>파란 컵은 맨 위를 가리는 덮개입니다. 뒤집힌 컵을 선택하면 그 아래 컵이 공개됩니다.\u003c/span>\u003c/footer>\u003c/div>\n\u003cdiv class=\"overlay\" id=\"setup\">\u003cdiv class=\"modal setup-modal\">\u003cdiv class=\"setup-heading\">\u003ch2>🥤 CUP RISK\u003c/h2>\u003cbutton class=\"ghost help-top-btn\" id=\"helpOpen\" type=\"button\">? 게임방법\u003c/button>\u003c/div>\u003cp>컵 속 숫자 1~5는 점수! 꽝을 뽑으면 이번 턴의 임시 점수를 모두 잃습니다. 적당한 순간에 STOP으로 점수를 지키세요.\u003c/p>\u003clabel class=\"field\">참여 인원\u003cselect id=\"players\">\u003coption value=\"2\">2명\u003c/option>\u003coption value=\"3\">3명\u003c/option>\u003coption value=\"4\">4명\u003c/option>\u003c/select>\u003c/label>\u003clabel class=\"field\">게임 종료 규칙\u003cselect id=\"mode\">\u003coption value=\"all\">70개 컵 모두 공개\u003c/option>\u003coption value=\"round\">정해진 라운드 종료\u003c/option>\u003c/select>\u003c/label>\u003clabel class=\"field hidden\" id=\"roundField\">총 라운드 수\u003cinput id=\"rounds\" type=\"number\" min=\"1\" max=\"100\" value=\"5\">\u003c/label>\u003cp class=\"small\">1라운드 = 모든 플레이어가 한 차례씩 진행 · 컵 배치는 라운드 사이에도 유지됩니다.\u003c/p>\u003cdiv class=\"actions\">\u003cbutton class=\"primary\" id=\"start\" type=\"button\">게임 시작\u003c/button>\u003c/div>\u003c/div>\u003c/div>\n\u003cdiv class=\"overlay hidden\" id=\"help\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"helpTitle\">\u003cdiv class=\"modal help-modal\">\u003ch2 id=\"helpTitle\">📖 게임방법\u003c/h2>\u003cdiv class=\"help-scroll\">\u003cp>\u003cstrong>목표:\u003c/strong> 위험을 감수하며 점수를 모으고, 게임 종료 시 가장 높은 점수를 획득하세요.\u003c/p>\u003col>\u003cli>컵 더미는 \u003cstrong>10개\u003c/strong>이며, 각각 파란 덮개 아래에 숫자 \u003cstrong>1·2·3·4·5\u003c/strong>와 \u003cstrong>꽝 2개\u003c/strong>가 무작위 순서로 숨겨져 있습니다.\u003c/li>\u003cli>차례가 되면 원하는 컵 더미를 눌러 맨 위 컵 하나를 공개합니다. 숫자가 나오면 이번 턴의 \u003cstrong>임시 점수\u003c/strong>에 더해집니다.\u003c/li>\u003cli>원한다면 계속 컵을 선택해 임시 점수를 쌓을 수 있습니다.\u003c/li>\u003cli>\u003cstrong>STOP\u003c/strong>을 누르면 임시 점수가 확정 점수에 더해지고 다음 사람 차례가 됩니다.\u003c/li>\u003cli>\u003cstrong>꽝\u003c/strong>이 나오면 이번 턴의 임시 점수는 모두 사라지고 바로 다음 사람 차례가 됩니다. 이전에 확정한 점수는 유지됩니다.\u003c/li>\u003cli>게임은 \u003cstrong>2~4명\u003c/strong>이 번갈아 진행합니다. 종료 방식은 모든 컵 소진 또는 시작할 때 정한 라운드 수 중 선택합니다.\u003c/li>\u003cli>\u003cstrong>1라운드\u003c/strong>는 모든 플레이어가 한 번씩 차례를 마친 상태입니다. 컵은 라운드가 바뀌어도 다시 채워지지 않습니다.\u003c/li>\u003c/ol>\u003cp class=\"small\">게임 중 ‘지금까지 나온 결과 모두 보기’ 체크박스로 컵별 공개 이력을 전부 보거나 가장 최근 결과만 표시할 수 있습니다.\u003c/p>\u003c/div>\u003cbutton class=\"primary\" id=\"helpClose\" type=\"button\" style=\"width:100%;margin-top:14px\">확인\u003c/button>\u003c/div>\u003c/div>\n\u003cdiv class=\"overlay hidden\" id=\"reveal\">\u003cdiv class=\"modal notice\" id=\"revealCard\">\u003ch2 id=\"revealTitle\">컵 공개\u003c/h2>\u003cdiv class=\"resultBig pop\" id=\"revealValue\">3\u003c/div>\u003cp id=\"revealText\">\u003c/p>\u003cbutton class=\"primary\" id=\"continue\" style=\"width:100%\">계속\u003c/button>\u003c/div>\u003c/div>\n\u003cdiv class=\"overlay hidden\" id=\"end\">\u003cdiv class=\"modal notice\">\u003ch2>🏆 게임 종료!\u003c/h2>\u003cp id=\"winner\">\u003c/p>\u003cdiv class=\"ranking\" id=\"ranking\">\u003c/div>\u003cbutton class=\"primary\" id=\"again\" style=\"width:100%\">새 게임\u003c/button>\u003c/div>\u003c/div>\n\u003cscript>\n(()=>{'use strict';const $=id=>document.getElementById(id);let g=null,sound=true,audio=null;const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function beep(bad=false){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),v=audio.createGain();o.connect(v);v.connect(audio.destination);o.type=bad?'sawtooth':'sine';o.frequency.setValueAtTime(bad?190:580,audio.currentTime);o.frequency.exponentialRampToValueAtTime(bad?85:850,audio.currentTime+.18);v.gain.setValueAtTime(.09,audio.currentTime);v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.25);o.start();o.stop(audio.currentTime+.26)}catch(e){}}function totalLeft(){return g.stacks.reduce((a,s)=>a+s.length,0)}function render(){if(!g)return;$('scores').innerHTML=g.scores.map((n,i)=>`\u003cdiv class=\"score ${i===g.current?'active':''}\">\u003cdiv class=\"player-name\">${i===g.current?'▶ ':''}PLAYER ${i+1}\u003c/div>\u003cdiv class=\"player-score\">${n}\u003csmall> 점\u003c/small>\u003c/div>\u003c/div>`).join('');$('turn').innerHTML=`\u003cstrong>PLAYER ${g.current+1}\u003c/strong> 차례`;$('hint').textContent=g.mode==='round'?`${g.round} / ${g.maxRounds} 라운드 · 컵 하나를 선택하세요`:'컵을 선택하거나 STOP으로 점수를 확정하세요';$('temp').textContent=g.temp;$('stop').disabled=g.busy||g.temp===0||g.finished;$('status').textContent=`남은 컵 ${totalLeft()} / 70 · ${g.mode==='round'?`진행 ${g.round} / ${g.maxRounds} 라운드`:'모든 컵 소진 시 종료'}`;$('board').innerHTML=g.stacks.map((s,i)=>{let layers=s.map((_,j)=>`\u003cdiv class=\"cup\" style=\"bottom:${j*9}px;z-index:${j+1}\">\u003c/div>`).join('');let cap=s.length?`\u003cdiv class=\"cup lid\" style=\"bottom:${s.length*9}px;z-index:11\">\u003c/div>`:'';let shown=$('showHistory').checked?g.history[i]:g.history[i].slice(-1);let history=shown.map(v=>`\u003cspan class=\"token ${v==='꽝'?'bust':''}\">${v==='꽝'?'✕':v}\u003c/span>`).join('');return `\u003cbutton class=\"stack\" data-i=\"${i}\" ${!s.length||g.busy||g.finished?'disabled':''} aria-label=\"${i+1}번 컵 더미, ${s.length}개 남음\">\u003cspan class=\"stack-num\">컵 더미 ${i+1}\u003c/span>\u003cdiv class=\"cups\">${s.length?layers+cap:'\u003cdiv class=\"emptycup\">전부 공개\u003c/div>'}\u003c/div>\u003cspan class=\"remain\">${s.length}개 남음\u003c/span>\u003cdiv class=\"history\">${history}\u003c/div>\u003c/button>`}).join('')}\nfunction start(){let count=+$('players').value,mode=$('mode').value,maxRounds=Math.max(1,Math.min(100,parseInt($('rounds').value)||5));g={scores:Array(count).fill(0),current:0,temp:0,stacks:Array.from({length:10},()=>shuffle([1,2,3,4,5,'꽝','꽝'])),history:Array.from({length:10},()=>[]),mode,maxRounds,round:1,busy:false,finished:false};$('setup').classList.add('hidden');$('end').classList.add('hidden');$('reveal').classList.add('hidden');render()}\nfunction finish(){g.finished=true;g.busy=true;render();const indexed=g.scores.map((score,i)=>({i,score})).sort((a,b)=>b.score-a.score),tops=indexed.filter(p=>p.score===indexed[0].score);$('winner').textContent=tops.length>1?`공동 우승! PLAYER ${tops.map(p=>p.i+1).join(', ')} — ${tops[0].score}점`:`PLAYER ${tops[0].i+1} 우승! ${tops[0].score}점`;$('ranking').innerHTML=indexed.map((p,i)=>`\u003cdiv class=\"rank\">\u003cspan>${i+1}위 · PLAYER ${p.i+1}\u003c/span>\u003cstrong>${p.score}점\u003c/strong>\u003c/div>`).join('');$('end').classList.remove('hidden')}\nfunction advance(){let next=g.current+1;if(next===g.scores.length){next=0;g.round++}g.current=next;g.temp=0;g.busy=false;if(totalLeft()===0||(g.mode==='round'&&g.round>g.maxRounds)){finish();return}render()}\nfunction take(i){if(!g||g.busy||!g.stacks[i]?.length||g.finished)return;g.busy=true;let v=g.stacks[i].pop();g.history[i].push(v);let bust=v==='꽝';if(bust){g.temp=0}else{g.temp+=v}beep(bust);render();$('revealTitle').textContent=bust?'💥 꽝!':'✨ 점수 획득';$('revealValue').textContent=bust?'꽝':`+${v}`;$('revealValue').className='resultBig pop '+(bust?'bad':'good');$('revealText').textContent=bust?'이번 턴 임시 점수는 0점! 다음 플레이어 차례로 넘어갑니다.':`임시 점수 ${g.temp}점 · 계속 도전하거나 STOP으로 확정하세요.`;$('continue').textContent=bust?'다음 플레이어':'확인';$('reveal').dataset.bust=bust?'1':'0';$('reveal').classList.remove('hidden')}\n$('helpOpen').onclick=()=>{$('help').classList.remove('hidden')};$('helpClose').onclick=()=>{$('help').classList.add('hidden')};$('help').addEventListener('click',e=>{if(e.target===$('help'))$('help').classList.add('hidden')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('help').classList.add('hidden')});$('showHistory').addEventListener('change',()=>render());$('board').addEventListener('click',e=>{let el=e.target.closest('.stack');if(el)take(+el.dataset.i)});$('continue').onclick=()=>{$('reveal').classList.add('hidden');if($('reveal').dataset.bust==='1'){advance();return}g.busy=false;if(totalLeft()===0){g.scores[g.current]+=g.temp;g.temp=0;finish()}else render()};$('stop').onclick=()=>{if(!g||g.busy||!g.temp)return;g.scores[g.current]+=g.temp;beep();advance()};$('start').onclick=start;$('again').onclick=()=>{$('end').classList.add('hidden');$('setup').classList.remove('hidden')};$('restart').onclick=()=>{if(g&&!g.finished&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;g=null;$('board').replaceChildren();$('scores').replaceChildren();$('temp').textContent='0';$('turn').textContent='게임을 시작하세요';$('hint').textContent='컵을 선택해 점수를 쌓고, 원하는 순간 STOP!';$('stop').disabled=true;$('reveal').classList.add('hidden');$('end').classList.add('hidden');$('help').classList.add('hidden');$('setup').classList.remove('hidden')};$('mode').onchange=()=>{$('roundField').classList.toggle('hidden',$('mode').value!=='round')};$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 소리 켜짐':'🔇 소리 꺼짐'};})();\n\u003c/script>\u003c/body>\u003c/html>\n";
+const home=document.getElementById("home"),stage=document.getElementById("stage"),frame=document.getElementById("cup-frame"),play=document.getElementById("open-cup"),back=document.getElementById("home-button");
+
+const slotPlay=document.getElementById('open-slots'),slotView=document.getElementById('slots-view'),stageTitle=document.getElementById('stage-title');
+const byId=id=>document.getElementById(id);
+let activeGame=null,initialized=false;
+function enterGame(game){
+ activeGame=game;home.hidden=true;stage.hidden=false;
+ frame.hidden=game!=='cup';slotView.hidden=game!=='slots';
+ const title=game==='cup'?'컵 게임':'빈자리';
+ stageTitle.textContent=title;document.title=title+' | Mini Games';
+ if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
+ if(game==='slots'&&!slotState)openSlotsSetup();
+ back.focus();
+}
+play.addEventListener('click',()=>enterGame('cup'));
+slotPlay.addEventListener('click',()=>enterGame('slots'));
+back.addEventListener('click',()=>{
+ stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;
+ document.title='Mini Games';(activeGame==='slots'?slotPlay:play).focus();
+});
+const slotKey='miniGames.slots.best.v1';
+let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
+
+let slotState=null,settings={count:1,mode:'open'};
+function makeNumbers(){
+ const pool=Array.from({length:100},(_,i)=>i+1);
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ return pool.slice(0,10);
+}
+function canPlace(board,index,value){
+ if(board[index]!==null)return false;
+ return board.every((n,i)=>n===null||(i<index?n<value:n>value));
+}
+function availableSlots(board,value){return board.map((_,i)=>i).filter(i=>canPlace(board,i,value))}
+function syncSettings(){
+ byId('slots-players').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.count)===settings.count)));
+ byId('slots-mode-row').hidden=settings.count===1;
+ byId('slots-open-mode').setAttribute('aria-pressed',String(settings.mode==='open'));
+ byId('slots-private-mode').setAttribute('aria-pressed',String(settings.mode==='private'));
+ byId('slots-mode-desc').textContent=settings.mode==='open'?'모든 플레이어의 배치판을 표시합니다.':'현재 차례의 플레이어 배치판만 표시합니다.';
+}
+function openSlotsSetup(){
+ if(slotState)settings={count:slotState.players.length,mode:slotState.mode};
+ syncSettings();byId('slots-setup').hidden=false;byId('slots-play-screen').hidden=true;
+ byId('slots-cancel').hidden=!slotState;slotView.scrollTop=0;
+}
+function showSlotsPlay(){byId('slots-setup').hidden=true;byId('slots-play-screen').hidden=false;slotView.scrollTop=0}
+function msg(text,error=false){const e=byId('slots-feedback');e.className='slots-message'+(error?' error':'');e.textContent=text}
+function startSlots(numbers=makeNumbers(),config=settings){
+ let count=config.count,mode=count===1?'open':config.mode;
+ slotState={numbers,mode,round:0,players:Array.from({length:count},()=>({board:Array(10).fill(null),placed:0,failed:false})),queue:[],current:null,finished:false,handoff:false};
+ showSlotsPlay();beginSlotRound();
+}
+function finishSlots(){
+ const g=slotState;g.finished=true;g.handoff=false;g.current=null;
+ msg(g.players.length===1?(g.players[0].placed===10?'모든 숫자를 순서대로 배치했습니다.':'현재 숫자를 배치할 수 있는 빈칸이 없습니다.'):'모든 플레이어의 도전이 종료되었습니다.');
+ renderSlots();
+}
+function beginSlotRound(){
+ const g=slotState;
+ if(g.round>=10){finishSlots();return}
+ const value=g.numbers[g.round];
+ const count=g.players.length;
+ // Rotate the starting player while retaining one shared number for the round.
+ const order=Array.from({length:count},(_,j)=>(g.round+j)%count);
+ g.queue=order.filter(i=>{
+   const p=g.players[i];
+   if(p.failed)return false;
+   if(!availableSlots(p.board,value).length){p.failed=true;return false}
+   return true;
+ });
+ if(!g.queue.length){finishSlots();return}
+ nextSlotPlayer();
+}
+function nextSlotPlayer(){
+ const g=slotState;
+ if(!g.queue.length){g.round++;beginSlotRound();return}
+ g.current=g.queue.shift();
+ g.handoff=g.players.length>1&&g.mode==='private';
+ msg(g.players.length===1?'숫자를 넣을 빈칸을 선택하세요.':('PLAYER '+(g.current+1)+'의 차례입니다.'));
+ renderSlots();
+}
+function chooseSlot(player,index){
+ const g=slotState;if(!g||g.finished||g.handoff||player!==g.current)return;
+ const p=g.players[player],value=g.numbers[g.round];
+ if(p.board[index]!==null)return;
+ if(!canPlace(p.board,index,value)){msg('오름차순을 유지할 수 없는 자리입니다.',true);return}
+ p.board[index]=value;p.placed++;
+ if(g.players.length===1&&p.placed>slotBest){slotBest=p.placed;try{localStorage.setItem(slotKey,String(slotBest))}catch{}}
+ nextSlotPlayer();
+}
+function populateBoard(board,p,index,enabled){
+ board.replaceChildren();
+ p.board.forEach((n,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='slot'+(n!==null?' filled':'');
+  b.disabled=!enabled||n!==null;
+  b.setAttribute('aria-label','PLAYER '+(index+1)+', '+(i+1)+'번 자리, '+(n===null?'비어 있음':n));
+  const num=document.createElement('span');num.textContent=String(i+1);
+  const val=document.createElement('strong');val.textContent=n===null?'—':String(n);
+  b.append(num,val);b.addEventListener('click',()=>chooseSlot(index,i));board.appendChild(b);
+ });
+}
+function renderSlots(){
+ const g=slotState,multi=g.players.length>1,open=multi&&g.mode==='open',current=g.current;
+ const solo=g.players[0]; 
+ byId('slots-play-screen').classList.toggle('slots-multi',multi);
+ byId('slots-stats').hidden=multi;
+ byId('slots-score').textContent=solo.placed;byId('slots-best').textContent=slotBest;
+ byId('slots-round').textContent=multi?'라운드 '+Math.min(10,g.round+1)+' / 10':'이번 숫자';
+ byId('slots-turn').hidden=!multi;
+ byId('slots-turn').textContent=g.finished?'게임 종료':'PLAYER '+(current+1)+' 차례';
+ byId('slots-current').textContent=g.finished&&g.round===10?'✓':g.handoff?'—':g.numbers[g.round]??'—';
+ byId('slots-handoff').hidden=!g.handoff;
+ byId('slots-handoff-title').textContent=g.handoff?'PLAYER '+(current+1):'';
+ byId('slots-feedback').hidden=g.handoff;
+ byId('slots-lane').hidden=g.handoff||(g.finished&&multi&&!open);
+ const board=byId('slots-board'),boards=byId('slots-boards');
+ board.hidden=multi;boards.hidden=!multi;
+ board.replaceChildren();boards.replaceChildren();
+ if(!multi)populateBoard(board,solo,0,!g.finished);
+ else if(!g.handoff&&(open||!g.finished)){
+   const indices=open?g.players.map((_,i)=>i):[current];
+   indices.forEach(i=>{
+     const p=g.players[i],active=!g.finished&&i===current;
+     const card=document.createElement('section');card.className='slots-player'+(active?' active':'')+(p.failed?' failed':'');
+     const head=document.createElement('header');head.className='slots-player-head';
+     const title=document.createElement('strong');title.textContent='PLAYER '+(i+1);
+     const status=document.createElement('span');status.textContent=p.placed+'/10 · '+(p.failed?'탈락':g.finished?'종료':active?'배치 차례':g.queue.includes(i)?'대기 중':'배치 완료');
+     head.append(title,status);
+     const grid=document.createElement('div');grid.className='slots-board';
+     populateBoard(grid,p,i,active);card.append(head,grid);boards.appendChild(card);
+   });
+ }
+ byId('slots-result').hidden=!g.finished;byId('slots-ranks').hidden=!multi;
+ const ranks=byId('slots-ranks');ranks.replaceChildren();
+ if(g.finished){
+   if(!multi){
+     byId('slots-result-title').textContent=solo.placed===10?'완벽한 성공!':solo.placed+' / 10개 배치';
+     byId('slots-result-desc').textContent=solo.placed===10?'10개의 숫자를 모두 정렬했어요.':'숫자 '+g.numbers[g.round]+'의 자리가 남아 있지 않습니다.';
+   }else{
+     const max=Math.max(...g.players.map(p=>p.placed));
+     const winners=g.players.map((p,i)=>({p,i})).filter(({p})=>p.placed===max);
+     byId('slots-result-title').textContent=winners.length>1?'공동 우승!':'PLAYER '+(winners[0].i+1)+' 우승!';
+     byId('slots-result-desc').textContent=winners.map(({i})=>'PLAYER '+(i+1)).join(' · ')+' — '+max+' / 10개';
+     const sorted=g.players.map((p,i)=>({p,i})).sort((a,b)=>b.p.placed-a.p.placed||a.i-b.i);
+     sorted.forEach(({p,i})=>{
+       const row=document.createElement('div');row.className='slots-rank-row'+(p.placed===max?' winner':'');
+       const name=document.createElement('span');name.textContent=(1+sorted.filter(x=>x.p.placed>p.placed).length)+'위 · PLAYER '+(i+1);
+       const pts=document.createElement('strong');pts.textContent=p.placed+' / 10';
+       row.append(name,pts);ranks.appendChild(row);
+     });
+   }
+ }
+ if(open&&!g.finished){
+   const active=boards.querySelector('.active');if(active&&active.scrollIntoView)active.scrollIntoView({block:'nearest'});
+ }
+}
+byId('slots-players').addEventListener('click',e=>{const b=e.target.closest('button[data-count]');if(b){settings.count=Number(b.dataset.count);syncSettings()}});
+byId('slots-open-mode').addEventListener('click',()=>{settings.mode='open';syncSettings()});
+byId('slots-private-mode').addEventListener('click',()=>{settings.mode='private';syncSettings()});
+byId('slots-start').addEventListener('click',()=>{
+ if(slotState&&!slotState.finished&&slotState.players.some(p=>p.placed>0)&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;
+ startSlots();
+});
+byId('slots-cancel').addEventListener('click',()=>{showSlotsPlay();renderSlots()});
+byId('slots-reset').addEventListener('click',openSlotsSetup);
+byId('slots-again').addEventListener('click',()=>startSlots(makeNumbers(),{count:slotState.players.length,mode:slotState.mode}));
+byId('slots-handoff-next').addEventListener('click',()=>{if(!slotState||!slotState.handoff)return;slotState.handoff=false;renderSlots()});
+let slotsHelpTrigger=null;
+function openSlotsHelp(id){slotsHelpTrigger=byId(id);byId('slots-help').hidden=false;byId('slots-help-close').focus()}
+byId('slots-setup-help').addEventListener('click',()=>openSlotsHelp('slots-setup-help'));
+byId('slots-help-open').addEventListener('click',()=>openSlotsHelp('slots-help-open'));
+byId('slots-help-close').addEventListener('click',()=>{byId('slots-help').hidden=true;slotsHelpTrigger?.focus()});
+byId('slots-help').addEventListener('click',e=>{if(e.target===byId('slots-help'))byId('slots-help-close').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('slots-help').hidden)byId('slots-help-close').click()});
+
+const installButton=document.getElementById('install-app');
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installButton.hidden=false});
+installButton.addEventListener('click',async()=>{if(!installPrompt)return;const prompt=installPrompt;installPrompt=null;installButton.hidden=true;try{await prompt.prompt();await prompt.userChoice}catch{}});
+window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(err=>console.warn('Offline setup:',err)));
+}
+</script></body></html>
