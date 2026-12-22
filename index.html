@@ -487,6 +487,31 @@ button.dilemma-card{cursor:pointer;touch-action:manipulation}button.dilemma-card
 .dilemma-history{border:1px solid #4c5d78;border-radius:10px;background:#1b2539;padding:10px;margin-bottom:12px}
 .dilemma-history summary{cursor:pointer;color:#cddbf1;font-size:13px;font-weight:750}.dilemma-history-row{display:flex;gap:6px;align-items:center;border-top:1px solid #3b4a62;padding:8px 0;font-size:11px;flex-wrap:wrap;color:#d2deef}.dilemma-history-row>b{color:#ffce72}
 @media(min-width:600px){.dilemma-scores,.dilemma-result-grid{grid-template-columns:repeat(var(--dilemma-total,4),minmax(0,1fr))}}
+.space-view{flex:1;min-height:0;overflow:auto;padding:12px 10px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 75%)}
+.space-setup{max-width:490px;margin:auto;border:1px solid #46516a;border-radius:20px;background:#20283e;padding:20px 18px}
+.space-setup h2{font-size:23px;margin:0 0 8px}.space-setup p{color:#c8d3e5;font-size:13px;line-height:1.5;margin:8px 0 17px}.space-setup label{display:block;font-size:14px;font-weight:850;margin:16px 0 8px}.space-setup .slots-choice{padding:10px 6px;min-width:0}.space-setup .slots-choice:disabled{opacity:.4;cursor:default}.space-setup .slots-ghost{margin-top:8px;width:100%}
+.space-inner{max-width:740px;margin:auto}
+.space-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:7px}
+.space-score.p0,.space-cell.p0,.space-turn.p0,.space-pieces.p0{--pc:#73d2f5;--pf:#25536d}
+.space-score.p1,.space-cell.p1,.space-turn.p1,.space-pieces.p1{--pc:#f3a6e0;--pf:#653c60}
+.space-score.p2,.space-cell.p2,.space-turn.p2,.space-pieces.p2{--pc:#89debd;--pf:#2b6454}
+.space-score.p3,.space-cell.p3,.space-turn.p3,.space-pieces.p3{--pc:#c4a4ff;--pf:#56417d}
+.space-score{background:var(--pf);border:1px solid var(--pc);border-radius:10px;padding:7px 9px;min-width:0;opacity:.8}.space-score.active{box-shadow:inset 0 0 0 1px var(--pc);opacity:1}.space-score span,.space-score strong,.space-score small{display:block}.space-score span{font-size:11px;font-weight:800;color:var(--pc)}.space-score strong{font-size:20px;font-variant-numeric:tabular-nums}.space-score small{font-size:10px;color:#e0e7f2;white-space:normal}
+.space-turn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin-bottom:7px;background:#20283e;border:1px solid var(--pc,#596681);border-radius:10px}.space-turn strong{font-size:15px;color:var(--pc,#ffce72)}.space-turn span{font-size:11px;color:#c9d5e8}
+.space-board{display:grid;grid-template-columns:repeat(var(--space-n,8),minmax(0,1fr));grid-template-rows:repeat(var(--space-n,8),minmax(0,1fr));gap:2px;background:#101727;border:1px solid #52617b;border-radius:9px;padding:4px;width:100%;max-width:700px;aspect-ratio:1;margin:auto;touch-action:manipulation}
+.space-cell{min-width:0;min-height:0;padding:0;border:1px solid #344154;border-radius:2px;background:#222d40;position:relative;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;color:var(--pc,#fff)}
+.space-cell.occupied{background:var(--pf);border-color:var(--pc);cursor:default}.space-cell.enclosed{background:var(--pf);border:1px dashed var(--pc);opacity:.55}.space-cell.preview{background:var(--pc);border-color:#fff;box-shadow:inset 0 0 0 1px #fff;z-index:1;opacity:.88}.space-cell.preview.anchor{outline:2px solid white;outline-offset:0}
+.space-cell.seed:after{content:"";width:40%;height:40%;background:var(--pc);border-radius:50%;box-shadow:0 0 3px var(--pc)}
+.space-cell:focus-visible{outline:2px solid white;z-index:2}.space-cell:disabled{cursor:default}
+.space-board.dense{gap:1px;padding:3px}.space-board.dense .space-cell{border-radius:1px}
+.space-feedback{min-height:20px;text-align:center;font-size:12px;font-weight:750;color:#d0dbed;margin:8px 0}
+.space-pieces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:700px;margin:auto}
+.space-piece{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#20283e;border:1px solid #526580;border-radius:8px;color:#cfdaed;min-width:0;padding:4px 2px;cursor:pointer}.space-piece.selected{border:2px solid var(--pc);background:var(--pf)}.space-piece:disabled{opacity:.34;cursor:default}.space-piece small{font-size:10px;font-weight:850;line-height:1}
+.space-mini{width:34px;max-width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:1px}.space-mini i{display:block;min-width:0;min-height:0}.space-mini i.on{background:var(--pc);border-radius:1px}
+.space-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.space-actions button:disabled{opacity:.4;cursor:default}
+.space-result{text-align:center;border:1px solid #65718e;background:#242e45;border-radius:13px;padding:14px;margin:12px 0}.space-result h2{font-size:22px;color:#ffce72;margin:0 0 7px}.space-result p{color:#d4ddef;font-size:13px;line-height:1.5;margin:0 0 12px}
+@media(min-width:600px){.space-scores{grid-template-columns:repeat(var(--space-players,4),minmax(0,1fr))}.space-board{gap:3px}.space-board.dense{gap:2px}.space-mini{width:43px}}
+@media(max-width:360px){.space-view{padding-inline:6px}.space-board{gap:1px}.space-pieces{gap:3px}.space-mini{width:29px}.space-piece{padding:3px 1px}}
 </style>
 </head>
 <body>
@@ -506,10 +531,10 @@ button.dilemma-card{cursor:pointer;touch-action:manipulation}button.dilemma-card
 <button type="button" class="game ready" id="open-dilemma"><span class="glyph" aria-hidden="true">😷</span><span class="tag">PLAY</span><span class="player-tag">1~4인</span><span><span class="game-title">죄수의 딜레마</span><span class="game-desc" style="display:block">협력할 것인가, 배신할 것인가</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
-<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
+<button type="button" class="game ready" id="open-space"><span class="glyph" aria-hidden="true">🟦</span><span class="tag">PLAY</span><span class="player-tag">1~4인</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">블록으로 영역을 넓혀라</span></span></button>
 <button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
-</div><footer class="release-version">Ver 0.1.144</footer></main>
-<section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong><div class="stage-actions"><div class="stage-action-group" id="stage-actions-cup" hidden><button id="cup-toolbar-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="cup-toolbar-help" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-slots" hidden><button id="slots-reset" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="slots-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-edge" hidden><button id="edge-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="edge-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-treasure" hidden><button id="treasure-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="treasure-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-gomoku" hidden><button id="gomoku-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="gomoku-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-balance" hidden><button id="balance-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="balance-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-drop" hidden><button id="drop-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="drop-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-cube" hidden><button id="cube-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="cube-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-chain" hidden><button id="chain-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="chain-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-butter" hidden><button id="butter-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="butter-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-memory" hidden><button id="memory-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="memory-help-open" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-dilemma" hidden><button id="dilemma-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="dilemma-help-open" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div></div></header><iframe id="cup-frame" title="컵 게임"></iframe>
+</div><footer class="release-version">Ver 0.1.145</footer></main>
+<section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong><div class="stage-actions"><div class="stage-action-group" id="stage-actions-cup" hidden><button id="cup-toolbar-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="cup-toolbar-help" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-slots" hidden><button id="slots-reset" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="slots-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-edge" hidden><button id="edge-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="edge-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-treasure" hidden><button id="treasure-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="treasure-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-gomoku" hidden><button id="gomoku-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="gomoku-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-balance" hidden><button id="balance-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="balance-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-drop" hidden><button id="drop-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="drop-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-cube" hidden><button id="cube-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="cube-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-chain" hidden><button id="chain-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="chain-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-butter" hidden><button id="butter-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="butter-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-memory" hidden><button id="memory-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="memory-help-open" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-dilemma" hidden><button id="dilemma-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="dilemma-help-open" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-space" hidden><button id="space-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="space-help-open" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div></div></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
 <section class="slots-setup" id="slots-setup">
@@ -827,6 +852,29 @@ button.dilemma-card{cursor:pointer;touch-action:manipulation}button.dilemma-card
  <div id="dilemma-help" class="slots-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="dilemma-help-title"><h2 id="dilemma-help-title">죄수의 딜레마 · 게임방법</h2><ol><li>총 3~4명으로 진행합니다. 부족한 인원은 AI가 채웁니다.</li><li>매 라운드 60%는 전원 자유 선택, 20%는 한 명 강제 침묵, 20%는 한 명 강제 배신입니다. 내 카드만 비공개로 확인합니다.</li><li>모두 카드를 확인하면 대화합니다. 협력을 약속하거나 강제 카드라고 주장할 수 있습니다. 발언은 실제 선택과 다를 수 있습니다.</li><li>각자 선택을 비공개로 확정한 뒤 동시에 공개합니다. 자발과 강제의 점수는 같습니다.</li><li>모두 침묵하면 각 +2점, 한 사람만 배신하면 그 사람 +4점 나머지 -1점, 두 사람 이상 배신하면 모두 -1점, 전원 배신하면 모두 -3점입니다.</li><li>5~10라운드 중 무작위로 종료됩니다. 종료 라운드는 미리 공개하지 않습니다. 누적 점수가 높은 사람이 승리하며 동점은 공동 우승입니다.</li></ol><button id="dilemma-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
+<div id="space-view" class="space-view" hidden>
+ <section id="space-setup" class="space-setup">
+  <h2>공간의 욕심</h2><p>블록을 이어 내 영역을 넓히고, 빈 공간을 둘러싸세요.</p>
+  <label id="space-human-label">참여 인원</label><div id="space-human-options" class="slots-options" role="group" aria-labelledby="space-human-label"><button class="slots-choice" type="button" data-human="1">1명</button><button class="slots-choice" type="button" data-human="2">2명</button><button class="slots-choice" type="button" data-human="3">3명</button><button class="slots-choice" type="button" data-human="4">4명</button></div>
+  <label id="space-total-label">게임 정원</label><div id="space-total-options" class="slots-options" role="group" aria-labelledby="space-total-label"><button class="slots-choice" type="button" data-total="2">2명</button><button class="slots-choice" type="button" data-total="3">3명</button><button class="slots-choice" type="button" data-total="4">4명</button></div>
+  <label id="space-size-label">게임판 크기</label><div id="space-size-options" class="slots-options" role="group" aria-labelledby="space-size-label"></div>
+  <p id="space-config-info" class="space-note"></p>
+  <button id="space-start" class="slots-primary" type="button">게임 시작</button><button id="space-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button>
+ </section>
+ <div id="space-play" class="space-inner" hidden>
+  <div id="space-scores" class="space-scores"></div>
+  <div id="space-turn-box" class="space-turn"><strong id="space-turn"></strong><span id="space-turn-info"></span></div>
+  <div id="space-board" class="space-board" role="group" aria-label="영역 배치판"></div>
+  <div id="space-controls" class="space-controls">
+   <p id="space-feedback" class="space-feedback" aria-live="polite"></p>
+   <div id="space-pieces" class="space-pieces" role="group" aria-label="남은 블록"></div>
+   <div class="space-actions"><button id="space-rotate" class="slots-ghost" type="button">↻ 회전</button><button id="space-place" class="slots-primary" type="button">배치</button></div>
+  </div>
+  <section id="space-result" class="space-result" hidden><h2 id="space-result-title"></h2><p id="space-result-desc"></p><button id="space-again" class="slots-primary" type="button">다시 하기</button></section>
+ </div>
+ <div id="space-help" class="slots-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="space-help-title"><h2 id="space-help-title">공간의 욕심 · 게임방법</h2><ol><li>각 플레이어는 같은 종류와 수의 블록으로 시작합니다. 자기 색 시작점부터 영역을 넓혀 갑니다.</li><li>남은 블록 중 하나를 선택하고 회전시킨 뒤 게임판에 놓습니다. 새 블록은 기존 자기 영역과 상하좌우로 맞닿아야 하며, 다른 블록과 겹칠 수 없습니다.</li><li>한 번 누르면 놓을 위치를 미리 봅니다. 같은 위치를 다시 누르거나 배치 버튼을 누르면 확정합니다.</li><li>블록이 놓인 칸마다 1점입니다. 판 가장자리와 연결되지 않고 오직 자기 색으로 둘러싸인 빈 공간도 칸당 1점으로 계산됩니다. 포위 영역은 옅은 색으로 표시됩니다.</li><li>모든 블록을 사용했거나 더 이상 놓을 수 없으면 자동으로 차례를 넘깁니다. 전원 배치 불가 상태에서 게임이 끝나며 영역 점수가 높은 사람이 승리합니다.</li></ol><button id="space-help-close" class="slots-primary" type="button">확인</button></section></div>
+</div>
+
 </section>
 <script>
 "use strict";
@@ -845,13 +893,14 @@ const chainPlay=byId('open-color-chain'),chainView=byId('chain-view');
 const butterPlay=byId('open-butter'),butterView=byId('butter-view');
 const memoryPlay=byId('open-memory'),memoryView=byId('memory-view');
 const dilemmaPlay=byId('open-dilemma'),dilemmaView=byId('dilemma-view');
+const spacePlay=byId('open-space'),spaceView=byId('space-view');
 let activeGame=null,initialized=false;
 function enterGame(game){
  activeGame=game;home.hidden=true;stage.hidden=false;
- frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';cubeView.hidden=game!=='cube';chainView.hidden=game!=='chain';butterView.hidden=game!=='butter';memoryView.hidden=game!=='memory';dilemmaView.hidden=game!=='dilemma';
- const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':game==='cube'?'3×3 큐브':game==='chain'?'색깔 연쇄':game==='butter'?'연쇄 폭발':game==='memory'?'메모리 게임':game==='dilemma'?'죄수의 딜레마':'균형의 법칙';
+ frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';cubeView.hidden=game!=='cube';chainView.hidden=game!=='chain';butterView.hidden=game!=='butter';memoryView.hidden=game!=='memory';dilemmaView.hidden=game!=='dilemma';spaceView.hidden=game!=='space';
+ const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':game==='cube'?'3×3 큐브':game==='chain'?'색깔 연쇄':game==='butter'?'연쇄 폭발':game==='memory'?'메모리 게임':game==='dilemma'?'죄수의 딜레마':game==='space'?'공간의 욕심':'균형의 법칙';
  stageTitle.textContent=title;document.title=title+' | Mini Games';
- for(const key of ['cup','slots','edge','treasure','gomoku','balance','drop','cube','chain','butter','memory','dilemma'])byId('stage-actions-'+key).hidden=key!==game;
+ for(const key of ['cup','slots','edge','treasure','gomoku','balance','drop','cube','chain','butter','memory','dilemma','space'])byId('stage-actions-'+key).hidden=key!==game;
  if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
  if(game==='slots'&&!slotState)openSlotsSetup();
  if(game==='edge'&&!edgeState)openEdgeSetup();
@@ -864,6 +913,7 @@ function enterGame(game){
  if(game==='butter'&&!butterState)openButterSetup();
  if(game==='memory'){if(!memoryState)openMemorySetup();else {renderMemory();memorySchedule()}}
  if(game==='dilemma'){if(!dilemmaState)openDilemmaSetup();else renderDilemma()}
+ if(game==='space'){if(!spaceState)openSpaceSetup();else {renderSpace();spaceSchedule()}}
  back.focus();
 }
 byId('cup-toolbar-settings').addEventListener('click',()=>{const doc=frame.contentDocument;if(doc?.getElementById('setup')?.classList.contains('hidden'))doc.getElementById('restart')?.click()});
@@ -880,6 +930,7 @@ chainPlay.addEventListener('click',()=>enterGame('chain'));
 butterPlay.addEventListener('click',()=>enterGame('butter'));
 memoryPlay.addEventListener('click',()=>enterGame('memory'));
 dilemmaPlay.addEventListener('click',()=>enterGame('dilemma'));
+spacePlay.addEventListener('click',()=>enterGame('space'));
 back.addEventListener('click',()=>{
  if(activeGame==='gomoku')cancelGomokuAI();
  if(activeGame==='balance'){balanceHelpResume=false;pauseBalance();byId('balance-help').hidden=true;}
@@ -889,8 +940,9 @@ back.addEventListener('click',()=>{
  if(activeGame==='butter'){butterHelpResume=false;pauseButter();byId('butter-help').hidden=true;}
  if(activeGame==='memory'){memoryStopTimer();byId('memory-help').hidden=true;}
  if(activeGame==='dilemma'){dilemmaHideSecrets();byId('dilemma-help').hidden=true;}
+ if(activeGame==='space'){spaceStopTimer();byId('space-help').hidden=true;}
  stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;byId('treasure-help').hidden=true;byId('gomoku-help').hidden=true;byId('balance-help').hidden=true;
- document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:activeGame==='cube'?cubePlay:activeGame==='chain'?chainPlay:activeGame==='butter'?butterPlay:activeGame==='memory'?memoryPlay:activeGame==='dilemma'?dilemmaPlay:play).focus();
+ document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:activeGame==='cube'?cubePlay:activeGame==='chain'?chainPlay:activeGame==='butter'?butterPlay:activeGame==='memory'?memoryPlay:activeGame==='dilemma'?dilemmaPlay:activeGame==='space'?spacePlay:play).focus();
 });
 const slotKey='miniGames.slots.best.v1';
 let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
@@ -2565,6 +2617,91 @@ byId('dilemma-help-open').addEventListener('click',()=>{dilemmaHideSecrets();if(
 byId('dilemma-help-close').addEventListener('click',closeDilemmaHelp);byId('dilemma-help').addEventListener('click',e=>{if(e.target===byId('dilemma-help'))closeDilemmaHelp()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('dilemma-help').hidden)closeDilemmaHelp()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&activeGame==='dilemma'){dilemmaHideSecrets();if(dilemmaState&&!byId('dilemma-play').hidden)renderDilemma()}});
+
+const spaceShapes=[[[0,0]],[[0,0],[1,0]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,1]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[0,1],[0,2],[1,2]],[[1,0],[2,0],[0,1],[1,1]]];
+const spaceSizes={2:[8,10,16],3:[10,12,16],4:[12,14,16]};
+let spaceSettings={human:2,total:2,size:8},spaceState=null,spaceTimer=null;
+function spaceShape(id,rot=0){
+ let a=spaceShapes[id].map(p=>p.slice());for(let i=0;i<rot%4;i++)a=a.map(([x,y])=>[-y,x]);
+ const x=Math.min(...a.map(p=>p[0])),y=Math.min(...a.map(p=>p[1]));return a.map(([u,v])=>[u-x,v-y]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+}
+function spaceNeighbors(i,n){const x=i%n,y=Math.floor(i/n),a=[];if(x)a.push(i-1);if(x<n-1)a.push(i+1);if(y)a.push(i-n);if(y<n-1)a.push(i+n);return a}
+function spacePlacement(board,n,owner,id,rot,anchor){
+ if(!Number.isInteger(anchor)||anchor<0||anchor>=n*n||!spaceShapes[id])return null;
+ const a=spaceShape(id,rot),[ox,oy]=a[0],x=anchor%n,y=Math.floor(anchor/n),cells=[];
+ for(const [u,v] of a){const px=x+u-ox,py=y+v-oy;if(px<0||px>=n||py<0||py>=n||board[px+py*n]!==-1)return null;cells.push(px+py*n)}
+ return cells.some(i=>spaceNeighbors(i,n).some(j=>board[j]===owner))?cells:null;
+}
+function spaceTerritories(board,n,total){
+ const owned=Array(total).fill(0),enclosed=Array(total).fill(0),areas=Array(n*n).fill(-1),seen=new Set();
+ board.forEach((p,i)=>{if(p>=0)owned[p]++;else if(!seen.has(i)){let q=[i],border=false,bounds=new Set();seen.add(i);for(let k=0;k<q.length;k++){const j=q[k],x=j%n,y=Math.floor(j/n);if(!x||x===n-1||!y||y===n-1)border=true;for(const t of spaceNeighbors(j,n)){if(board[t]>=0)bounds.add(board[t]);else if(!seen.has(t)){seen.add(t);q.push(t)}}}if(!border&&bounds.size===1){const p=[...bounds][0];enclosed[p]+=q.length;for(const j of q)areas[j]=p}}});
+ return {owned,enclosed,areas,scores:owned.map((x,i)=>x+enclosed[i])};
+}
+function spaceInventory(n,total){
+ const inv=Array(7).fill(1),target=Math.max(21,Math.floor((n*n-total)*.82/total)),order=[3,4,5,1,6,2,0];let sum=21,k=0;
+ while(sum<target){const id=order[k++%7],cost=spaceShapes[id].length;if(sum+cost<=target){inv[id]++;sum+=cost}}
+ return inv;
+}
+function spaceSeeds(n,total,rng=Math.random){
+ let a=total===2?[[0,0],[n-1,n-1]]:total===3?[[Math.floor(n/2),0],[0,n-2],[n-1,n-2]]:[[0,0],[n-1,0],[n-1,n-1],[0,n-1]];
+ const r=Math.floor(rng()*4);for(let j=0;j<r;j++)a=a.map(([x,y])=>[n-1-y,x]);
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.map(([x,y])=>y*n+x);
+}
+const spaceRotations=spaceShapes.map((_,id)=>{const seen=new Set();return [0,1,2,3].filter(r=>{const k=JSON.stringify(spaceShape(id,r));if(seen.has(k))return false;seen.add(k);return true})});
+function spaceMoves(g,p,first=false){
+ const out=[],inv=g.players[p].inv;
+ for(let id=0;id<inv.length;id++){if(!inv[id])continue;for(const rot of spaceRotations[id])for(let a=0;a<g.board.length;a++){if(g.board[a]!==-1)continue;const cells=spacePlacement(g.board,g.n,p,id,rot,a);if(cells){const move={id,rot,a,cells};if(first)return move;out.push(move)}}}return first?null:out;
+}
+function spaceStopTimer(){if(spaceTimer!==null){clearTimeout(spaceTimer);spaceTimer=null}}
+function spaceName(i,g=spaceState){return g.players[i].ai?'AI '+(i-g.human+1):'플레이어 '+(i+1)}
+function spaceRenderSettings(){
+ const s=spaceSettings;
+ for(const b of byId('space-human-options').querySelectorAll('button')){const on=Number(b.dataset.human)===s.human;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}
+ for(const b of byId('space-total-options').querySelectorAll('button')){const n=Number(b.dataset.total),on=n===s.total;b.disabled=n<s.human;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}
+ const sizes=byId('space-size-options');sizes.replaceChildren();for(const n of spaceSizes[s.total]){const b=document.createElement('button');b.type='button';b.className='slots-choice'+(s.size===n?' selected':'');b.textContent=n+'×'+n+(n===16?' · 폴드':'');b.setAttribute('aria-pressed',s.size===n);b.addEventListener('click',()=>{s.size=n;spaceRenderSettings()});sizes.append(b)}
+ const inv=spaceInventory(s.size,s.total);byId('space-config-info').textContent='사람 '+s.human+'명 · AI '+(s.total-s.human)+'명 · 각자 블록 '+inv.reduce((a,b)=>a+b,0)+'개';
+}
+function openSpaceSetup(){spaceStopTimer();byId('space-help').hidden=true;byId('space-setup').hidden=false;byId('space-play').hidden=true;byId('space-cancel').hidden=!spaceState;spaceRenderSettings()}
+function startSpace(opts=spaceSettings,rng=Math.random){
+ spaceStopTimer();const human=Math.max(1,Math.min(4,opts.human)),total=Math.max(2,human,Math.min(4,opts.total)),n=spaceSizes[total].includes(opts.size)?opts.size:spaceSizes[total][0];
+ spaceSettings={human,total,size:n};const seeds=spaceSeeds(n,total,rng),board=Array(n*n).fill(-1);seeds.forEach((a,i)=>board[a]=i);
+ spaceState={human,total,n,board,seeds,players:Array.from({length:total},(_,i)=>({ai:i>=human,inv:spaceInventory(n,total)})),turn:Math.floor(rng()*total),id:null,rot:0,anchor:null,preview:null,finished:false,message:''};
+ byId('space-setup').hidden=true;byId('space-play').hidden=false;spaceSelectDefault();renderSpace();spaceSchedule();
+}
+function spaceSelectDefault(){const g=spaceState;const m=spaceMoves(g,g.turn,true);g.id=m?.id??null;g.rot=m?.rot??0;g.anchor=null;g.preview=null}
+function spacePlayable(){const g=spaceState;return !!g&&!g.finished&&!g.players[g.turn].ai&&!byId('space-play').hidden}
+function spaceSelect(id){if(!spacePlayable()||!spaceState.players[spaceState.turn].inv[id])return;const g=spaceState;g.id=id;g.rot=0;g.anchor=null;g.preview=null;g.message='놓을 위치를 선택하세요.';renderSpace()}
+function spaceRotate(){if(!spacePlayable()||spaceState.id===null)return;const g=spaceState;g.rot=(g.rot+1)%4;if(g.anchor!==null){g.preview=spacePlacement(g.board,g.n,g.turn,g.id,g.rot,g.anchor);if(!g.preview)g.message='회전한 블록을 이 위치에 놓을 수 없습니다.';else g.message='같은 위치를 다시 누르면 배치합니다.'}renderSpace()}
+function spaceTap(a){if(!spacePlayable()||spaceState.id===null)return;const g=spaceState;if(g.anchor===a&&g.preview)return spaceCommit(g.id,g.rot,a);g.anchor=a;g.preview=spacePlacement(g.board,g.n,g.turn,g.id,g.rot,a);g.message=g.preview?'같은 위치를 다시 누르면 배치합니다.':'빈 칸에 자기 영역과 맞닿도록 놓으세요.';renderSpace()}
+function spaceCommit(id,rot,a){
+ const g=spaceState;if(!g||g.finished||!g.players[g.turn].inv[id])return false;const cells=spacePlacement(g.board,g.n,g.turn,id,rot,a);if(!cells)return false;
+ for(const i of cells)g.board[i]=g.turn;g.players[g.turn].inv[id]--;const prev=g.turn;let skipped=[];
+ for(let i=1;i<=g.total;i++){const p=(prev+i)%g.total;if(spaceMoves(g,p,true)){g.turn=p;g.message=skipped.length?skipped.join(', ')+' 배치 불가 · 차례 넘김':'';spaceSelectDefault();renderSpace();spaceSchedule();return true}skipped.push(spaceName(p,g))}
+ g.finished=true;g.preview=null;g.anchor=null;g.id=null;g.message='모두 배치할 수 없습니다.';renderSpace();spaceStopTimer();return true;
+}
+function spaceAIMove(g){
+ const p=g.turn,moves=spaceMoves(g,p);let ranked=moves.map(m=>{const cells=new Set(m.cells),near=new Set(),rivals=new Set();let center=0;for(const i of cells){center+=1-(Math.abs(i%g.n-(g.n-1)/2)+Math.abs(Math.floor(i/g.n)-(g.n-1)/2))/g.n;for(const j of spaceNeighbors(i,g.n)){if(g.board[j]===-1&&!cells.has(j))near.add(j);else if(g.board[j]>=0&&g.board[j]!==p)rivals.add(j)}}return {m,v:m.cells.length*3+near.size*.55+rivals.size*.9+center*.25+Math.random()*.2}});
+ ranked.sort((a,b)=>b.v-a.v);const base=spaceTerritories(g.board,g.n,g.total);let best=null,bv=-Infinity;for(const {m,v} of ranked.slice(0,20)){const b=g.board.slice();for(const i of m.cells)b[i]=p;const after=spaceTerritories(b,g.n,g.total);let score=v+(after.enclosed[p]-base.enclosed[p])*3;for(let i=0;i<g.total;i++)if(i!==p)score+=(base.enclosed[i]-after.enclosed[i])*1.5;if(score>bv){bv=score;best=m}}return best;
+}
+function spaceSchedule(){spaceStopTimer();const g=spaceState;if(!g||g.finished||!g.players[g.turn].ai||activeGame!=='space'||stage.hidden||byId('space-play').hidden||!byId('space-help').hidden||document.hidden)return;spaceTimer=setTimeout(()=>{spaceTimer=null;if(g!==spaceState||stage.hidden||activeGame!=='space'||document.hidden)return;const m=spaceAIMove(g);if(m)spaceCommit(m.id,m.rot,m.a)},650)}
+function renderSpace(){
+ const g=spaceState;if(!g||byId('space-play').hidden)return;const t=spaceTerritories(g.board,g.n,g.total),human=!g.players[g.turn].ai&&!g.finished;
+ const scores=byId('space-scores');scores.style.setProperty('--space-players',g.total);scores.replaceChildren();for(let p=0;p<g.total;p++){const box=document.createElement('div');box.className='space-score p'+p+(p===g.turn&&!g.finished?' active':'');const name=document.createElement('span'),score=document.createElement('strong'),detail=document.createElement('small');name.textContent=spaceName(p,g);score.textContent=t.scores[p]+'점';detail.textContent='블록 '+t.owned[p]+' · 포위 '+t.enclosed[p];box.append(name,score,detail);scores.append(box)}
+ byId('space-turn-box').className='space-turn p'+g.turn;byId('space-turn').textContent=g.finished?'게임 종료':spaceName(g.turn,g)+' 차례';byId('space-turn-info').textContent=g.finished?'':human?'블록을 선택하세요':'배치 위치를 생각 중…';
+ const board=byId('space-board');board.style.setProperty('--space-n',g.n);board.className='space-board'+(g.n>=12?' dense':'');board.replaceChildren();const preview=new Set(g.preview||[]);
+ for(let i=0;i<g.board.length;i++){const b=document.createElement('button');b.type='button';const p=g.board[i],e=t.areas[i];b.className='space-cell'+(p>=0?' occupied p'+p+(g.seeds.includes(i)?' seed':''):preview.has(i)?' preview p'+g.turn+(i===g.anchor?' anchor':''):e>=0?' enclosed p'+e:'');b.disabled=!human||p>=0;b.setAttribute('aria-label',(Math.floor(i/g.n)+1)+'행 '+(i%g.n+1)+'열'+(p>=0?' '+spaceName(p,g):e>=0?' '+spaceName(e,g)+' 포위 영역':''));b.addEventListener('click',()=>spaceTap(i));board.append(b)}
+ byId('space-controls').hidden=g.finished;byId('space-feedback').textContent=g.message||(human?'블록 선택 → 위치 선택 → 배치':'AI 대기 중');const pieces=byId('space-pieces');pieces.className='space-pieces p'+g.turn;pieces.replaceChildren();
+ for(let i=0;i<spaceShapes.length;i++){const b=document.createElement('button');b.type='button';const selected=i===g.id;const cnt=g.players[g.turn].inv[i];b.className='space-piece'+(selected?' selected':'');b.disabled=!human||!cnt;b.setAttribute('aria-label',spaceShapes[i].length+'칸 블록, '+cnt+'개 남음');b.setAttribute('aria-pressed',selected);const mini=document.createElement('span');mini.className='space-mini';const a=spaceShape(i,selected?g.rot:0);for(let j=0;j<16;j++){const k=document.createElement('i');if(a.some(([x,y])=>x===j%4&&y===Math.floor(j/4)))k.className='on';mini.append(k)}const count=document.createElement('small');count.textContent='×'+cnt;b.append(mini,count);b.addEventListener('click',()=>spaceSelect(i));pieces.append(b)}
+ byId('space-rotate').disabled=!human||g.id===null;byId('space-place').disabled=!human||!g.preview;
+ byId('space-result').hidden=!g.finished;if(g.finished){const max=Math.max(...t.scores),win=t.scores.map((s,p)=>s===max?spaceName(p,g):null).filter(Boolean);byId('space-result-title').textContent=win.length===1?win[0]+' 승리!':'공동 1위';byId('space-result-desc').textContent=win.join(' · ')+' / '+max+'점'+(win.length>1?' · 무승부':'')}
+}
+byId('space-human-options').addEventListener('click',e=>{const n=Number(e.target.closest('button')?.dataset.human);if(!n)return;spaceSettings.human=n;if(n>spaceSettings.total){spaceSettings.total=n;spaceSettings.size=spaceSizes[n][0]}spaceRenderSettings()});
+byId('space-total-options').addEventListener('click',e=>{const n=Number(e.target.closest('button')?.dataset.total);if(!n||n<spaceSettings.human)return;spaceSettings.total=n;if(!spaceSizes[n].includes(spaceSettings.size))spaceSettings.size=spaceSizes[n][0];spaceRenderSettings()});
+byId('space-start').addEventListener('click',()=>startSpace());byId('space-again').addEventListener('click',()=>startSpace());
+byId('space-cancel').addEventListener('click',()=>{byId('space-setup').hidden=true;byId('space-play').hidden=false;renderSpace();spaceSchedule()});
+byId('space-settings').addEventListener('click',openSpaceSetup);byId('space-rotate').addEventListener('click',spaceRotate);byId('space-place').addEventListener('click',()=>{if(spacePlayable()&&spaceState.preview)spaceCommit(spaceState.id,spaceState.rot,spaceState.anchor)});
+byId('space-help-open').addEventListener('click',()=>{spaceStopTimer();byId('space-help').hidden=false});byId('space-help-close').addEventListener('click',()=>{byId('space-help').hidden=true;spaceSchedule()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)spaceStopTimer();else spaceSchedule()});
 
 const installButton=document.getElementById('install-app');
 let installPrompt=null;
