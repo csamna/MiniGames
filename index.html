@@ -302,7 +302,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
-</div><footer class="release-version">Ver 0.1.106</footer></main>
+</div><footer class="release-version">Ver 0.1.107</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -410,7 +410,14 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div id="gomoku-view" class="gomoku-view" hidden>
 <section class="gomoku-setup" id="gomoku-setup">
 <h2>오목 · 게임 설정</h2>
-<p>한 대의 기기로 두 사람이 번갈아 플레이합니다.</p>
+<label id="gomoku-mode-label">대전 방식</label>
+<div class="slots-options" id="gomoku-mode-options" role="group" aria-labelledby="gomoku-mode-label"><button class="slots-choice" type="button" data-mode="local" aria-pressed="true">2인 대결</button><button class="slots-choice" type="button" data-mode="ai" aria-pressed="false">AI 대전</button></div>
+<div id="gomoku-ai-settings" hidden>
+<label id="gomoku-difficulty-label">AI 난이도</label>
+<div class="slots-options" id="gomoku-difficulty-options" role="group" aria-labelledby="gomoku-difficulty-label"><button class="slots-choice" type="button" data-difficulty="easy" aria-pressed="false">쉬움</button><button class="slots-choice" type="button" data-difficulty="medium" aria-pressed="true">보통</button><button class="slots-choice" type="button" data-difficulty="hard" aria-pressed="false">어려움</button></div>
+<label id="gomoku-color-label">내 돌</label>
+<div class="slots-options" id="gomoku-color-options" role="group" aria-labelledby="gomoku-color-label"><button class="slots-choice" type="button" data-color="1" aria-pressed="true">⚫ 흑돌 선공</button><button class="slots-choice" type="button" data-color="2" aria-pressed="false">⚪ 백돌 후공</button></div>
+</div>
 <label id="gomoku-size-label">바둑판 크기</label>
 <div class="slots-options" id="gomoku-size-options" role="group" aria-labelledby="gomoku-size-label"><button class="slots-choice" type="button" data-size="13" aria-pressed="false">13×13</button><button class="slots-choice" type="button" data-size="15" aria-pressed="true">15×15</button><button class="slots-choice" type="button" data-size="19" aria-pressed="false">19×19</button></div>
 <label id="gomoku-rule-label">승리 조건</label>
@@ -421,7 +428,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button id="gomoku-setup-help" class="slots-ghost" type="button">? 게임방법</button>
 </section>
 <div class="gomoku-inner" id="gomoku-play-screen" hidden>
-<div class="gomoku-players"><div class="gomoku-player" id="gomoku-black-player"><span class="stone-sample black"></span><div><strong>PLAYER 1 · 흑</strong><span class="detail" id="gomoku-black-status"></span></div></div><div class="gomoku-player" id="gomoku-white-player"><span class="stone-sample white"></span><div><strong>PLAYER 2 · 백</strong><span class="detail" id="gomoku-white-status"></span></div></div></div>
+<div class="gomoku-players"><div class="gomoku-player" id="gomoku-black-player"><span class="stone-sample black"></span><div><strong id="gomoku-black-name">PLAYER 1 · 흑</strong><span class="detail" id="gomoku-black-status"></span></div></div><div class="gomoku-player" id="gomoku-white-player"><span class="stone-sample white"></span><div><strong id="gomoku-white-name">PLAYER 2 · 백</strong><span class="detail" id="gomoku-white-status"></span></div></div></div>
 <div class="gomoku-turn"><strong id="gomoku-turn" aria-live="polite"></strong><span id="gomoku-rule-display"></span></div>
 <div class="gomoku-board-frame"><div class="gomoku-board" id="gomoku-board" role="group" aria-label="오목 착수점"></div></div>
 <div class="gomoku-action-row"><button id="gomoku-undo" type="button" class="slots-ghost">한 수 무르기</button><button id="gomoku-confirm" type="button" class="slots-primary">착수</button></div>
@@ -429,7 +436,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <section id="gomoku-result" class="gomoku-result" hidden><h2 id="gomoku-result-title"></h2><p id="gomoku-result-desc"></p><button id="gomoku-again" type="button" class="slots-primary">다시 대결</button></section>
 <div class="gomoku-controls"><button id="gomoku-settings" class="slots-ghost" type="button">게임 설정</button><button id="gomoku-help-open" class="slots-ghost" type="button">? 게임방법</button></div>
 </div>
-<div class="slots-help" id="gomoku-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="gomoku-help-title"><h2 id="gomoku-help-title">오목 · 게임방법</h2><ol><li>흑돌이 먼저 시작하며, 흑과 백이 한 수씩 번갈아 둡니다.</li><li>빈 착수점을 한 번 눌러 위치를 선택한 뒤, 같은 위치를 다시 누르거나 착수 버튼으로 확정합니다.</li><li>가로·세로·대각선 중 한 방향으로 돌 5개를 연속으로 놓으면 승리합니다. 자유룰에서는 6개 이상도 승리합니다.</li><li>정확히 5개 규칙에서는 6개 이상은 승리로 인정하지 않습니다. 두 규칙 모두 3-3 등 금수 제한은 적용하지 않습니다.</li><li>빈 칸이 없어질 때까지 승부가 나지 않으면 무승부입니다. 한 수 무르기로 마지막 착수를 취소할 수 있습니다.</li></ol><button id="gomoku-help-close" class="slots-primary" type="button">확인</button></section></div>
+<div class="slots-help" id="gomoku-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="gomoku-help-title"><h2 id="gomoku-help-title">오목 · 게임방법</h2><ol><li>흑돌이 먼저 시작하며, 흑과 백이 한 수씩 번갈아 둡니다. AI 대전에서는 난이도와 내 돌 색상을 선택할 수 있습니다.</li><li>빈 착수점을 한 번 눌러 위치를 선택한 뒤, 같은 위치를 다시 누르거나 착수 버튼으로 확정합니다.</li><li>가로·세로·대각선 중 한 방향으로 돌 5개를 연속으로 놓으면 승리합니다. 자유룰에서는 6개 이상도 승리합니다.</li><li>정확히 5개 규칙에서는 6개 이상은 승리로 인정하지 않습니다. 두 규칙 모두 3-3 등 금수 제한은 적용하지 않습니다.</li><li>빈 칸이 없어질 때까지 승부가 나지 않으면 무승부입니다. 한 수 무르기로 마지막 착수를 취소할 수 있습니다. AI 대전에서는 내 마지막 착수와 그에 대한 AI의 응수를 함께 취소합니다.</li></ol><button id="gomoku-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
 </section>
@@ -453,7 +460,7 @@ function enterGame(game){
  if(game==='slots'&&!slotState)openSlotsSetup();
  if(game==='edge'&&!edgeState)openEdgeSetup();
  if(game==='treasure'&&!treasureState)openTreasureSetup();
- if(game==='gomoku'&&!gomokuState)openGomokuSetup();
+ if(game==='gomoku'){if(!gomokuState)openGomokuSetup();else queueGomokuAI();}
  back.focus();
 }
 play.addEventListener('click',()=>enterGame('cup'));
@@ -462,6 +469,7 @@ edgePlay.addEventListener('click',()=>enterGame('edge'));
 treasurePlay.addEventListener('click',()=>enterGame('treasure'));
 gomokuPlay.addEventListener('click',()=>enterGame('gomoku'));
 back.addEventListener('click',()=>{
+ if(activeGame==='gomoku')cancelGomokuAI();
  stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;byId('treasure-help').hidden=true;byId('gomoku-help').hidden=true;
  document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:play).focus();
 });
@@ -869,20 +877,26 @@ byId('treasure-help').addEventListener('click',e=>{if(e.target===byId('treasure-
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('treasure-help').hidden)byId('treasure-help-close').click()});
 
 
-let gomokuState=null,gomokuSettings={size:15,rule:'free'};
+let gomokuState=null,gomokuSettings={size:15,rule:'free',mode:'local',difficulty:'medium',human:1},gomokuAITimer=null;
 function syncGomokuSettings(){
  byId('gomoku-size-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.size)===gomokuSettings.size)));
  byId('gomoku-rule-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rule===gomokuSettings.rule)));
+ byId('gomoku-mode-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===gomokuSettings.mode)));
+ byId('gomoku-ai-settings').hidden=gomokuSettings.mode!=='ai';
+ byId('gomoku-difficulty-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.difficulty===gomokuSettings.difficulty)));
+ byId('gomoku-color-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.color)===gomokuSettings.human)));
  byId('gomoku-rule-desc').textContent=gomokuSettings.rule==='free'?'흑과 백 모두 5개 이상 연속이면 승리합니다. 금수 규칙은 없습니다.':'흑과 백 모두 정확히 5개 연속일 때 승리합니다. 6개 이상은 승리가 아니며 금수 규칙은 없습니다.';
 }
 function openGomokuSetup(){
- if(gomokuState)gomokuSettings={size:gomokuState.size,rule:gomokuState.rule};
+ cancelGomokuAI();
+ if(gomokuState)gomokuSettings={size:gomokuState.size,rule:gomokuState.rule,mode:gomokuState.mode,difficulty:gomokuState.difficulty,human:gomokuState.human};
  syncGomokuSettings();byId('gomoku-setup').hidden=false;byId('gomoku-play-screen').hidden=true;byId('gomoku-cancel').hidden=!gomokuState;gomokuView.scrollTop=0;
 }
 function showGomokuPlay(){byId('gomoku-setup').hidden=true;byId('gomoku-play-screen').hidden=false;gomokuView.scrollTop=0}
 function startGomoku(config=gomokuSettings){
- gomokuState={size:config.size,rule:config.rule,board:Array(config.size*config.size).fill(0),turn:1,selected:null,history:[],winner:0,draw:false,winning:[]};
- showGomokuPlay();renderGomoku();
+ cancelGomokuAI();
+ gomokuState={size:config.size,rule:config.rule,mode:config.mode==='ai'?'ai':'local',difficulty:config.difficulty||'medium',human:config.human===2?2:1,board:Array(config.size*config.size).fill(0),turn:1,selected:null,history:[],winner:0,draw:false,winning:[]};
+ showGomokuPlay();renderGomoku();queueGomokuAI();
 }
 function gomokuColor(p){return p===1?'흑':'백'}
 function gomokuWinLine(board,n,index,player,rule){
@@ -899,23 +913,127 @@ function gomokuWinLine(board,n,index,player,rule){
  }
  return [];
 }
+function gomokuAITurn(g=gomokuState){return !!g&&g.mode==='ai'&&g.turn!==g.human&&!g.winner&&!g.draw}
+function gomokuPlayerName(p){const g=gomokuState;return g.mode==='ai'?(p===g.human?'나':'AI')+' · '+gomokuColor(p):'PLAYER '+p+' · '+gomokuColor(p)}
+function gomokuDifficultyName(d){return d==='easy'?'쉬움':d==='hard'?'어려움':'보통'}
 function selectGomoku(index){
- const g=gomokuState;if(!g||g.winner||g.draw||index<0||index>=g.board.length||g.board[index]!==0)return;
+ const g=gomokuState;if(!g||g.winner||g.draw||gomokuAITurn(g)||index<0||index>=g.board.length||g.board[index]!==0)return;
  if(g.selected===index){confirmGomoku();return}
  g.selected=index;renderGomoku();
 }
 function confirmGomoku(){
- const g=gomokuState;if(!g||g.winner||g.draw||g.selected===null||g.board[g.selected]!==0)return;
- const i=g.selected,player=g.turn;g.board[i]=player;g.history.push({i,player});g.selected=null;
+ const g=gomokuState;if(!g||g.winner||g.draw||gomokuAITurn(g)||g.selected===null||g.board[g.selected]!==0)return;
+ placeGomoku(g.selected);
+}
+function placeGomoku(i){
+ const g=gomokuState;if(!g||g.winner||g.draw||i<0||i>=g.board.length||g.board[i]!==0)return;
+ const player=g.turn;g.board[i]=player;g.history.push({i,player});g.selected=null;
  g.winning=gomokuWinLine(g.board,g.size,i,player,g.rule);
  if(g.winning.length)g.winner=player;
  else if(g.history.length===g.board.length)g.draw=true;
  else g.turn=3-player;
- renderGomoku();
+ renderGomoku();queueGomokuAI();
 }
+function canUndoGomoku(g=gomokuState){return !!g&&(g.mode==='ai'?g.history.some(x=>x.player===g.human):g.history.length>0)}
 function undoGomoku(){
- const g=gomokuState;if(!g||!g.history.length)return;
- const last=g.history.pop();g.board[last.i]=0;g.turn=last.player;g.selected=null;g.winner=0;g.draw=false;g.winning=[];renderGomoku();
+ const g=gomokuState;if(!canUndoGomoku(g))return;
+ cancelGomokuAI();
+ let last=g.history.pop();g.board[last.i]=0;
+ if(g.mode==='ai')while(last.player!==g.human&&g.history.length){last=g.history.pop();g.board[last.i]=0}
+ g.turn=last.player;g.selected=null;g.winner=0;g.draw=false;g.winning=[];renderGomoku();queueGomokuAI();
+}
+// Local AI search, no network or external model.
+const gomokuDirections=[[0,1],[1,0],[1,1],[1,-1]];
+function gomokuCandidates(board,n){
+ const out=new Set();let occupied=false;
+ for(let i=0;i<board.length;i++)if(board[i]){
+   occupied=true;const y=Math.floor(i/n),x=i%n;
+   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+     const yy=y+dy,xx=x+dx;if(yy>=0&&yy<n&&xx>=0&&xx<n&&board[yy*n+xx]===0)out.add(yy*n+xx);
+   }
+ }
+ if(!occupied)return [Math.floor(n/2)*n+Math.floor(n/2)];
+ if(!out.size)return board.map((v,i)=>v===0?i:-1).filter(i=>i!==-1);
+ return [...out];
+}
+function gomokuPattern(board,n,index,player,rule){
+ const old=board[index];board[index]=player;
+ const win=gomokuWinLine(board,n,index,player,rule).length>0;
+ if(win){board[index]=old;return {win:true,score:10000000}}
+ const y=Math.floor(index/n),x=index%n;let score=0,threats=0;
+ const at=(yy,xx)=>yy>=0&&yy<n&&xx>=0&&xx<n?board[yy*n+xx]:-1;
+ for(const [dy,dx] of gomokuDirections){
+  let len=1,open=0;
+  for(const sign of [-1,1]){
+   let yy=y+dy*sign,xx=x+dx*sign;
+   while(at(yy,xx)===player){len++;yy+=dy*sign;xx+=dx*sign}
+   if(at(yy,xx)===0)open++;
+  }
+  let v=0;
+  if(len===4){v=open===2?65000:open===1?9000:0;if(open)threats++}
+  else if(len===3)v=open===2?3000:open===1?350:0;
+  else if(len===2)v=open===2?180:open===1?30:0;
+  else if(len===1)v=open*8;
+  let windowScore=0;
+  for(let offset=-4;offset<=0;offset++){
+   let count=0,valid=true;
+   for(let k=0;k<5;k++){
+    const cell=at(y+(offset+k)*dy,x+(offset+k)*dx);
+    if(cell!==0&&cell!==player){valid=false;break}
+    if(cell===player)count++;
+   }
+   if(valid){const w=[0,2,18,210,4300,0][count];if(w>windowScore)windowScore=w}
+  }
+  score+=Math.max(v,windowScore);
+ }
+ if(threats>=2)score+=38000;
+ board[index]=old;return {win:false,score};
+}
+function gomokuAiRank(board,n,player,rule){
+ const center=(n-1)/2;
+ return gomokuCandidates(board,n).map(i=>{
+  const a=gomokuPattern(board,n,i,player,rule),d=gomokuPattern(board,n,i,3-player,rule);
+  const dist=Math.abs(Math.floor(i/n)-center)+Math.abs(i%n-center);
+  return {i,win:a.win,block:d.win,attack:a.score,defense:d.score,score:a.score+1.06*d.score+(n-dist)*2};
+ }).sort((a,b)=>b.score-a.score||a.i-b.i);
+}
+function chooseGomokuAI(board,n,player,rule,difficulty){
+ const ranked=gomokuAiRank(board,n,player,rule);if(!ranked.length)return null;
+ const wins=ranked.filter(x=>x.win);if(wins.length)return wins[0].i;
+ const blocks=ranked.filter(x=>x.block);if(blocks.length)return blocks.sort((a,b)=>b.attack-a.attack)[0].i;
+ if(difficulty==='easy'){const top=ranked.slice(0,5);return top[Math.floor(Math.random()*top.length)].i}
+ if(difficulty!=='hard'||ranked.length===1)return ranked[0].i;
+ // Three plies: our candidate, opponent replies, our answer; bounded search.
+ const deadline=Date.now()+270;let best=ranked[0].i,bestValue=-Infinity;
+ for(const move of ranked.slice(0,9)){
+  if(Date.now()>deadline)break;
+  board[move.i]=player;
+  const replies=gomokuAiRank(board,n,3-player,rule).slice(0,5);let worst=Infinity,complete=true;
+  if(!replies.length)worst=move.attack;
+  for(const reply of replies){
+   if(Date.now()>deadline){complete=false;break}
+   if(reply.win){worst=-10000000;break}
+   board[reply.i]=3-player;
+   const answer=gomokuAiRank(board,n,player,rule)[0];
+   const value=move.attack*.7+move.defense*.4-reply.attack*1.05-reply.defense*.3+(answer?(answer.win?1500000:answer.attack*.72+answer.defense*.22):0);
+   board[reply.i]=0;
+   if(value<worst)worst=value;
+   if(worst<bestValue)break;
+  }
+  board[move.i]=0;
+  if(complete&&worst>bestValue){bestValue=worst;best=move.i}
+ }
+ return best;
+}
+function cancelGomokuAI(){if(gomokuAITimer!==null){clearTimeout(gomokuAITimer);gomokuAITimer=null}}
+function queueGomokuAI(){
+ const g=gomokuState;if(!gomokuAITurn(g)||activeGame!=='gomoku'||stage.hidden||byId('gomoku-play-screen').hidden||gomokuAITimer!==null)return;
+ gomokuAITimer=setTimeout(()=>{
+  gomokuAITimer=null;
+  if(g!==gomokuState||!gomokuAITurn(g)||activeGame!=='gomoku'||stage.hidden||byId('gomoku-play-screen').hidden)return;
+  const i=chooseGomokuAI(g.board.slice(),g.size,g.turn,g.rule,g.difficulty);
+  if(i!==null)placeGomoku(i);
+ },180);
 }
 function gomokuHoshi(n,y,x){
  const mid=(n-1)/2,side=n===19?3:3,points=[side,mid,n-1-side];
@@ -923,18 +1041,19 @@ function gomokuHoshi(n,y,x){
 }
 function renderGomoku(){
  const g=gomokuState,board=byId('gomoku-board'),n=g.size,finished=!!g.winner||g.draw,last=g.history.length?g.history[g.history.length-1].i:-1;
+ byId('gomoku-black-name').textContent=gomokuPlayerName(1);byId('gomoku-white-name').textContent=gomokuPlayerName(2);
  byId('gomoku-black-player').classList.toggle('active',!finished&&g.turn===1);byId('gomoku-white-player').classList.toggle('active',!finished&&g.turn===2);
  for(const player of [1,2]){
    const id=player===1?'gomoku-black-status':'gomoku-white-status';
-   byId(id).textContent=finished?(g.draw?'무승부':g.winner===player?'우승':'게임 종료'):g.turn===player?'▶ 지금 차례':'대기 중';
+   byId(id).textContent=finished?(g.draw?'무승부':g.winner===player?'우승':'게임 종료'):g.turn===player?(gomokuAITurn(g)?'생각 중…':'▶ 지금 차례'):'대기 중';
  }
- byId('gomoku-turn').textContent=finished?'게임 종료':'▶ '+gomokuColor(g.turn)+'돌 차례';
- byId('gomoku-rule-display').textContent=n+'×'+n+' · '+(g.rule==='free'?'자유룰':'정확히 5개');
+ byId('gomoku-turn').textContent=finished?'게임 종료':gomokuAITurn(g)?'AI 생각 중…':'▶ '+(g.mode==='ai'?'내 차례 · ':'')+gomokuColor(g.turn)+'돌';
+ byId('gomoku-rule-display').textContent=n+'×'+n+' · '+(g.mode==='ai'?'AI '+gomokuDifficultyName(g.difficulty)+' · ':'')+(g.rule==='free'?'자유룰':'정확히 5개');
  board.style.setProperty('--gomoku-size',n);board.replaceChildren();
  for(let i=0;i<g.board.length;i++){
    const y=Math.floor(i/n),x=i%n,p=g.board[i],preview=g.selected===i;
    const b=document.createElement('button');b.type='button';b.className='gomoku-point'+(y===0?' first-row':'')+(y===n-1?' last-row':'')+(x===0?' first-col':'')+(x===n-1?' last-col':'')+(preview?' selected':'');
-   b.disabled=finished||p!==0;
+   b.disabled=finished||p!==0||gomokuAITurn(g);
    b.setAttribute('aria-label',(y+1)+'행 '+(x+1)+'열, '+(p?gomokuColor(p)+'돌':preview?'선택한 착수점':'빈 곳'));
    if(p||preview){
     const stone=document.createElement('span');stone.className='gomoku-stone '+((p||g.turn)===1?'black':'white')+(preview?' preview':'')+(i===last?' last':'')+(g.winning.includes(i)?' winning':'');b.appendChild(stone);
@@ -943,23 +1062,26 @@ function renderGomoku(){
    }
    b.addEventListener('click',()=>selectGomoku(i));board.appendChild(b);
  }
- byId('gomoku-confirm').disabled=finished||g.selected===null;
- byId('gomoku-undo').disabled=!g.history.length;
- byId('gomoku-status').textContent=finished?'총 '+g.history.length+'수 진행':g.selected!==null?(Math.floor(g.selected/n)+1)+'행 '+(g.selected%n+1)+'열 · 같은 칸을 다시 누르거나 착수하세요.':'빈 곳을 눌러 둘 위치를 선택하세요.';
+ byId('gomoku-confirm').disabled=finished||g.selected===null||gomokuAITurn(g);
+ byId('gomoku-undo').disabled=!canUndoGomoku(g);byId('gomoku-undo').textContent=g.mode==='ai'?'내 수 무르기':'한 수 무르기';
+ byId('gomoku-status').textContent=finished?'총 '+g.history.length+'수 진행':gomokuAITurn(g)?'AI가 다음 수를 생각하고 있습니다.':g.selected!==null?(Math.floor(g.selected/n)+1)+'행 '+(g.selected%n+1)+'열 · 같은 칸을 다시 누르거나 착수하세요.':'빈 곳을 눌러 둘 위치를 선택하세요.';
  byId('gomoku-result').hidden=!finished;
  if(finished){
-   byId('gomoku-result-title').textContent=g.draw?'무승부!':gomokuColor(g.winner)+'돌 승리!';
+   byId('gomoku-result-title').textContent=g.draw?'무승부!':g.mode==='ai'?(g.winner===g.human?'나의 승리!':'AI 승리!'):gomokuColor(g.winner)+'돌 승리!';
    byId('gomoku-result-desc').textContent=g.draw?'모든 착수점을 채웠습니다.':'연속 '+g.winning.length+'개 · 승리한 돌을 노란색으로 표시했습니다.';
  }
 }
+byId('gomoku-mode-options').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b){gomokuSettings.mode=b.dataset.mode;syncGomokuSettings()}});
+byId('gomoku-difficulty-options').addEventListener('click',e=>{const b=e.target.closest('button[data-difficulty]');if(b){gomokuSettings.difficulty=b.dataset.difficulty;syncGomokuSettings()}});
+byId('gomoku-color-options').addEventListener('click',e=>{const b=e.target.closest('button[data-color]');if(b){gomokuSettings.human=Number(b.dataset.color);syncGomokuSettings()}});
 byId('gomoku-size-options').addEventListener('click',e=>{const b=e.target.closest('button[data-size]');if(b){gomokuSettings.size=Number(b.dataset.size);syncGomokuSettings()}});
 byId('gomoku-rule-options').addEventListener('click',e=>{const b=e.target.closest('button[data-rule]');if(b){gomokuSettings.rule=b.dataset.rule;syncGomokuSettings()}});
 byId('gomoku-start').addEventListener('click',()=>{if(gomokuState?.history.length&&!gomokuState.winner&&!gomokuState.draw&&!confirm('현재 대국을 종료하고 새 대국을 시작할까요?'))return;startGomoku()});
-byId('gomoku-cancel').addEventListener('click',()=>{showGomokuPlay();renderGomoku()});
+byId('gomoku-cancel').addEventListener('click',()=>{showGomokuPlay();renderGomoku();queueGomokuAI()});
 byId('gomoku-settings').addEventListener('click',openGomokuSetup);
 byId('gomoku-confirm').addEventListener('click',confirmGomoku);
 byId('gomoku-undo').addEventListener('click',undoGomoku);
-byId('gomoku-again').addEventListener('click',()=>startGomoku({size:gomokuState.size,rule:gomokuState.rule}));
+byId('gomoku-again').addEventListener('click',()=>startGomoku({size:gomokuState.size,rule:gomokuState.rule,mode:gomokuState.mode,difficulty:gomokuState.difficulty,human:gomokuState.human}));
 let gomokuHelpTrigger=null;
 function openGomokuHelp(id){gomokuHelpTrigger=byId(id);byId('gomoku-help').hidden=false;byId('gomoku-help-close').focus()}
 byId('gomoku-setup-help').addEventListener('click',()=>openGomokuHelp('gomoku-setup-help'));
