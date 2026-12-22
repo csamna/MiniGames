@@ -226,7 +226,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .treasure-feedback{min-height:34px;color:#d2dcef;font-size:12px;line-height:1.4;margin-top:7px;word-break:keep-all}
 .treasure-feedback.bomb{color:#ffb2b2;font-weight:800}
 .treasure-feedback.jewel{color:#aff3d0;font-weight:800}
-.treasure-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#131c2e;border:1px solid #424c65;border-radius:16px;padding:8px;touch-action:manipulation}
+.treasure-board{--treasure-gap:6px;display:grid;grid-template-columns:repeat(var(--treasure-cols,5),minmax(0,1fr));gap:var(--treasure-gap);background:#131c2e;border:1px solid #424c65;border-radius:16px;padding:8px;touch-action:manipulation}
 .treasure-card{aspect-ratio:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;isolation:isolate;min-width:0;border:1.5px solid #6482ac;border-radius:10px;background:linear-gradient(140deg,#344e74,#253750);color:#e0e9fc;box-shadow:0 3px 0 #0b1424;cursor:pointer;font-weight:900;touch-action:manipulation;overflow:hidden}
 .treasure-card:not(:disabled):active{transform:translateY(2px);box-shadow:none}
 .treasure-card:focus-visible{outline:3px solid #ffce72;outline-offset:1px}
@@ -238,14 +238,32 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .treasure-card.empty{background:#212a3d;border-color:#46536f;color:#64728e}
 .treasure-card.last{outline:2px solid #ffce72;outline-offset:-2px}
 .treasure-card.jewel.p1{border-color:#91c7ff}.treasure-card.jewel.p2{border-color:#ffad96}.treasure-card.jewel.p3{border-color:#89debd}.treasure-card.jewel.p4{border-color:#d1b5ff}
+/* Keep player colors and turn groups visible for all three revealed card types. */
+.treasure-player.p1,.treasure-card.p1,.treasure-turn.p1{--tc:#73d2f5;--tf:#21485c}
+.treasure-player.p2,.treasure-card.p2,.treasure-turn.p2{--tc:#f3a6e0;--tf:#54304c}
+.treasure-player.p3,.treasure-card.p3,.treasure-turn.p3{--tc:#89debd;--tf:#275145}
+.treasure-player.p4,.treasure-card.p4,.treasure-turn.p4{--tc:#c4a4ff;--tf:#43345f}
+.treasure-player{border-color:var(--tc);background:var(--tf)}
+.treasure-player[class*=" p"] .name,.treasure-player strong,.treasure-player.active .player-state,.treasure-turn[class*=" p"]{color:var(--tc)}
+.treasure-player.active{border-color:var(--tc);background:var(--tf);box-shadow:inset 0 0 0 1px var(--tc)}
+.treasure-player.skip{border-color:var(--tc);background:var(--tf)}
+.treasure-card.revealed{--tg:calc(var(--treasure-gap)/-2);--tlw:1.5px;--tradius:8px;background:transparent;border:0;box-shadow:none;overflow:visible;opacity:1;color:var(--tc)}
+.treasure-card.revealed::before{content:"";position:absolute;z-index:-1;inset:var(--jt,0px) var(--jr,0px) var(--jb,0px) var(--jl,0px);background:var(--tf);border:solid var(--tc);border-width:var(--lt,var(--tlw)) var(--lr,var(--tlw)) var(--lb,var(--tlw)) var(--ll,var(--tlw));border-radius:var(--rtl,var(--tradius)) var(--rtr,var(--tradius)) var(--rbr,var(--tradius)) var(--rbl,var(--tradius));pointer-events:none}
+.treasure-card.revealed.joined-top{--jt:var(--tg);--lt:0px;--rtl:0px;--rtr:0px}
+.treasure-card.revealed.joined-right{--jr:var(--tg);--lr:0px;--rtr:0px;--rbr:0px}
+.treasure-card.revealed.joined-bottom{--jb:var(--tg);--lb:0px;--rbl:0px;--rbr:0px}
+.treasure-card.revealed.joined-left{--jl:var(--tg);--ll:0px;--rtl:0px;--rbl:0px}
+.treasure-card.revealed .owner{color:var(--tc);font-size:clamp(8px,2.4vw,11px);white-space:nowrap}
+.treasure-card.revealed.empty .face{color:var(--tc);opacity:.65}
+.treasure-card.revealed.last{outline:2px solid #ffce72;outline-offset:-2px;z-index:1}
 .treasure-result{border:1px solid #65718e;background:#242e45;border-radius:16px;padding:17px;text-align:center;margin:10px 0}
 .treasure-result h2{font-size:24px;color:#ffce72;margin:0 0 8px}
 .treasure-result p{color:#d0d9ed;font-size:13px;line-height:1.5;margin:0 0 10px}
 .treasure-rank{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;margin:6px 0;background:#182136;border-radius:9px;color:#d7e0f3;font-size:14px}
 .treasure-rank.winner{border:1px solid #ffce72;color:#ffce72}
 .treasure-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
-@media(min-width:550px){.treasure-scores{grid-template-columns:repeat(var(--treasure-players,2),minmax(0,1fr))}.treasure-board[data-count="30"]{grid-template-columns:repeat(6,minmax(0,1fr))}.treasure-board[data-count="40"]{grid-template-columns:repeat(8,minmax(0,1fr))}.treasure-board[data-count="50"]{grid-template-columns:repeat(10,minmax(0,1fr))}.treasure-board[data-count="20"]{max-width:540px;margin-inline:auto}.treasure-card{aspect-ratio:1.1}.treasure-card .face{font-size:clamp(23px,4vw,35px)}}
-@media(max-width:350px){.treasure-view{padding-inline:7px}.treasure-board{gap:4px;padding:5px}.treasure-card{border-radius:7px}.treasure-info{font-size:11px}.treasure-pass{padding:8px 10px}}
+@media(min-width:550px){.treasure-scores{grid-template-columns:repeat(var(--treasure-players,2),minmax(0,1fr))}.treasure-board[data-count="20"]{max-width:540px;margin-inline:auto}.treasure-card{aspect-ratio:1.1}.treasure-card .face{font-size:clamp(23px,4vw,35px)}}
+@media(max-width:350px){.treasure-view{padding-inline:7px}.treasure-board{--treasure-gap:4px;padding:5px}.treasure-card{border-radius:7px}.treasure-info{font-size:11px}.treasure-pass{padding:8px 10px}}
 
 .gomoku-view{flex:1;overflow:auto;min-height:0;padding:14px 10px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 75%)}
 .gomoku-setup{max-width:490px;margin:auto;border:1px solid #424c65;border-radius:20px;background:#20283e;padding:20px 17px}
@@ -421,7 +439,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
-</div><footer class="release-version">Ver 0.1.141</footer></main>
+</div><footer class="release-version">Ver 0.1.142</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong><div class="stage-actions"><div class="stage-action-group" id="stage-actions-cup" hidden><button id="cup-toolbar-settings" class="slots-ghost" type="button" aria-label="게임 설정">설정</button><button id="cup-toolbar-help" class="slots-ghost" type="button" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-slots" hidden><button id="slots-reset" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="slots-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-edge" hidden><button id="edge-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="edge-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-treasure" hidden><button id="treasure-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="treasure-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-gomoku" hidden><button id="gomoku-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="gomoku-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-balance" hidden><button id="balance-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="balance-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-drop" hidden><button id="drop-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="drop-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-cube" hidden><button id="cube-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="cube-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-chain" hidden><button id="chain-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="chain-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div><div class="stage-action-group" id="stage-actions-butter" hidden><button id="butter-settings" type="button" class="slots-ghost" aria-label="게임 설정">설정</button><button id="butter-help-open" type="button" class="slots-ghost" aria-label="게임 방법">게임방법</button></div></div></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -523,7 +541,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div class="treasure-board" id="treasure-board" role="group" aria-label="뒤집을 수 있는 카드 목록"></div>
 
 </div>
-<div class="slots-help" id="treasure-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="treasure-help-title"><h2 id="treasure-help-title">보물찾기 · 게임방법</h2><ol><li>카드는 보물 40%, 폭탄 20%, 빈 카드 40%로 무작위 배치됩니다.</li><li>차례마다 최소 한 장을 뒤집습니다. 그 후에는 계속 뒤집거나 차례를 넘길 수 있습니다.</li><li>💎 보물은 즉시 획득하며, 모아 둔 보물은 잃지 않습니다.</li><li>💣 폭탄을 뽑으면 즉시 차례가 끝나고, 다음 차례를 한 번 쉽니다.</li><li>빈 카드는 아무 변화가 없으며 한 장을 뒤집은 것으로 계산됩니다.</li><li>보물 5개를 먼저 모으면 승리합니다. 모든 카드가 소진되면 가장 많이 모은 플레이어가 승리하고, 동점은 공동 우승입니다.</li><li>이미 뒤집은 카드와 남은 카드의 종류별 개수는 모두에게 공개됩니다.</li></ol><button id="treasure-help-close" class="slots-primary" type="button">확인</button></section></div>
+<div class="slots-help" id="treasure-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="treasure-help-title"><h2 id="treasure-help-title">보물찾기 · 게임방법</h2><ol><li>카드는 보물 40%, 폭탄 20%, 빈 카드 40%로 무작위 배치됩니다.</li><li>차례마다 최소 한 장을 뒤집습니다. 그 후에는 계속 뒤집거나 차례를 넘길 수 있습니다.</li><li>💎 보물은 즉시 획득하며, 모아 둔 보물은 잃지 않습니다.</li><li>💣 폭탄을 뽑으면 즉시 차례가 끝나고, 다음 차례를 한 번 쉽니다.</li><li>빈 카드는 아무 변화가 없으며 한 장을 뒤집은 것으로 계산됩니다.</li><li>보물 5개를 먼저 모으면 승리합니다. 모든 카드가 소진되면 가장 많이 모은 플레이어가 승리하고, 동점은 공동 우승입니다.</li><li>이미 뒤집은 카드와 남은 카드의 종류별 개수는 모두에게 공개됩니다. 뒤집은 카드는 플레이어 색으로 구분하며, 같은 차례에 뒤집은 인접 카드는 테두리가 이어집니다. 떨어진 카드도 같은 P번호·턴 번호로 그룹을 확인할 수 있습니다.</li></ol><button id="treasure-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
 <div id="gomoku-view" class="gomoku-view" hidden>
@@ -1058,7 +1076,7 @@ function openTreasureSetup(){
 }
 function showTreasurePlay(){byId('treasure-setup').hidden=true;byId('treasure-play-screen').hidden=false;treasureView.scrollTop=0}
 function startTreasure(config=treasureSettings,deck=makeTreasureDeck(config.count)){
- treasureState={players:Array.from({length:config.players},()=>({score:0,skip:0})),cards:deck.map(type=>({type,revealed:false,owner:null})),remaining:deck.length,current:0,flipped:0,last:null,finished:false,winners:[],reason:null,feedback:'카드를 한 장 이상 뒤집고 원할 때 차례를 넘기세요.',feedbackType:''};
+ treasureState={players:Array.from({length:config.players},()=>({score:0,skip:0})),cards:deck.map(type=>({type,revealed:false,owner:null,turn:null})),remaining:deck.length,current:0,turnSerial:1,flipped:0,last:null,finished:false,winners:[],reason:null,feedback:'카드를 한 장 이상 뒤집고 원할 때 차례를 넘기세요.',feedbackType:''};
  showTreasurePlay();renderTreasure();
 }
 function finishTreasure(reason,winner=null){
@@ -1073,14 +1091,14 @@ function advanceTreasure(message='',type=''){
  const g=treasureState;if(!g||g.finished)return;
  const skipped=[];let i=(g.current+1)%g.players.length;
  while(g.players[i].skip>0){g.players[i].skip--;skipped.push(i);i=(i+1)%g.players.length}
- g.current=i;g.flipped=0;
+ g.current=i;g.turnSerial++;g.flipped=0;
  g.feedback=[message,skipped.length?skipped.map(n=>'P'+(n+1)).join(', ')+' 이번 차례 쉼.':'','PLAYER '+(i+1)+'의 차례입니다.'].filter(Boolean).join(' ');
  g.feedbackType=type;renderTreasure();
 }
 function revealTreasure(index){
  const g=treasureState;if(!g||g.finished||index<0||index>=g.cards.length||g.cards[index].revealed)return;
  const card=g.cards[index],p=g.players[g.current],who='P'+(g.current+1);
- card.revealed=true;card.owner=g.current;g.last=index;g.remaining--;g.flipped++;
+ card.revealed=true;card.owner=g.current;card.turn=g.turnSerial;g.last=index;g.remaining--;g.flipped++;
  if(card.type==='jewel'){
   p.score++;g.feedback=who+' 보물 획득! '+p.score+'/'+treasureGoal+'개';g.feedbackType='jewel';
   if(p.score>=treasureGoal){finishTreasure('goal',g.current);return}
@@ -1095,6 +1113,9 @@ function passTreasure(){
  const g=treasureState;if(!g||g.finished||g.flipped===0)return;
  advanceTreasure('P'+(g.current+1)+' 차례 종료.');
 }
+function treasureColumns(count){
+ return window.innerWidth>=550?({30:6,40:8,50:10}[count]||5):5
+}
 function renderTreasure(){
  const g=treasureState,scores=byId('treasure-scores'),board=byId('treasure-board');
  scores.style.setProperty('--treasure-players',g.players.length);scores.replaceChildren();
@@ -1105,18 +1126,22 @@ function renderTreasure(){
   const state=document.createElement('span');state.className='player-state';state.textContent=g.finished?(g.winners.includes(i)?'우승':'게임 종료'):active?'▶ 지금 차례':p.skip>0?'다음 차례 쉼':'대기 중';
   card.append(name,score,goal,state);scores.appendChild(card);
  });
- byId('treasure-turn').textContent=g.finished?'게임 종료':'▶ PLAYER '+(g.current+1)+' 차례';
+ const turn=byId('treasure-turn');turn.className='treasure-turn p'+(g.current+1);turn.textContent=g.finished?'게임 종료':'▶ PLAYER '+(g.current+1)+' · '+g.turnSerial+'턴';
  byId('treasure-pass').disabled=g.finished||g.flipped===0;
  const left={jewel:0,bomb:0,empty:0};g.cards.forEach(c=>{if(!c.revealed)left[c.type]++});
  byId('treasure-left-jewels').textContent=left.jewel;byId('treasure-left-bombs').textContent=left.bomb;byId('treasure-left-empty').textContent=left.empty;byId('treasure-left-total').textContent=g.remaining;
  const feedback=byId('treasure-feedback');feedback.className='treasure-feedback '+g.feedbackType;feedback.textContent=g.feedback;
- board.dataset.count=String(g.cards.length);board.replaceChildren();
+ const cols=treasureColumns(g.cards.length);board.dataset.count=String(g.cards.length);board.style.setProperty('--treasure-cols',cols);board.replaceChildren();
  g.cards.forEach((c,i)=>{
   const b=document.createElement('button');b.type='button';b.className='treasure-card'+(c.revealed?' revealed '+c.type+' p'+(c.owner+1):'')+(i===g.last?' last':'');
   b.disabled=g.finished||c.revealed;
-  b.setAttribute('aria-label',(i+1)+'번 카드'+(c.revealed?', '+(c.type==='jewel'?'보물':c.type==='bomb'?'폭탄':'빈 카드')+', PLAYER '+(c.owner+1):', 뒤집지 않음'));
+  if(c.revealed){
+   const edges=[['top',i>=cols?i-cols:-1],['right',i%cols<cols-1?i+1:-1],['bottom',i+cols<g.cards.length?i+cols:-1],['left',i%cols?i-1:-1]];
+   for(const [side,j] of edges)if(j>=0&&g.cards[j]?.revealed&&g.cards[j].turn===c.turn)b.className+=' joined-'+side
+  }
+  b.setAttribute('aria-label',(i+1)+'번 카드'+(c.revealed?', '+(c.type==='jewel'?'보물':c.type==='bomb'?'폭탄':'빈 카드')+', PLAYER '+(c.owner+1)+', '+c.turn+'턴':', 뒤집지 않음'));
   const face=document.createElement('span');face.className='face';face.textContent=c.revealed?(c.type==='jewel'?'💎':c.type==='bomb'?'💣':'—'):'?';b.appendChild(face);
-  if(c.revealed&&c.type!=='empty'){const owner=document.createElement('span');owner.className='owner';owner.textContent='P'+(c.owner+1);b.appendChild(owner)}
+  if(c.revealed){const owner=document.createElement('span');owner.className='owner';owner.textContent='P'+(c.owner+1)+' · '+c.turn+'턴';b.appendChild(owner)}
   b.addEventListener('click',()=>revealTreasure(i));board.appendChild(b);
  });
  byId('treasure-result').hidden=!g.finished;
@@ -1132,6 +1157,7 @@ function renderTreasure(){
   });
  }
 }
+window.addEventListener('resize',()=>{if(activeGame==='treasure'&&treasureState&&!byId('treasure-play-screen').hidden&&!stage.hidden)renderTreasure()});
 byId('treasure-player-options').addEventListener('click',e=>{const b=e.target.closest('button[data-players]');if(b){treasureSettings.players=Number(b.dataset.players);treasureSettings.count={2:20,3:30,4:50}[treasureSettings.players];syncTreasureSettings()}});
 byId('treasure-count-options').addEventListener('click',e=>{const b=e.target.closest('button[data-count]');if(b){treasureSettings.count=Number(b.dataset.count);syncTreasureSettings()}});
 byId('treasure-start').addEventListener('click',()=>{if(treasureState&&!treasureState.finished&&treasureState.remaining<treasureState.cards.length&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;startTreasure()});
