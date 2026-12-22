@@ -31,12 +31,14 @@ h1 span{color:#ffce72}
 .game-desc{color:#aab4ca;font-size:12px;line-height:1.4;word-break:keep-all}
 .tag{position:absolute;right:11px;top:12px;font-size:10px;letter-spacing:.03em;font-weight:800;border-radius:999px;padding:5px 8px;background:#303b53;color:#aeb9d0}
 .ready .tag{background:#ffce72;color:#241c13}
+.player-tag{position:absolute;right:11px;top:38px;font-size:10px;line-height:1.2;font-weight:800;border-radius:999px;padding:5px 8px;background:#303b53;color:#aeb9d0;white-space:nowrap;border:1px solid #51617c}
+.ready .player-tag{background:#344762;color:#cce7ff;border-color:#59779b}
 .stage{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#111522}
 .toolbar{flex:none;display:flex;gap:12px;align-items:center;padding:9px 12px;padding-top:max(9px,env(safe-area-inset-top));border-bottom:1px solid #3b455e;background:#20283e}
 .back{border:1px solid #61708b;border-radius:10px;background:#303a53;color:#f5f1e9;font-weight:750;padding:9px 14px;cursor:pointer}
 .toolbar strong{font-size:15px;color:#ffce72}
 iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:160px;padding:18px}}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.game{min-height:160px;padding:18px}}
 @media(max-width:350px){.home{padding-left:10px;padding-right:10px}.grid{gap:8px}.game{padding:14px 10px}.game-title{font-size:15px}.game-desc{font-size:11px}}
 
 .slots-view{flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 75%);padding:18px 16px max(24px,env(safe-area-inset-bottom))}
@@ -318,20 +320,20 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <main id="home" class="home">
 <header class="heading"><h1>MINI <span>GAMES</span></h1><p class="subtitle">게임을 선택하세요.</p><button type="button" class="install-app" id="install-app" hidden>앱 설치</button></header>
 <div class="grid" aria-label="게임 목록">
-<button type="button" class="game ready" id="open-cup"><span class="glyph" aria-hidden="true">🥤</span><span class="tag">PLAY</span><span><span class="game-title">컵 게임</span><span class="game-desc" style="display:block">CUP RISK</span></span></button>
-<button type="button" class="game ready" id="open-slots"><span class="glyph" aria-hidden="true">🔢</span><span class="tag">PLAY</span><span><span class="game-title">빈자리</span><span class="game-desc" style="display:block">숫자를 순서대로 배치</span></span></button>
-<button type="button" class="game ready" id="open-edge"><span class="glyph" aria-hidden="true">👣</span><span class="tag">PLAY</span><span><span class="game-title">아슬아슬</span><span class="game-desc" style="display:block">무너지는 발판 탈출</span></span></button>
-<button type="button" class="game ready" id="open-treasure"><span class="glyph" aria-hidden="true">💎</span><span class="tag">PLAY</span><span><span class="game-title">보물찾기</span><span class="game-desc" style="display:block">폭탄을 피해 보물 모으기</span></span></button>
-<button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
-<button type="button" class="game ready" id="open-block-drop"><span class="glyph" aria-hidden="true">🧩</span><span class="tag">PLAY</span><span><span class="game-title">블록 낙하</span><span class="game-desc" style="display:block">떨어지는 블록으로 줄 완성</span></span></button>
-<button type="button" class="game tbd" id="open-color-chain" disabled><span class="glyph" aria-hidden="true">🟣</span><span class="tag">TBD</span><span><span class="game-title">색깔 연쇄</span><span class="game-desc" style="display:block">같은 색을 이어 연쇄 제거</span></span></button>
-<button type="button" class="game ready" id="open-cube-puzzle"><span class="glyph" aria-hidden="true">🧊</span><span class="tag">PLAY</span><span><span class="game-title">3×3 큐브</span><span class="game-desc" style="display:block">큐브를 돌려 색깔 맞추기</span></span></button>
-<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">💥</span><span class="tag">TBD</span><span><span class="game-title">나비효과</span><span class="game-desc" style="display:block">연쇄반응 만들기</span></span></button>
-<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
-<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
-<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
-<button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
-</div><footer class="release-version">Ver 0.1.119</footer></main>
+<button type="button" class="game ready" id="open-cup"><span class="glyph" aria-hidden="true">🥤</span><span class="tag">PLAY</span><span class="player-tag">2~4인</span><span><span class="game-title">컵 게임</span><span class="game-desc" style="display:block">CUP RISK</span></span></button>
+<button type="button" class="game ready" id="open-slots"><span class="glyph" aria-hidden="true">🔢</span><span class="tag">PLAY</span><span class="player-tag">1~4인</span><span><span class="game-title">빈자리</span><span class="game-desc" style="display:block">숫자를 순서대로 배치</span></span></button>
+<button type="button" class="game ready" id="open-edge"><span class="glyph" aria-hidden="true">👣</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">아슬아슬</span><span class="game-desc" style="display:block">무너지는 발판 탈출</span></span></button>
+<button type="button" class="game ready" id="open-treasure"><span class="glyph" aria-hidden="true">💎</span><span class="tag">PLAY</span><span class="player-tag">2~4인</span><span><span class="game-title">보물찾기</span><span class="game-desc" style="display:block">폭탄을 피해 보물 모으기</span></span></button>
+<button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
+<button type="button" class="game ready" id="open-block-drop"><span class="glyph" aria-hidden="true">🧩</span><span class="tag">PLAY</span><span class="player-tag">1인</span><span><span class="game-title">블록 낙하</span><span class="game-desc" style="display:block">떨어지는 블록으로 줄 완성</span></span></button>
+<button type="button" class="game tbd" id="open-color-chain" disabled><span class="glyph" aria-hidden="true">🟣</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">색깔 연쇄</span><span class="game-desc" style="display:block">같은 색을 이어 연쇄 제거</span></span></button>
+<button type="button" class="game ready" id="open-cube-puzzle"><span class="glyph" aria-hidden="true">🧊</span><span class="tag">PLAY</span><span class="player-tag">1인</span><span><span class="game-title">3×3 큐브</span><span class="game-desc" style="display:block">큐브를 돌려 색깔 맞추기</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">💥</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">나비효과</span><span class="game-desc" style="display:block">연쇄반응 만들기</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
+<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
+<button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
+</div><footer class="release-version">Ver 0.1.120</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
