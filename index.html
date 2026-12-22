@@ -303,11 +303,11 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 @media(min-width:600px){.bp-boards.dual{grid-template-columns:1fr 1fr}.bp-boards:not(.dual){max-width:550px;margin:auto}.bp-scene{height:140px}.bp-beam{top:79px}.bp-pivot{top:83px}.bp-cell{height:52px}.bp-current{flex-basis:30%}.bp-next-list .bp-stone{width:32px;height:33px;font-size:19px}} 
 .drop-view{flex:1;min-height:0;overflow:auto;padding:10px 10px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#29334f,#111522 75%)}
 .drop-setup{max-width:440px;margin:auto;padding:21px 17px;background:#20283e;border:1px solid #424c65;border-radius:19px}.drop-setup h2{font-size:25px;margin:0 0 10px}.drop-setup p{color:#c5d1e5;font-size:14px;line-height:1.55}.drop-setup label{display:block;font-size:14px;font-weight:850;margin:18px 0 8px}.drop-setup .slots-primary{margin-top:18px}.drop-setup .slots-ghost{width:100%;margin-top:8px}.drop-setup-stats{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#172136;color:#becce2;font-size:13px}.drop-setup-stats strong{font-size:23px;color:#ffce72}
-.drop-inner{max-width:430px;margin:auto;user-select:none;-webkit-user-select:none}.drop-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:5px;margin-bottom:8px}.drop-top>div{padding:6px 8px;border:1px solid #475872;border-radius:10px;background:#202b40;min-width:0}.drop-top span,.drop-side>span,.drop-best span{display:block;font-size:10px;color:#b9c8df}.drop-top strong{display:block;font-size:20px;color:#ffce72;font-variant-numeric:tabular-nums}.drop-top button{font-size:11px;padding:8px 7px}
-.drop-gamearea{display:flex;align-items:flex-start;justify-content:center;gap:8px}.drop-board-wrap{position:relative;flex:0 1 auto;width:min(calc(100% - 83px),calc((100dvh - 223px) * .54545),310px);min-width:144px;aspect-ratio:12 / 22}.drop-board{display:grid;width:100%;height:100%;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(22,minmax(0,1fr));gap:1px;padding:3px;background:#25334a;border:1px solid #6a7d9d;border-radius:7px;overflow:hidden;touch-action:none}.drop-cell{background:#161f31;border-radius:2px;min-width:0;min-height:0}.drop-cell.filled,.drop-preview-cell.filled{background:var(--block-color);border:1px solid #ffffff33;box-shadow:inset 0 -2px #0002}.drop-cell.ghost{background:#b8cce018;border:1px dashed #a3b7cf80}.drop-cell.active{outline:1px solid #ffffff7a;outline-offset:-2px}.drop-side{flex:0 0 75px;min-width:0;border-radius:10px;background:#202b40;border:1px solid #475872;padding:7px 5px;text-align:center}.drop-next{display:grid;gap:6px;margin:6px 0 10px}.drop-preview{display:grid;gap:1px;justify-content:center;align-content:center;min-height:49px;background:#172136;border-radius:6px;padding:3px}.drop-preview-cell{width:13px;height:13px;border-radius:2px}.drop-best{border-top:1px solid #45546e;padding:8px 0}.drop-best strong{display:block;font-size:16px;color:#ffce72;overflow-wrap:anywhere}.drop-side .slots-ghost{width:100%;font-size:10px;padding:7px 2px;margin-top:5px}
+.drop-inner{--drop-cols:12;--drop-rows:22;--drop-ratio:.54545;--drop-max:310px;max-width:430px;margin:auto;user-select:none;-webkit-user-select:none}.drop-inner.wide{max-width:620px}.drop-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:5px;margin-bottom:8px}.drop-top>div{padding:6px 8px;border:1px solid #475872;border-radius:10px;background:#202b40;min-width:0}.drop-top span,.drop-side>span,.drop-best span{display:block;font-size:10px;color:#b9c8df}.drop-top strong{display:block;font-size:20px;color:#ffce72;font-variant-numeric:tabular-nums}.drop-top button{font-size:11px;padding:8px 7px}
+.drop-gamearea{display:flex;align-items:flex-start;justify-content:center;gap:8px}.drop-board-wrap{position:relative;flex:0 1 auto;width:min(calc(100% - 83px),calc((100dvh - 223px) * var(--drop-ratio)),var(--drop-max));min-width:144px;aspect-ratio:var(--drop-cols) / var(--drop-rows)}.drop-board{display:grid;width:100%;height:100%;grid-template-columns:repeat(var(--drop-cols),minmax(0,1fr));grid-template-rows:repeat(var(--drop-rows),minmax(0,1fr));gap:1px;padding:3px;background:#25334a;border:1px solid #6a7d9d;border-radius:7px;overflow:hidden;touch-action:none}.drop-cell{background:#161f31;border-radius:2px;min-width:0;min-height:0}.drop-cell.filled,.drop-preview-cell.filled{background:var(--block-color);border:1px solid #ffffff33;box-shadow:inset 0 -2px #0002}.drop-cell.ghost{background:#b8cce018;border:1px dashed #a3b7cf80}.drop-cell.active{outline:1px solid #ffffff7a;outline-offset:-2px}.drop-side{flex:0 0 75px;min-width:0;border-radius:10px;background:#202b40;border:1px solid #475872;padding:7px 5px;text-align:center}.drop-next{display:grid;gap:6px;margin:6px 0 10px}.drop-preview{display:grid;gap:1px;justify-content:center;align-content:center;min-height:49px;background:#172136;border-radius:6px;padding:3px}.drop-preview-cell{width:13px;height:13px;border-radius:2px}.drop-best{border-top:1px solid #45546e;padding:8px 0}.drop-best strong{display:block;font-size:16px;color:#ffce72;overflow-wrap:anywhere}.drop-side .slots-ghost{width:100%;font-size:10px;padding:7px 2px;margin-top:5px}
 .drop-overlay{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111a2be8;padding:14px;text-align:center;border-radius:7px}.drop-overlay h2{color:#ffce72;font-size:23px;margin:0 0 7px}.drop-overlay p{font-size:13px;color:#c7d7eb;line-height:1.5;margin:0 0 12px}.drop-overlay .slots-primary{max-width:190px;padding:10px 8px}
 .drop-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:9px 0 2px;touch-action:none}.drop-controls button{min-width:0;height:61px;background:#303d59;border:1px solid #6a7c99;border-radius:11px;color:#eef4ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;cursor:pointer;user-select:none}.drop-controls button b{font-size:25px;line-height:1}.drop-controls button small{font-size:10px;font-weight:700}.drop-controls button[data-action="hard"]{background:#ffce72;border-color:#ffda94;color:#292333}.drop-controls button:active:not(:disabled){transform:translateY(2px);filter:brightness(1.2)}.drop-controls button:disabled{opacity:.45}
-@media(min-width:600px){.drop-inner{max-width:475px}.drop-side{flex-basis:93px;padding:9px 6px}.drop-board-wrap{width:min(calc(100% - 101px),calc((100dvh - 223px) * .54545),310px)}.drop-preview-cell{width:16px;height:16px}.drop-preview{min-height:61px}.drop-controls button{height:68px}}
+@media(min-width:600px){.drop-inner{max-width:475px}.drop-side{flex-basis:93px;padding:9px 6px}.drop-board-wrap{width:min(calc(100% - 101px),calc((100dvh - 223px) * var(--drop-ratio)),var(--drop-max))}.drop-preview-cell{width:16px;height:16px}.drop-preview{min-height:61px}.drop-controls button{height:68px}}
 </style>
 </head>
 <body>
@@ -325,7 +325,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
-</div><footer class="release-version">Ver 0.1.114</footer></main>
+</div><footer class="release-version">Ver 0.1.115</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -504,6 +504,8 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <section id="drop-setup" class="drop-setup">
  <h2>블록 낙하</h2><p>블록을 이동하고 회전하여 가로로 한 줄을 채우세요. 줄이 사라지고 공간이 생깁니다.</p>
  <div class="drop-setup-stats"><span>최고 점수</span><strong id="drop-best-setup">0</strong></div>
+ <label id="drop-size-label">게임판 크기</label>
+ <div id="drop-size-options" class="slots-options" role="group" aria-labelledby="drop-size-label"><button class="slots-choice" data-size="standard" aria-pressed="true" type="button">기본 12×22</button><button class="slots-choice" data-size="fold" aria-pressed="false" type="button">폴드 18×24</button></div>
  <label id="drop-speed-label">시작 속도</label>
  <div id="drop-speed-options" class="slots-options" role="group" aria-labelledby="drop-speed-label"><button class="slots-choice" data-speed="slow" aria-pressed="false" type="button">느림</button><button class="slots-choice" data-speed="normal" aria-pressed="true" type="button">보통</button><button class="slots-choice" data-speed="fast" aria-pressed="false" type="button">빠름</button></div>
  <button id="drop-start" class="slots-primary" type="button">게임 시작</button><button id="drop-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button><button id="drop-setup-help" class="slots-ghost" type="button">? 게임방법</button>
@@ -516,7 +518,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
  </div>
  <div class="drop-controls" id="drop-controls"><button data-action="left" type="button" aria-label="왼쪽 이동"><b>◀</b><small>왼쪽</small></button><button data-action="right" type="button" aria-label="오른쪽 이동"><b>▶</b><small>오른쪽</small></button><button data-action="rotate" type="button" aria-label="블록 회전"><b>↻</b><small>회전</small></button><button data-action="down" type="button" aria-label="한 칸 내리기"><b>▼</b><small>내리기</small></button><button data-action="hard" type="button" aria-label="즉시 낙하"><b>⤓</b><small>낙하</small></button></div>
 </div>
-<div class="slots-help" id="drop-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="drop-help-title"><h2 id="drop-help-title">블록 낙하 · 게임방법</h2><ol><li>12×22칸의 게임판으로 4칸짜리 7종의 블록이 하나씩 떨어집니다. 다음 블록 3개를 미리 볼 수 있습니다.</li><li>왼쪽·오른쪽으로 이동하거나 회전시킵니다. 아래 버튼으로 한 칸 내려가며, 낙하 버튼은 그림자 위치까지 즉시 떨어뜨립니다.</li><li>빈칸 없이 가로줄을 채우면 그 줄이 제거됩니다. 한 번에 여러 줄을 지우면 더 높은 점수를 얻으며, 8줄마다 속도가 빨라집니다.</li><li>블록이 위까지 쌓여 다음 블록이 들어올 수 없으면 게임 종료입니다.</li><li>PC에서는 방향키와 스페이스바로 조작할 수 있습니다. 일시정지나 화면 밖으로 이동하면 게임이 멈춥니다.</li></ol><button id="drop-help-close" class="slots-primary" type="button">확인</button></section></div>
+<div class="slots-help" id="drop-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="drop-help-title"><h2 id="drop-help-title">블록 낙하 · 게임방법</h2><ol><li>기본 12×22 또는 폴드용 18×24칸의 게임판에 4칸짜리 7종의 블록이 하나씩 떨어집니다. 다음 블록 3개를 미리 볼 수 있습니다.</li><li>왼쪽·오른쪽으로 이동하거나 회전시킵니다. 아래 버튼으로 한 칸 내려가며, 낙하 버튼은 그림자 위치까지 즉시 떨어뜨립니다.</li><li>빈칸 없이 가로줄을 채우면 그 줄이 제거됩니다. 한 번에 여러 줄을 지우면 더 높은 점수를 얻으며, 8줄마다 속도가 빨라집니다.</li><li>블록이 위까지 쌓여 다음 블록이 들어올 수 없으면 게임 종료입니다.</li><li>PC에서는 방향키와 스페이스바로 조작할 수 있습니다. 일시정지나 화면 밖으로 이동하면 게임이 멈춥니다.</li></ol><button id="drop-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
 </section>
@@ -1326,7 +1328,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('balance-help
 document.addEventListener('visibilitychange',()=>{if(document.hidden){balanceHelpResume=false;pauseBalance()}});
 
 // Falling-block puzzle: board, piece catalogue, gravity and scoring are separate from input/rendering.
-const dropWidth=12,dropHeight=22;
+const dropSizes={standard:{cols:12,rows:22},fold:{cols:18,rows:24}};
 const dropShapes=[
  {color:'#99d6ba',cells:[[1,0],[2,0],[0,1],[1,1]]},
  {color:'#9cc9f2',cells:[[1,0],[1,1],[0,2],[1,2]]},
@@ -1338,22 +1340,24 @@ const dropShapes=[
 ];
 const dropSpeeds={slow:1150,normal:800,fast:520},dropRecordKey='minigames-block-drop-v1';
 let dropRecords={};try{dropRecords=JSON.parse(localStorage.getItem(dropRecordKey)||'{}')||{}}catch{}
-let dropState=null,dropSpeed='normal',dropFrame=0,dropLast=0,dropCells=[],dropPreviewKey='',dropHeld=null,dropHoldDelay=0,dropHoldInterval=0,dropHelpResume=false,dropHelpTrigger=null;
-function dropEmptyBoard(){return Array.from({length:dropHeight},()=>Array(dropWidth).fill(null))}
+let dropState=null,dropSpeed='normal',dropSize='standard',dropFrame=0,dropLast=0,dropCells=[],dropPreviewKey='',dropHeld=null,dropHoldDelay=0,dropHoldInterval=0,dropHelpResume=false,dropHelpTrigger=null;
+function dropEmptyBoard(size=dropSize){const {cols,rows}=dropSizes[size];return Array.from({length:rows},()=>Array(cols).fill(null))}
 function dropNormalize(cells){const minX=Math.min(...cells.map(c=>c[0])),minY=Math.min(...cells.map(c=>c[1]));return cells.map(([x,y])=>[x-minX,y-minY])}
 function dropDimensions(cells){return {w:Math.max(...cells.map(c=>c[0]))+1,h:Math.max(...cells.map(c=>c[1]))+1}}
 function dropRotateCells(cells){return dropNormalize(cells.map(([x,y])=>[-y,x]))}
 function dropBag(){const bag=dropShapes.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}return bag}
 function dropFillQueue(g){while(g.queue.length<4){if(!g.bag.length)g.bag=dropBag();g.queue.push(g.bag.pop())}}
-function dropFits(board,cells,x,y){return cells.every(([dx,dy])=>{const px=x+dx,py=y+dy;return px>=0&&px<dropWidth&&py<dropHeight&&(py<0||board[py][px]===null)})}
+function dropFits(board,cells,x,y){return cells.every(([dx,dy])=>{const px=x+dx,py=y+dy;return px>=0&&px<board[0].length&&py<board.length&&(py<0||board[py][px]===null)})}
 function dropSpawn(g){
  dropFillQueue(g);const type=g.queue.shift();dropFillQueue(g);
- const cells=dropShapes[type].cells.map(c=>c.slice());g.piece={type,cells,x:Math.floor((dropWidth-dropDimensions(cells).w)/2),y:0};g.gravity=0;g.ground=0;g.resets=0;
+ const cells=dropShapes[type].cells.map(c=>c.slice());g.piece={type,cells,x:Math.floor((g.board[0].length-dropDimensions(cells).w)/2),y:0};g.gravity=0;g.ground=0;g.resets=0;
  if(!dropFits(g.board,cells,g.piece.x,g.piece.y)){dropFinish();return false}return true
 }
 function dropGhostY(g){const p=g.piece;let y=p.y;while(dropFits(g.board,p.cells,p.x,y+1))y++;return y}
-function dropClearRows(board){const kept=board.filter(row=>row.some(c=>c===null));const n=dropHeight-kept.length;return {board:Array.from({length:n},()=>Array(dropWidth).fill(null)).concat(kept),lines:n}}
-function dropSaveScore(){const g=dropState;if(g&&g.score>(Number(dropRecords[g.speed])||0)){dropRecords[g.speed]=g.score;try{localStorage.setItem(dropRecordKey,JSON.stringify(dropRecords))}catch{}}}
+function dropClearRows(board){const kept=board.filter(row=>row.some(c=>c===null));const n=board.length-kept.length;return {board:Array.from({length:n},()=>Array(board[0].length).fill(null)).concat(kept),lines:n}}
+function dropScoreKey(speed,size){return size==='standard'?speed:'fold-'+speed}
+function dropBest(speed,size){return Number(dropRecords[dropScoreKey(speed,size)])||0}
+function dropSaveScore(){const g=dropState;if(g&&g.score>dropBest(g.speed,g.size)){dropRecords[dropScoreKey(g.speed,g.size)]=g.score;try{localStorage.setItem(dropRecordKey,JSON.stringify(dropRecords))}catch{}}}
 function dropFinish(){const g=dropState;if(!g||g.finished)return;g.finished=true;g.paused=false;dropStopLoop();dropRelease();dropSaveScore()}
 function dropLock(){
  const g=dropState,p=g.piece;if(g.finished)return;
@@ -1384,19 +1388,19 @@ function dropTick(now){dropFrame=0;const g=dropState;if(!g||g.finished||g.paused
 function dropStartLoop(){dropStopLoop();dropFrame=requestAnimationFrame(dropTick)}
 function pauseDrop(){const g=dropState;if(!g||g.paused||g.finished)return;g.paused=true;dropStopLoop();dropRelease();renderDrop()}
 function resumeDrop(){const g=dropState;if(!g||g.finished||!g.paused||activeGame!=='drop'||stage.hidden||document.hidden||byId('drop-play').hidden||!byId('drop-help').hidden)return;g.paused=false;renderDrop();dropStartLoop()}
-function dropSyncSetup(){for(const b of byId('drop-speed-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.speed===dropSpeed));byId('drop-best-setup').textContent=Number(dropRecords[dropSpeed])||0}
-function openDropSetup(){pauseDrop();if(dropState)dropSpeed=dropState.speed;dropSyncSetup();byId('drop-setup').hidden=false;byId('drop-play').hidden=true;byId('drop-cancel').hidden=!dropState;dropView.scrollTop=0}
+function dropSyncSetup(){for(const b of byId('drop-speed-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.speed===dropSpeed));for(const b of byId('drop-size-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.size===dropSize));byId('drop-best-setup').textContent=dropBest(dropSpeed,dropSize)}
+function openDropSetup(){pauseDrop();if(dropState){dropSpeed=dropState.speed;dropSize=dropState.size}dropSyncSetup();byId('drop-setup').hidden=false;byId('drop-play').hidden=true;byId('drop-cancel').hidden=!dropState;dropView.scrollTop=0}
 function showDropPlay(){byId('drop-setup').hidden=true;byId('drop-play').hidden=false;dropView.scrollTop=0}
-function startDrop(speed=dropSpeed){dropStopLoop();dropRelease();dropSpeed=dropSpeeds[speed]?speed:'normal';dropState={speed:dropSpeed,board:dropEmptyBoard(),queue:[],bag:[],piece:null,score:0,lines:0,level:1,gravity:0,ground:0,resets:0,paused:false,finished:false};showDropPlay();dropSpawn(dropState);buildDropBoard();renderDrop();dropStartLoop()}
+function startDrop(speed=dropSpeed,size=dropSize){dropStopLoop();dropRelease();dropSpeed=dropSpeeds[speed]?speed:'normal';dropSize=dropSizes[size]?size:'standard';dropState={speed:dropSpeed,size:dropSize,board:dropEmptyBoard(dropSize),queue:[],bag:[],piece:null,score:0,lines:0,level:1,gravity:0,ground:0,resets:0,paused:false,finished:false};showDropPlay();dropSpawn(dropState);buildDropBoard();renderDrop();dropStartLoop()}
 function dropEl(tag,cls){const e=document.createElement(tag);if(cls)e.className=cls;return e}
-function buildDropBoard(){const root=byId('drop-board');root.replaceChildren();dropCells=[];for(let y=0;y<dropHeight;y++)for(let x=0;x<dropWidth;x++){const cell=dropEl('div','drop-cell');root.append(cell);dropCells.push(cell)}dropPreviewKey=''}
+function buildDropBoard(){const root=byId('drop-board'),g=dropState,play=byId('drop-play'),{cols,rows}=dropSizes[g.size];play.className='drop-inner'+(g.size==='fold'?' wide':'');play.style.setProperty('--drop-cols',cols);play.style.setProperty('--drop-rows',rows);play.style.setProperty('--drop-ratio',cols/rows);play.style.setProperty('--drop-max',g.size==='fold'?'460px':'310px');root.replaceChildren();dropCells=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const cell=dropEl('div','drop-cell');root.append(cell);dropCells.push(cell)}dropPreviewKey=''}
 function dropRenderNext(g){const key=g.queue.slice(0,3).join(',');if(key===dropPreviewKey)return;dropPreviewKey=key;const root=byId('drop-next');root.replaceChildren();for(const type of g.queue.slice(0,3)){const shape=dropShapes[type],{w,h}=dropDimensions(shape.cells),el=dropEl('div','drop-preview');el.style.gridTemplateColumns='repeat('+w+',auto)';for(let y=0;y<h;y++)for(let x=0;x<w;x++){const hit=shape.cells.some(([a,b])=>a===x&&b===y),cell=dropEl('span','drop-preview-cell'+(hit?' filled':''));if(hit)cell.style.setProperty('--block-color',shape.color);el.append(cell)}root.append(el)}}
 function dropText(id,v){const el=byId(id),s=String(v);if(el.textContent!==s)el.textContent=s}
 function renderDrop(){
  const g=dropState;if(!g||!g.piece)return;const p=g.piece,ghost=g.finished?-100:dropGhostY(g),active=new Set(),shadow=new Set();
- if(!g.finished)for(const [x,y] of p.cells){if(p.y+y>=0)active.add((p.y+y)*dropWidth+p.x+x);if(ghost+y>=0)shadow.add((ghost+y)*dropWidth+p.x+x)}
- for(let y=0;y<dropHeight;y++)for(let x=0;x<dropWidth;x++){const i=y*dropWidth+x,el=dropCells[i],type=active.has(i)?p.type:g.board[y][x],cls='drop-cell'+(type!==null?' filled'+(active.has(i)?' active':''):shadow.has(i)?' ghost':'');if(el.className!==cls)el.className=cls;if(type!==null)el.style.setProperty('--block-color',dropShapes[type].color)}
- dropText('drop-score',g.score);dropText('drop-lines',g.lines);dropText('drop-level',g.level);dropText('drop-best',Number(dropRecords[g.speed])||0);dropRenderNext(g);
+ const {cols,rows}=dropSizes[g.size];if(!g.finished)for(const [x,y] of p.cells){if(p.y+y>=0)active.add((p.y+y)*cols+p.x+x);if(ghost+y>=0)shadow.add((ghost+y)*cols+p.x+x)}
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x,el=dropCells[i],type=active.has(i)?p.type:g.board[y][x],cls='drop-cell'+(type!==null?' filled'+(active.has(i)?' active':''):shadow.has(i)?' ghost':'');if(el.className!==cls)el.className=cls;if(type!==null&&el.dropColor!==type){el.style.setProperty('--block-color',dropShapes[type].color);el.dropColor=type}}
+ dropText('drop-score',g.score);dropText('drop-lines',g.lines);dropText('drop-level',g.level);dropText('drop-best',dropBest(g.speed,g.size));dropRenderNext(g);
  byId('drop-pause').disabled=g.finished;dropText('drop-pause',g.paused?'▶ 계속':'Ⅱ 정지');const overlay=byId('drop-overlay');overlay.hidden=!g.paused&&!g.finished;
  if(g.finished){dropText('drop-overlay-title','게임 종료');dropText('drop-overlay-desc',g.score+'점 · '+g.lines+'줄');dropText('drop-overlay-action','다시 도전')}else if(g.paused){dropText('drop-overlay-title','일시정지');dropText('drop-overlay-desc','');dropText('drop-overlay-action','계속하기')}
  for(const b of byId('drop-controls').querySelectorAll('button'))b.disabled=g.paused||g.finished;
@@ -1407,11 +1411,12 @@ function dropPointerDown(e,b){
  if(['left','right','down'].includes(action)&&dropCanPlay()){dropHeld=e.pointerId;b.setPointerCapture?.(e.pointerId);dropHoldDelay=setTimeout(()=>{if(dropHeld!==null)dropHoldInterval=setInterval(()=>{if(!dropCanPlay())dropRelease();else dropAct(action)},action==='down'?55:80)},175)}
 }
 byId('drop-speed-options').addEventListener('click',e=>{const b=e.target.closest('button[data-speed]');if(b){dropSpeed=b.dataset.speed;dropSyncSetup()}});
+byId('drop-size-options').addEventListener('click',e=>{const b=e.target.closest('button[data-size]');if(b){dropSize=b.dataset.size;dropSyncSetup()}});
 byId('drop-start').addEventListener('click',()=>{if(dropState&&!dropState.finished&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;startDrop()});
 byId('drop-cancel').addEventListener('click',()=>{showDropPlay();renderDrop()});
 byId('drop-settings').addEventListener('click',openDropSetup);
 byId('drop-pause').addEventListener('click',()=>dropState?.paused?resumeDrop():pauseDrop());
-byId('drop-overlay-action').addEventListener('click',()=>dropState?.finished?startDrop(dropState.speed):resumeDrop());
+byId('drop-overlay-action').addEventListener('click',()=>dropState?.finished?startDrop(dropState.speed,dropState.size):resumeDrop());
 for(const b of byId('drop-controls').querySelectorAll('button')){
  b.addEventListener('pointerdown',e=>dropPointerDown(e,b));
  for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>{if(e.pointerId===dropHeld)dropRelease()});
