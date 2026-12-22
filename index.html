@@ -107,6 +107,13 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .install-app{margin-top:18px;border:1px solid #dba85b;background:#ffce72;color:#242336;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer}
 .home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .release-version{margin-top:auto;padding-top:24px;text-align:center;color:#a3aec8;font-size:11px;font-variant-numeric:tabular-nums}
+.slots-turn{display:inline-block;background:#ffce72;color:#221a12;border-radius:9px;padding:7px 10px;font-size:clamp(15px,4.3vw,19px);font-weight:950;letter-spacing:.01em;line-height:1.25}
+.slots-turn.turn-finished{background:#47546c;color:#f5f1e9}
+.slots-player{border:2px solid #424c65;scroll-margin-top:92px}
+.slots-player.active{border:2px solid #ffce72;box-shadow:0 0 0 2px #ffce723d;background:#3a3443}
+.slots-player.active .slots-player-head strong{font-size:17px;font-weight:950}
+.slots-player.active .slots-player-head span{background:#ffce72;color:#221a12;border-radius:7px;padding:4px 6px;font-weight:850}
+.slots-player.active .slot:not(:disabled){border-color:#d3aa68;background:#2d2b40}
 </style>
 </head>
 <body>
@@ -121,7 +128,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
-</div><footer class="release-version">Ver 0.1.100</footer></main>
+</div><footer class="release-version">Ver 0.1.101</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -138,6 +145,9 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <label id="slots-mode-label">화면 표시 방식</label>
 <div class="slots-options" role="group" aria-labelledby="slots-mode-label"><button class="slots-choice" type="button" id="slots-open-mode" aria-pressed="true">공개형</button><button class="slots-choice" type="button" id="slots-private-mode" aria-pressed="false">개별형</button></div>
 <p id="slots-mode-desc" class="slots-mode-desc"></p>
+<label id="slots-order-label">배치 순서</label>
+<div class="slots-options" role="group" aria-labelledby="slots-order-label"><button class="slots-choice" type="button" id="slots-fixed-order" aria-pressed="true">순서 고정형</button><button class="slots-choice" type="button" id="slots-rotate-order" aria-pressed="false">순서 교대형</button></div>
+<p id="slots-order-desc" class="slots-mode-desc"></p>
 </div>
 <button id="slots-start" class="slots-primary" type="button">게임 시작</button>
 <button id="slots-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button>
@@ -148,7 +158,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
   <div class="slots-stat"><span>배치 완료</span><strong><b id="slots-score">0</b><small> / 10</small></strong></div>
   <div class="slots-stat"><span>최고 기록</span><strong><b id="slots-best">0</b><small> / 10</small></strong></div>
 </div>
-<div class="slots-draw" id="slots-draw"><div><span id="slots-round">이번 숫자</span><div id="slots-turn" class="slots-turn" hidden></div></div><strong id="slots-current" aria-live="polite">–</strong></div>
+<div class="slots-draw" id="slots-draw"><div><span id="slots-round">이번 숫자</span><div id="slots-turn" class="slots-turn" aria-live="polite" hidden></div></div><strong id="slots-current" aria-live="polite">–</strong></div>
 <div id="slots-handoff" class="slots-handoff" hidden><strong id="slots-handoff-title"></strong><p>휴대폰을 다음 플레이어에게 넘겨주세요.</p><button id="slots-handoff-next" type="button" class="slots-primary">내 차례 시작</button></div>
 <div class="slots-lane" id="slots-lane">
 <div class="slots-order"><span>작은 수부터</span><span>큰 수까지 ↗</span></div>
@@ -159,7 +169,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <section id="slots-result" class="slots-result" hidden><h2 id="slots-result-title"></h2><p id="slots-result-desc"></p><div id="slots-ranks" class="slots-ranks" hidden></div><button id="slots-again" class="slots-primary" type="button">다시 도전</button></section>
 <div class="slots-tools" style="justify-content:center;margin-top:12px"><button id="slots-help-open" class="slots-ghost" type="button">? 게임방법</button><button id="slots-reset" class="slots-ghost" type="button">새 게임 · 설정</button></div>
 </div>
-<div class="slots-help" id="slots-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="slots-help-title"><h2 id="slots-help-title">빈자리 · 게임방법</h2><ol><li>1~100 사이의 서로 다른 숫자가 하나씩 등장합니다.</li><li>빈칸을 눌러 현재 숫자를 배치하세요. 1번부터 10번까지 오름차순을 유지해야 합니다.</li><li>배치한 숫자는 이동할 수 없습니다. 아직 공개되지 않은 숫자를 고려해 빈자리를 남겨두세요.</li><li>배치할 자리가 없는 플레이어는 탈락합니다. 10개를 모두 채우면 성공!</li><li>여러 명이 할 때는 같은 숫자를 각자의 판에 배치합니다. 남은 플레이어가 모두 배치하면 다음 숫자가 공개됩니다. 매 라운드 선 플레이어가 바뀝니다.</li><li>공개형은 모두의 판을, 개별형은 현재 플레이어의 판만 보여줍니다. 가장 많이 배치한 사람이 승리하며 같은 점수는 공동 순위입니다.</li></ol><p>순서를 위반하는 빈칸을 눌러도 점수가 차감되지 않습니다.</p><button type="button" id="slots-help-close" class="slots-primary">확인</button></section></div>
+<div class="slots-help" id="slots-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="slots-help-title"><h2 id="slots-help-title">빈자리 · 게임방법</h2><ol><li>1~100 사이의 서로 다른 숫자가 하나씩 등장합니다.</li><li>빈칸을 눌러 현재 숫자를 배치하세요. 1번부터 10번까지 오름차순을 유지해야 합니다.</li><li>배치한 숫자는 이동할 수 없습니다. 아직 공개되지 않은 숫자를 고려해 빈자리를 남겨두세요.</li><li>배치할 자리가 없는 플레이어는 탈락합니다. 10개를 모두 채우면 성공!</li><li>여러 명이 할 때는 같은 숫자를 각자의 판에 배치합니다. 남은 플레이어가 모두 배치하면 다음 숫자가 공개됩니다. 순서 고정형은 항상 1번부터 차례대로 배치합니다. 순서 교대형은 라운드마다 먼저 배치하는 사람이 바뀝니다.</li><li>공개형은 모두의 판을, 개별형은 현재 플레이어의 판만 보여줍니다. 가장 많이 배치한 사람이 승리하며 같은 점수는 공동 순위입니다.</li></ol><p>순서를 위반하는 빈칸을 눌러도 점수가 차감되지 않습니다.</p><button type="button" id="slots-help-close" class="slots-primary">확인</button></section></div>
 </div>
 
 </section>
@@ -189,7 +199,7 @@ back.addEventListener('click',()=>{
 const slotKey='miniGames.slots.best.v1';
 let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
 
-let slotState=null,settings={count:1,mode:'open'};
+let slotState=null,settings={count:1,mode:'open',order:'fixed'};
 function makeNumbers(){
  const pool=Array.from({length:100},(_,i)=>i+1);
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
@@ -206,9 +216,12 @@ function syncSettings(){
  byId('slots-open-mode').setAttribute('aria-pressed',String(settings.mode==='open'));
  byId('slots-private-mode').setAttribute('aria-pressed',String(settings.mode==='private'));
  byId('slots-mode-desc').textContent=settings.mode==='open'?'모든 플레이어의 배치판을 표시합니다.':'현재 차례의 플레이어 배치판만 표시합니다.';
+ byId('slots-fixed-order').setAttribute('aria-pressed',String(settings.order==='fixed'));
+ byId('slots-rotate-order').setAttribute('aria-pressed',String(settings.order==='rotate'));
+ byId('slots-order-desc').textContent=settings.order==='fixed'?'매 라운드 1번부터 차례대로 배치합니다.':'매 라운드 먼저 배치하는 사람이 바뀝니다.';
 }
 function openSlotsSetup(){
- if(slotState)settings={count:slotState.players.length,mode:slotState.mode};
+ if(slotState)settings={count:slotState.players.length,mode:slotState.mode,order:slotState.order};
  syncSettings();byId('slots-setup').hidden=false;byId('slots-play-screen').hidden=true;
  byId('slots-cancel').hidden=!slotState;slotView.scrollTop=0;
 }
@@ -216,7 +229,7 @@ function showSlotsPlay(){byId('slots-setup').hidden=true;byId('slots-play-screen
 function msg(text,error=false){const e=byId('slots-feedback');e.className='slots-message'+(error?' error':'');e.textContent=text}
 function startSlots(numbers=makeNumbers(),config=settings){
  let count=config.count,mode=count===1?'open':config.mode;
- slotState={numbers,mode,round:0,players:Array.from({length:count},()=>({board:Array(10).fill(null),placed:0,failed:false})),queue:[],current:null,finished:false,handoff:false};
+ slotState={numbers,mode,order:count===1?'fixed':(config.order==='rotate'?'rotate':'fixed'),round:0,players:Array.from({length:count},()=>({board:Array(10).fill(null),placed:0,failed:false})),queue:[],current:null,finished:false,handoff:false};
  showSlotsPlay();beginSlotRound();
 }
 function finishSlots(){
@@ -229,8 +242,9 @@ function beginSlotRound(){
  if(g.round>=10){finishSlots();return}
  const value=g.numbers[g.round];
  const count=g.players.length;
- // Rotate the starting player while retaining one shared number for the round.
- const order=Array.from({length:count},(_,j)=>(g.round+j)%count);
+ // Fixed order is the default; rotation is optional.
+ const first=g.order==='rotate'?g.round%count:0;
+ const order=Array.from({length:count},(_,j)=>(first+j)%count);
  g.queue=order.filter(i=>{
    const p=g.players[i];
    if(p.failed)return false;
@@ -276,7 +290,8 @@ function renderSlots(){
  byId('slots-score').textContent=solo.placed;byId('slots-best').textContent=slotBest;
  byId('slots-round').textContent=multi?'라운드 '+Math.min(10,g.round+1)+' / 10':'이번 숫자';
  byId('slots-turn').hidden=!multi;
- byId('slots-turn').textContent=g.finished?'게임 종료':'PLAYER '+(current+1)+' 차례';
+ byId('slots-turn').textContent=g.finished?'게임 종료':'▶ PLAYER '+(current+1)+' 차례';
+ byId('slots-turn').classList.toggle('turn-finished',g.finished);
  byId('slots-current').textContent=g.finished&&g.round===10?'✓':g.handoff?'—':g.numbers[g.round]??'—';
  byId('slots-handoff').hidden=!g.handoff;
  byId('slots-handoff-title').textContent=g.handoff?'PLAYER '+(current+1):'';
@@ -291,9 +306,10 @@ function renderSlots(){
    indices.forEach(i=>{
      const p=g.players[i],active=!g.finished&&i===current;
      const card=document.createElement('section');card.className='slots-player'+(active?' active':'')+(p.failed?' failed':'');
+     if(active)card.setAttribute('aria-current','true');
      const head=document.createElement('header');head.className='slots-player-head';
      const title=document.createElement('strong');title.textContent='PLAYER '+(i+1);
-     const status=document.createElement('span');status.textContent=p.placed+'/10 · '+(p.failed?'탈락':g.finished?'종료':active?'배치 차례':g.queue.includes(i)?'대기 중':'배치 완료');
+     const status=document.createElement('span');status.textContent=p.placed+'/10 · '+(p.failed?'탈락':g.finished?'종료':active?'지금 배치하세요':g.queue.includes(i)?'대기 중':'배치 완료');
      head.append(title,status);
      const grid=document.createElement('div');grid.className='slots-board';
      populateBoard(grid,p,i,active);card.append(head,grid);boards.appendChild(card);
@@ -326,13 +342,15 @@ function renderSlots(){
 byId('slots-players').addEventListener('click',e=>{const b=e.target.closest('button[data-count]');if(b){settings.count=Number(b.dataset.count);syncSettings()}});
 byId('slots-open-mode').addEventListener('click',()=>{settings.mode='open';syncSettings()});
 byId('slots-private-mode').addEventListener('click',()=>{settings.mode='private';syncSettings()});
+byId('slots-fixed-order').addEventListener('click',()=>{settings.order='fixed';syncSettings()});
+byId('slots-rotate-order').addEventListener('click',()=>{settings.order='rotate';syncSettings()});
 byId('slots-start').addEventListener('click',()=>{
  if(slotState&&!slotState.finished&&slotState.players.some(p=>p.placed>0)&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;
  startSlots();
 });
 byId('slots-cancel').addEventListener('click',()=>{showSlotsPlay();renderSlots()});
 byId('slots-reset').addEventListener('click',openSlotsSetup);
-byId('slots-again').addEventListener('click',()=>startSlots(makeNumbers(),{count:slotState.players.length,mode:slotState.mode}));
+byId('slots-again').addEventListener('click',()=>startSlots(makeNumbers(),{count:slotState.players.length,mode:slotState.mode,order:slotState.order}));
 byId('slots-handoff-next').addEventListener('click',()=>{if(!slotState||!slotState.handoff)return;slotState.handoff=false;renderSlots()});
 let slotsHelpTrigger=null;
 function openSlotsHelp(id){slotsHelpTrigger=byId(id);byId('slots-help').hidden=false;byId('slots-help-close').focus()}
