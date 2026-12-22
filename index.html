@@ -314,6 +314,9 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .cube-inner{max-width:650px;margin:auto;user-select:none;-webkit-user-select:none}.cube-stats{display:flex;align-items:center;gap:6px;margin-bottom:7px}.cube-stats>div{flex:1;min-width:0;padding:7px 9px;background:#202b40;border:1px solid #475872;border-radius:10px}.cube-stats>div span{font-size:10px;color:#bbc8df;display:block}.cube-stats strong{display:block;color:#ffce72;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.cube-stats .slots-ghost{font-size:11px;padding:8px 7px}.cube-scene{position:relative;isolation:isolate;border:1px solid #526581;border-radius:16px;background:radial-gradient(ellipse at 50% 38%,#43536e,#18263c 83%);overflow:hidden}.cube-scene canvas{display:block;width:100%;height:clamp(210px,65vw,350px);touch-action:none;cursor:grab}.cube-scene canvas:active{cursor:grabbing}.cube-center-buttons{position:absolute;inset:0;pointer-events:none}.cube-center-button{position:absolute;transform:translate(-50%,-50%);min-width:30px;width:30px;height:30px;padding:0;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;cursor:pointer;border-radius:50%;border:1px solid #ffffff99;background:#1a2534d9;color:#fff;font-size:13px;font-weight:900;box-shadow:0 1px 4px #0005}.cube-center-button.hint{border:2px solid #b9f2c4}.cube-center-button.selected{border:2px solid #ffdf81;background:#ffce72;color:#272333}.cube-center-button:focus-visible{outline:2px solid #fff;outline-offset:2px}.cube-center-button:disabled{pointer-events:none;opacity:.7}.cube-view-btn{position:absolute;bottom:8px;right:8px;background:#27374f;border:1px solid #63758e;color:#e8eefb;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:750;touch-action:manipulation}.cube-overlay{position:absolute;inset:0;background:#111b2cea;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;z-index:2}.cube-overlay h2{font-size:25px;color:#ffce72;margin:0 0 8px}.cube-overlay p{font-size:13px;color:#d5dff3;margin:0 0 12px}.cube-overlay button{max-width:210px}
 .cube-choose{display:flex;align-items:center;justify-content:space-between;color:#c2d0e5;font-size:12px;font-weight:750;margin:9px 0 6px}.cube-choose span:last-child{color:#ffce72;font-size:14px}.cube-faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cube-face{border:1px solid #526580;background:#25344c;color:#dce6f4;border-radius:8px;padding:5px 2px;min-width:0;cursor:pointer;touch-action:manipulation}.cube-face.selected{border:2px solid #ffdb89;padding:4px 1px;background:#3c4055}.cube-face.hint:not(.selected){border-color:#a7e0b8;box-shadow:inset 0 0 0 1px #a7e0b8}.cube-face span{font-size:10px;font-weight:800;white-space:nowrap;display:block}.cube-net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:1px;aspect-ratio:1;max-width:36px;margin:3px auto 0;background:#111923;padding:1px;border-radius:3px}.cube-net i{border-radius:1px;min-width:0;min-height:0}.cube-turn-controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:8px 0}.cube-turn-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;border:1px solid #607392;border-radius:10px;background:#303d57;color:#edf3ff;cursor:pointer;touch-action:manipulation}.cube-turn-controls button:nth-child(-n+2){background:#ffce72;color:#292333;border-color:#ffda94}.cube-turn-controls b{font-size:24px;line-height:1}.cube-turn-controls span{font-size:10px;font-weight:850}.cube-turn-controls button:disabled{opacity:.42}.cube-guide-switch{display:flex;align-items:center;gap:6px;margin:7px 0}.cube-guide-switch .cube-check{flex:1;font-size:12px}.cube-guide-switch .slots-ghost{font-size:11px;padding:7px 9px}.cube-guide-panel{display:flex;align-items:center;gap:9px;padding:11px;background:#263c3d;border:1px solid #729e86;border-radius:12px;margin:7px 0}.cube-guide-panel>div:first-child{flex:1;min-width:0}.cube-guide-focus{font-weight:800;color:#ffd0ec!important}.cube-net i{position:relative}.cube-net i.goal:after{content:"";position:absolute;left:50%;top:50%;width:42%;height:42%;min-width:3px;min-height:3px;transform:translate(-50%,-50%);background:var(--goal-color);border:1px solid #101726;border-radius:50%}.cube-guide-stage{display:block;font-size:12px;font-weight:850;color:#abe1b9;margin-bottom:4px}.cube-guide-legend{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px;font-size:10px;color:#e2eaf3}.cube-guide-legend>span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:4px;border:2px solid #ff9bd7;border-radius:2px;vertical-align:-2px}.cube-guide-legend>span:last-child:before{border:2px dashed #86ffcc}.cube-guide-panel strong{font-size:15px;color:#c4efca}.cube-guide-panel p{font-size:11px;line-height:1.45;color:#c4d9dc;margin:4px 0 0}.cube-guide-actions{display:flex;flex-direction:column;gap:4px;flex:0 0 77px}.cube-guide-actions .slots-primary,.cube-guide-actions .slots-ghost{font-size:11px;padding:7px 3px;white-space:nowrap}.cube-face:disabled{opacity:.65}
 @media(min-width:600px){.cube-scene canvas{height:350px}.cube-net{max-width:49px}.cube-face span{font-size:12px}.cube-turn-controls button{height:62px}}
+.chain-view{flex:1;min-height:0;overflow:auto;padding:10px 10px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#34304e,#111522 75%)}.chain-setup{max-width:440px;margin:auto;padding:21px 17px;background:#20283e;border:1px solid #424c65;border-radius:19px}.chain-setup h2{font-size:25px;margin:0 0 10px}.chain-setup p{font-size:14px;color:#c5d1e5;line-height:1.55}.chain-setup label{display:block;font-size:14px;font-weight:850;margin:16px 0 8px}.chain-setup .slots-primary{margin-top:15px}.chain-setup>.slots-ghost{width:100%;margin-top:8px}.chain-record{display:flex;justify-content:space-between;align-items:center;margin:13px 0 0;padding:9px 12px;border-radius:10px;background:#172136;color:#c1cce2;font-size:12px}.chain-record strong{color:#ffce72;font-size:21px}
+.chain-inner{--chain-cols:8;--chain-rows:14;--chain-ratio:.5714;--chain-max:310px;max-width:430px;margin:auto;user-select:none;-webkit-user-select:none}.chain-inner.wide{max-width:620px}.chain-gamearea{display:flex;justify-content:center;align-items:flex-start;gap:8px}.chain-board-wrap{position:relative;flex:0 1 auto;width:min(calc(100% - 83px),calc((100dvh - 260px) * var(--chain-ratio)),var(--chain-max));min-width:142px;aspect-ratio:var(--chain-cols) / var(--chain-rows)}.chain-board{height:100%;width:100%;display:grid;grid-template-columns:repeat(var(--chain-cols),minmax(0,1fr));grid-template-rows:repeat(var(--chain-rows),minmax(0,1fr));gap:1px;background:#35415a;border:1px solid #7986a4;border-radius:11px;overflow:hidden;padding:3px;touch-action:none}.chain-cell{display:grid;place-items:center;background:#192438;border-radius:4px;min-width:0;min-height:0;font-size:clamp(9px,3vw,15px);font-weight:950;color:#182432}.chain-cell.bead,.chain-token.bead{background:var(--bead);border:1px solid #ffffff77;border-radius:42%;box-shadow:inset 0 -3px #0002,inset 0 2px #ffffff38}.chain-cell.active{outline:1px solid #fffb;outline-offset:-2px}.chain-cell.shadow{background:#172234;border:2px dashed var(--bead);border-radius:42%;color:var(--bead);opacity:.65}.chain-cell.flash{animation:chainFlash .24s ease-in-out infinite alternate;border:2px solid #fff;filter:brightness(1.4)}@keyframes chainFlash{from{transform:scale(.88)}to{transform:scale(1);filter:brightness(1.7)}}.chain-board.paused .chain-cell.flash{animation-play-state:paused}.chain-token{display:grid;place-items:center;width:18px;height:18px;color:#182432;font-size:11px;font-weight:950;line-height:1}.chain-side .drop-preview{min-height:52px}.chain-feedback{text-align:center;min-height:22px;line-height:1.4;font-size:12px;color:#ffcf90;margin:6px 0 0;font-weight:750}.chain-feedback.combo{color:#c6f9b3;font-size:15px;font-weight:950}.chain-inner .drop-controls{margin-top:5px}.chain-overlay{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;background:#111a2beb;border-radius:11px}.chain-overlay h2{font-size:23px;color:#ffce72;margin:0 0 8px}.chain-overlay p{font-size:13px;color:#c7d7eb;margin:0 0 12px;line-height:1.5}.chain-overlay .slots-primary{max-width:190px;padding:10px 8px}
+@media(min-width:600px){.chain-inner{max-width:475px}.chain-inner.wide{max-width:620px}.chain-board-wrap{width:min(calc(100% - 101px),calc((100dvh - 260px) * var(--chain-ratio)),var(--chain-max))}.chain-token{width:22px;height:22px;font-size:13px}.chain-cell{font-size:16px}}
 </style>
 </head>
 <body>
@@ -326,14 +329,14 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game ready" id="open-treasure"><span class="glyph" aria-hidden="true">💎</span><span class="tag">PLAY</span><span class="player-tag">2~4인</span><span><span class="game-title">보물찾기</span><span class="game-desc" style="display:block">폭탄을 피해 보물 모으기</span></span></button>
 <button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
 <button type="button" class="game ready" id="open-block-drop"><span class="glyph" aria-hidden="true">🧩</span><span class="tag">PLAY</span><span class="player-tag">1인</span><span><span class="game-title">블록 낙하</span><span class="game-desc" style="display:block">떨어지는 블록으로 줄 완성</span></span></button>
-<button type="button" class="game tbd" id="open-color-chain" disabled><span class="glyph" aria-hidden="true">🟣</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">색깔 연쇄</span><span class="game-desc" style="display:block">같은 색을 이어 연쇄 제거</span></span></button>
+<button type="button" class="game ready" id="open-color-chain"><span class="glyph" aria-hidden="true">🟣</span><span class="tag">PLAY</span><span class="player-tag">1인</span><span><span class="game-title">색깔 연쇄</span><span class="game-desc" style="display:block">같은 색을 이어 연쇄 제거</span></span></button>
 <button type="button" class="game ready" id="open-cube-puzzle"><span class="glyph" aria-hidden="true">🧊</span><span class="tag">PLAY</span><span class="player-tag">1인</span><span><span class="game-title">3×3 큐브</span><span class="game-desc" style="display:block">큐브를 돌려 색깔 맞추기</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">💥</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">나비효과</span><span class="game-desc" style="display:block">연쇄반응 만들기</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span class="player-tag">인원 미정</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span class="player-tag">1~2인</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
-</div><footer class="release-version">Ver 0.1.125</footer></main>
+</div><footer class="release-version">Ver 0.1.126</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -554,6 +557,29 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <li>각 면의 가운데 색을 기준으로 모든 색을 모으면 완성입니다. 시간제한은 없습니다. 일시정지나 앱을 벗어나면 시간 측정이 멈춥니다.</li></ol><button id="cube-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
+<div id="chain-view" class="chain-view" hidden>
+<section id="chain-setup" class="chain-setup">
+ <h2>색깔 연쇄</h2><p>같은 색을 가로·세로로 4개 이상 연결하세요. 블록이 사라지면 위의 블록이 내려와 새로운 연쇄를 만들 수 있습니다.</p>
+ <label id="chain-size-label">게임판 크기</label><div id="chain-size-options" class="slots-options" role="group" aria-labelledby="chain-size-label"><button class="slots-choice" data-size="standard" aria-pressed="true" type="button">기본 8×14</button><button class="slots-choice" data-size="fold" aria-pressed="false" type="button">폴드 12×16</button></div>
+ <label id="chain-speed-label">시작 속도</label><div id="chain-speed-options" class="slots-options" role="group" aria-labelledby="chain-speed-label"><button class="slots-choice" data-speed="slow" aria-pressed="false" type="button">느림</button><button class="slots-choice" data-speed="normal" aria-pressed="true" type="button">보통</button><button class="slots-choice" data-speed="fast" aria-pressed="false" type="button">빠름</button></div>
+ <div class="chain-record"><span>최고 점수</span><strong id="chain-best-setup">0</strong></div>
+ <button id="chain-start" class="slots-primary" type="button">게임 시작</button><button id="chain-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button><button id="chain-setup-help" class="slots-ghost" type="button">? 게임방법</button>
+</section>
+<div id="chain-play" class="chain-inner" hidden>
+ <div class="drop-top chain-top"><div><span>점수</span><strong id="chain-score">0</strong></div><div><span>연쇄</span><strong id="chain-combo">0</strong></div><div><span>레벨</span><strong id="chain-level">1</strong></div><button id="chain-pause" class="slots-ghost" type="button">Ⅱ 정지</button></div>
+ <div class="chain-gamearea"><div class="chain-board-wrap"><div id="chain-board" class="chain-board" role="img" aria-label="색깔 연쇄 게임판"></div><div class="chain-overlay" id="chain-overlay" hidden><h2 id="chain-overlay-title"></h2><p id="chain-overlay-desc"></p><button id="chain-overlay-action" class="slots-primary" type="button">계속하기</button></div></div>
+ <aside class="drop-side chain-side"><span>다음 블록</span><div id="chain-next" class="drop-next"></div><div class="drop-best"><span>최고 점수</span><strong id="chain-best">0</strong></div><label class="drop-ghost-toggle"><input id="chain-ghost" type="checkbox" checked><span>그림자</span></label><button id="chain-help-open" class="slots-ghost" type="button">? 방법</button><button id="chain-settings" class="slots-ghost" type="button">설정</button></aside></div>
+ <div id="chain-feedback" class="chain-feedback" aria-live="polite">같은 색 4개 이상을 연결하세요.</div>
+ <div class="drop-controls" id="chain-controls"><button data-action="left" type="button" aria-label="왼쪽 이동"><b>◀</b><small>왼쪽</small></button><button data-action="right" type="button" aria-label="오른쪽 이동"><b>▶</b><small>오른쪽</small></button><button data-action="down" type="button" aria-label="한 칸 내리기"><b>▼</b><small>내리기</small></button><button data-action="hard" type="button" aria-label="즉시 낙하"><b>⤓</b><small>낙하</small></button><button data-action="rotate" type="button" aria-label="블록 회전"><b>↻</b><small>회전</small></button></div>
+</div>
+<div class="slots-help" id="chain-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="chain-help-title"><h2 id="chain-help-title">색깔 연쇄 · 게임방법</h2><ol>
+<li>2개 또는 3개로 연결된 색깔 블록이 떨어집니다. 이동과 회전으로 위치를 정하고, 낙하 버튼을 누르면 바로 내려옵니다.</li>
+<li>내려온 블록은 각 칸에서 바닥까지 떨어집니다. 같은 색이 가로·세로로 연결되어 4개 이상 모이면 동시에 사라집니다. 대각선은 연결되지 않습니다.</li>
+<li>사라진 자리에 위의 블록이 내려와 다시 4개 이상 연결되면 연쇄가 발생합니다. 연쇄가 이어질수록 점수가 2배씩 증가합니다.</li>
+<li>40개를 제거할 때마다 레벨이 상승하고 속도가 빨라집니다. 다음 블록이 들어올 수 없으면 게임 종료입니다.</li>
+<li>다음 블록 3개를 보고 미리 계획하세요. 그림자를 켜면 현재 위치에 그대로 낙하시켰을 때 각 색이 떨어질 위치를 보여줍니다. PC는 방향키·스페이스바로 조작합니다.</li></ol><button id="chain-help-close" class="slots-primary" type="button">확인</button></section></div>
+</div>
+
 </section>
 <script>
 "use strict";
@@ -568,11 +594,12 @@ const gomokuPlay=byId('open-gomoku'),gomokuView=byId('gomoku-view');
 const balancePlay=byId('open-balance'),balanceView=byId('balance-view');
 const dropPlay=byId('open-block-drop'),dropView=byId('drop-view');
 const cubePlay=byId('open-cube-puzzle'),cubeView=byId('cube-view');
+const chainPlay=byId('open-color-chain'),chainView=byId('chain-view');
 let activeGame=null,initialized=false;
 function enterGame(game){
  activeGame=game;home.hidden=true;stage.hidden=false;
- frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';cubeView.hidden=game!=='cube';
- const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':game==='cube'?'3×3 큐브':'균형의 법칙';
+ frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';balanceView.hidden=game!=='balance';dropView.hidden=game!=='drop';cubeView.hidden=game!=='cube';chainView.hidden=game!=='chain';
+ const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':game==='gomoku'?'오목':game==='drop'?'블록 낙하':game==='cube'?'3×3 큐브':game==='chain'?'색깔 연쇄':'균형의 법칙';
  stageTitle.textContent=title;document.title=title+' | Mini Games';
  if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
  if(game==='slots'&&!slotState)openSlotsSetup();
@@ -582,6 +609,7 @@ function enterGame(game){
  if(game==='balance'&&!balanceState)openBalanceSetup();
  if(game==='drop'&&!dropState)openDropSetup();
  if(game==='cube'){if(!cubeState)openCubeSetup();else renderCube();}
+ if(game==='chain'&&!chainState)openChainSetup();
  back.focus();
 }
 play.addEventListener('click',()=>enterGame('cup'));
@@ -592,13 +620,15 @@ gomokuPlay.addEventListener('click',()=>enterGame('gomoku'));
 balancePlay.addEventListener('click',()=>enterGame('balance'));
 dropPlay.addEventListener('click',()=>enterGame('drop'));
 cubePlay.addEventListener('click',()=>enterGame('cube'));
+chainPlay.addEventListener('click',()=>enterGame('chain'));
 back.addEventListener('click',()=>{
  if(activeGame==='gomoku')cancelGomokuAI();
  if(activeGame==='balance'){balanceHelpResume=false;pauseBalance();byId('balance-help').hidden=true;}
  if(activeGame==='drop'){dropHelpResume=false;pauseDrop();byId('drop-help').hidden=true;}
  if(activeGame==='cube'){cubeHelpResume=false;pauseCube();byId('cube-help').hidden=true;}
+ if(activeGame==='chain'){chainHelpResume=false;pauseChain();byId('chain-help').hidden=true;}
  stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;byId('treasure-help').hidden=true;byId('gomoku-help').hidden=true;byId('balance-help').hidden=true;
- document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:activeGame==='cube'?cubePlay:play).focus();
+ document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:activeGame==='balance'?balancePlay:activeGame==='drop'?dropPlay:activeGame==='cube'?cubePlay:activeGame==='chain'?chainPlay:play).focus();
 });
 const slotKey='miniGames.slots.best.v1';
 let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
@@ -1743,6 +1773,129 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('cube-help').
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cubeHelpResume=false;pauseCube()}});
 window.addEventListener('blur',()=>{cubeHelpResume=false;pauseCube()});window.addEventListener('resize',()=>{if(activeGame==='cube'&&!stage.hidden)drawCube()});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(activeGame==='cube'&&!stage.hidden)drawCube()}).observe(byId('cube-canvas'));
+
+// Color-chain puzzle: connected groups, gravity and scoring are independent of input and rendering.
+const chainColors=[{color:'#f28c9c',symbol:'●'},{color:'#77c8ad',symbol:'◆'},{color:'#8dbcf2',symbol:'▲'},{color:'#f5d07b',symbol:'■'}];
+const chainSizes={standard:{cols:8,rows:14},fold:{cols:12,rows:16}},chainSpeeds={slow:1250,normal:900,fast:600};
+const chainRecordKey='minigames-color-chain-v1';
+let chainRecords={},chainShowGhost=true;try{chainRecords=JSON.parse(localStorage.getItem(chainRecordKey)||'{}')||{};chainShowGhost=localStorage.getItem('minigames-chain-ghost')!=='off'}catch{}
+let chainState=null,chainSize='standard',chainSpeed='normal',chainFrame=0,chainLast=0,chainCells=[],chainPreviewKey='',chainHeld=null,chainHoldDelay=0,chainHoldRepeat=0,chainHelpResume=false,chainHelpTrigger=null;
+function chainNewBoard(size){const {cols,rows}=chainSizes[size];return Array.from({length:rows},()=>Array(cols).fill(null))}
+function chainRandomPiece(){
+ const shapes=[[[0,0],[0,1]],[[0,0],[0,1]],[[0,0],[0,1]],[[0,0],[0,1],[1,1]],[[0,0],[0,1],[0,2]]];
+ return shapes[Math.floor(Math.random()*shapes.length)].map(([x,y])=>({x,y,color:Math.floor(Math.random()*chainColors.length)}));
+}
+function chainFillQueue(g){while(g.queue.length<4)g.queue.push(chainRandomPiece())}
+function chainFits(board,cells,x,y){return cells.every(c=>{const px=x+c.x,py=y+c.y;return px>=0&&px<board[0].length&&py>=-3&&py<board.length&&(py<0||board[py][px]===null)})}
+function chainRotateCells(cells){return cells.map(c=>({x:-c.y,y:c.x,color:c.color}))}
+function chainGhostY(g){const p=g.piece;let y=p.y;while(chainFits(g.board,p.cells,p.x,y+1))y++;return y}
+function chainGhostCells(g){
+ const p=g.piece,y=chainGhostY(g),byCol=new Map(),res=[];
+ for(const c of p.cells){const x=p.x+c.x;if(!byCol.has(x))byCol.set(x,[]);byCol.get(x).push({x,y:y+c.y,color:c.color})}
+ for(const [x,cells] of byCol){let top=g.board.findIndex(row=>row[x]!==null);if(top<0)top=g.board.length;cells.sort((a,b)=>b.y-a.y);for(const c of cells)res.push({x,y:--top,color:c.color})}
+ return res;
+}
+function chainGroups(board){
+ const rows=board.length,cols=board[0].length,seen=new Set(),marked=[];
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const color=board[y][x],id=y*cols+x;if(color===null||seen.has(id))continue;
+  const group=[id];seen.add(id);
+  for(let i=0;i<group.length;i++){const n=group[i],cx=n%cols,cy=Math.floor(n/cols);
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+dx,ny=cy+dy,k=ny*cols+nx;if(nx>=0&&nx<cols&&ny>=0&&ny<rows&&!seen.has(k)&&board[ny][nx]===color){seen.add(k);group.push(k)}}
+  }if(group.length>=4)marked.push(...group)
+ }return marked;
+}
+function chainCompact(board){
+ const rows=board.length,cols=board[0].length;let changed=false;
+ for(let x=0;x<cols;x++){let dest=rows-1;for(let y=rows-1;y>=0;y--)if(board[y][x]!==null){const color=board[y][x];if(dest!==y){board[dest][x]=color;board[y][x]=null;changed=true}dest--}for(let y=dest;y>=0;y--)board[y][x]=null}
+ return changed
+}
+function chainBestKey(size,speed){return size+'-'+speed}
+function chainBest(size,speed){return Number(chainRecords[chainBestKey(size,speed)])||0}
+function chainSave(){const g=chainState;if(g&&g.score>chainBest(g.size,g.speed)){chainRecords[chainBestKey(g.size,g.speed)]=g.score;try{localStorage.setItem(chainRecordKey,JSON.stringify(chainRecords))}catch{}}}
+function chainFinish(){const g=chainState;if(!g||g.finished)return;g.finished=true;g.paused=false;g.piece=null;chainStopLoop();chainRelease();chainSave()}
+function chainSpawn(g){
+ chainFillQueue(g);const cells=g.queue.shift().map(c=>({...c}));chainFillQueue(g);const maxX=Math.max(...cells.map(c=>c.x));g.piece={cells,x:Math.floor((g.board[0].length-maxX-1)/2),y:0};
+ g.phase='fall';g.gravity=0;g.ground=0;g.resets=0;g.marked=[];if(!chainFits(g.board,cells,g.piece.x,g.piece.y)){chainFinish();return false}return true;
+}
+function chainCheck(g){
+ g.marked=chainGroups(g.board);
+ if(g.marked.length){g.phase='flash';g.delay=260;g.feedback=(g.combo+1)+'연쇄 준비! '+g.marked.length+'개 연결';return}
+ if(g.combo){g.lastCombo=g.combo;g.bestCombo=Math.max(g.bestCombo,g.combo);g.feedback=g.combo+'연쇄 완성! +'+g.chainScore+'점'}else g.feedback='같은 색 4개 이상을 연결하세요.';
+ chainSpawn(g)
+}
+function chainSettle(g){if(chainCompact(g.board)){g.phase='settle';g.delay=170}else chainCheck(g)}
+function chainLock(){
+ const g=chainState,p=g.piece;if(!p||g.finished)return;
+ if(p.cells.some(c=>p.y+c.y<0)){chainFinish();return}
+ for(const c of p.cells)g.board[p.y+c.y][p.x+c.x]=c.color;g.piece=null;g.combo=0;g.chainScore=0;g.gravity=0;chainSettle(g)
+}
+function chainInterval(g){return Math.max(135,chainSpeeds[g.speed]*Math.pow(.86,g.level-1))}
+function chainStep(dt){
+ const g=chainState;if(!g||g.paused||g.finished)return;
+ if(g.phase==='flash'){
+  g.delay-=dt;if(g.delay<=0){const cols=g.board[0].length,n=g.marked.length;for(const id of g.marked)g.board[Math.floor(id/cols)][id%cols]=null;
+   g.combo++;const points=10*n*Math.pow(2,g.combo-1);g.score+=points;g.chainScore+=points;g.removed+=n;g.level=1+Math.floor(g.removed/40);g.marked=[];g.feedback=g.combo+'연쇄! +'+points+'점';chainSave();chainSettle(g)}return
+ }
+ if(g.phase==='settle'){g.delay-=dt;if(g.delay<=0)chainCheck(g);return}
+ const p=g.piece;if(!p)return;g.gravity+=dt;
+ while(g.gravity>=chainInterval(g)){g.gravity-=chainInterval(g);if(chainFits(g.board,p.cells,p.x,p.y+1)){p.y++;g.ground=0}else{g.gravity=0;break}}
+ if(!chainFits(g.board,p.cells,p.x,p.y+1)){g.ground+=dt;if(g.ground>=420)chainLock()}else g.ground=0;
+}
+function chainCanPlay(){const g=chainState;return !!g&&!g.finished&&!g.paused&&g.phase==='fall'&&!!g.piece&&activeGame==='chain'&&!stage.hidden&&!byId('chain-play').hidden}
+function chainResetGround(g,wasGround){if(wasGround&&g.resets<10){g.ground=0;g.resets++}}
+function chainAct(action){
+ if(!chainCanPlay())return false;const g=chainState,p=g.piece,grounded=!chainFits(g.board,p.cells,p.x,p.y+1);let moved=false;
+ if(action==='left'||action==='right'){const x=p.x+(action==='left'?-1:1);if(chainFits(g.board,p.cells,x,p.y)){p.x=x;chainResetGround(g,grounded);moved=true}}
+ else if(action==='rotate'){const cells=chainRotateCells(p.cells);for(const [dx,dy] of [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1],[0,1],[-1,-1],[1,-1]])if(chainFits(g.board,cells,p.x+dx,p.y+dy)){p.cells=cells;p.x+=dx;p.y+=dy;chainResetGround(g,grounded);moved=true;break}}
+ else if(action==='down'){if(chainFits(g.board,p.cells,p.x,p.y+1)){p.y++;g.gravity=0;g.ground=0;moved=true}else{chainLock();moved=true}}
+ else if(action==='hard'){p.y=chainGhostY(g);chainLock();moved=true}
+ if(moved)renderChain();return moved;
+}
+function chainStopLoop(){if(chainFrame)cancelAnimationFrame(chainFrame);chainFrame=0;chainLast=0}
+function chainTick(now){chainFrame=0;const g=chainState;if(!g||g.paused||g.finished)return;const dt=chainLast?Math.min(150,now-chainLast):0;chainLast=now;chainStep(dt);renderChain();if(!g.paused&&!g.finished)chainFrame=requestAnimationFrame(chainTick)}
+function chainStartLoop(){chainStopLoop();chainFrame=requestAnimationFrame(chainTick)}
+function pauseChain(){const g=chainState;if(!g||g.finished||g.paused)return;g.paused=true;chainStopLoop();chainRelease();renderChain()}
+function resumeChain(){const g=chainState;if(!g||g.finished||!g.paused||activeGame!=='chain'||stage.hidden||document.hidden||byId('chain-play').hidden||!byId('chain-help').hidden)return;g.paused=false;renderChain();chainStartLoop()}
+function chainSyncSetup(){
+ for(const key of ['size','speed'])for(const b of byId('chain-'+key+'-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[key]===(key==='size'?chainSize:chainSpeed)));
+ byId('chain-best-setup').textContent=chainBest(chainSize,chainSpeed)
+}
+function openChainSetup(){pauseChain();if(chainState){chainSize=chainState.size;chainSpeed=chainState.speed}chainSyncSetup();byId('chain-setup').hidden=false;byId('chain-play').hidden=true;byId('chain-cancel').hidden=!chainState;chainView.scrollTop=0}
+function showChainPlay(){byId('chain-setup').hidden=true;byId('chain-play').hidden=false;chainView.scrollTop=0}
+function startChain(size=chainSize,speed=chainSpeed){
+ chainStopLoop();chainRelease();chainSize=chainSizes[size]?size:'standard';chainSpeed=chainSpeeds[speed]?speed:'normal';
+ const g=chainState={size:chainSize,speed:chainSpeed,board:chainNewBoard(chainSize),queue:[],piece:null,phase:'fall',score:0,removed:0,level:1,combo:0,lastCombo:0,bestCombo:0,chainScore:0,marked:[],delay:0,gravity:0,ground:0,resets:0,paused:false,finished:false,feedback:'같은 색 4개 이상을 연결하세요.'};
+ showChainPlay();chainSpawn(g);buildChainBoard();renderChain();chainStartLoop();
+}
+function chainEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function buildChainBoard(){const root=byId('chain-board'),g=chainState,play=byId('chain-play'),{cols,rows}=chainSizes[g.size];play.className='chain-inner'+(g.size==='fold'?' wide':'');play.style.setProperty('--chain-cols',cols);play.style.setProperty('--chain-rows',rows);play.style.setProperty('--chain-ratio',cols/rows);play.style.setProperty('--chain-max',g.size==='fold'?'430px':'310px');root.replaceChildren();chainCells=[];for(let i=0;i<cols*rows;i++){const cell=chainEl('div','chain-cell');root.append(cell);chainCells.push(cell)}chainPreviewKey=''}
+function chainRenderNext(g){
+ const key=JSON.stringify(g.queue.slice(0,3));if(key===chainPreviewKey)return;chainPreviewKey=key;const root=byId('chain-next');root.replaceChildren();
+ for(const piece of g.queue.slice(0,3)){const w=Math.max(...piece.map(c=>c.x))+1,h=Math.max(...piece.map(c=>c.y))+1,el=chainEl('div','drop-preview');el.style.gridTemplateColumns='repeat('+w+',auto)';for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=piece.find(c=>c.x===x&&c.y===y),cell=chainEl('span','chain-token'+(c?' bead':''),c?chainColors[c.color].symbol:'');if(c)cell.style.setProperty('--bead',chainColors[c.color].color);el.append(cell)}root.append(el)}
+}
+function chainText(id,v){const el=byId(id),str=String(v);if(el.textContent!==str)el.textContent=str}
+function renderChain(){
+ const g=chainState;if(!g)return;const {cols,rows}=chainSizes[g.size],active=new Map(),ghost=new Map(),marked=new Set(g.marked);
+ if(g.piece&&!g.finished){const p=g.piece;for(const c of p.cells)if(p.y+c.y>=0)active.set((p.y+c.y)*cols+p.x+c.x,c.color);if(chainShowGhost)for(const c of chainGhostCells(g))if(c.y>=0)ghost.set(c.y*cols+c.x,c.color)}
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x,el=chainCells[i],live=active.has(i),locked=g.board[y][x],shadow=!live&&locked===null&&ghost.has(i),color=live?active.get(i):locked!==null?locked:shadow?ghost.get(i):null;let cls='chain-cell'+(live||locked!==null?' bead':'')+(live?' active':'')+(shadow?' shadow':'')+(marked.has(i)?' flash':'');
+  if(el.className!==cls)el.className=cls;if(el.chainColor!==color){el.chainColor=color;el.textContent=color===null?'':chainColors[color].symbol;if(color!==null)el.style.setProperty('--bead',chainColors[color].color)}}
+ chainText('chain-score',g.score);chainText('chain-combo',g.combo||g.lastCombo);chainText('chain-level',g.level);chainText('chain-best',chainBest(g.size,g.speed));chainRenderNext(g);chainText('chain-feedback',g.feedback);byId('chain-feedback').className='chain-feedback'+(g.combo>1?' combo':'');byId('chain-board').className='chain-board'+(g.paused?' paused':'');
+ byId('chain-ghost').checked=chainShowGhost;byId('chain-pause').disabled=g.finished;chainText('chain-pause',g.paused?'▶ 계속':'Ⅱ 정지');byId('chain-overlay').hidden=!g.finished&&!g.paused;chainText('chain-overlay-title',g.finished?'게임 종료':'일시정지');chainText('chain-overlay-desc',g.finished?g.score+'점 · '+g.removed+'개 제거 · 최대 '+g.bestCombo+'연쇄':'');chainText('chain-overlay-action',g.finished?'다시 도전':'계속하기');
+ for(const b of byId('chain-controls').querySelectorAll('button'))b.disabled=g.paused||g.finished||g.phase!=='fall'
+}
+function chainRelease(){if(chainHoldDelay)clearTimeout(chainHoldDelay);if(chainHoldRepeat)clearInterval(chainHoldRepeat);chainHoldDelay=0;chainHoldRepeat=0;chainHeld=null}
+function chainPointerDown(e,b){if(e.button!==undefined&&e.button!==0||!chainCanPlay())return;e.preventDefault();chainRelease();const action=b.dataset.action;chainAct(action);if(['left','right','down'].includes(action)&&chainCanPlay()){chainHeld=e.pointerId;b.setPointerCapture?.(e.pointerId);chainHoldDelay=setTimeout(()=>{if(chainHeld!==null)chainHoldRepeat=setInterval(()=>{if(!chainCanPlay())chainRelease();else chainAct(action)},action==='down'?65:85)},175)}}
+for(const key of ['size','speed'])byId('chain-'+key+'-options').addEventListener('click',e=>{const b=e.target.closest('button[data-'+key+']');if(b){if(key==='size')chainSize=b.dataset.size;else chainSpeed=b.dataset.speed;chainSyncSetup()}});
+byId('chain-ghost').addEventListener('change',e=>{chainShowGhost=e.target.checked;try{localStorage.setItem('minigames-chain-ghost',chainShowGhost?'on':'off')}catch{}renderChain()});
+byId('chain-start').addEventListener('click',()=>{if(chainState&&!chainState.finished&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;startChain()});
+byId('chain-cancel').addEventListener('click',()=>{showChainPlay();renderChain()});byId('chain-settings').addEventListener('click',openChainSetup);byId('chain-pause').addEventListener('click',()=>chainState?.paused?resumeChain():pauseChain());byId('chain-overlay-action').addEventListener('click',()=>chainState?.finished?startChain(chainState.size,chainState.speed):resumeChain());
+for(const b of byId('chain-controls').querySelectorAll('button')){b.addEventListener('pointerdown',e=>chainPointerDown(e,b));for(const name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>{if(e.pointerId===chainHeld)chainRelease()});b.addEventListener('click',e=>{if(e.detail===0)chainAct(b.dataset.action)})}
+function openChainHelp(id){chainHelpTrigger=byId(id);chainHelpResume=!!chainState&&!chainState.finished&&!chainState.paused;pauseChain();byId('chain-help').hidden=false;byId('chain-help-close').focus()}
+function closeChainHelp(){byId('chain-help').hidden=true;chainHelpTrigger?.focus();if(chainHelpResume)resumeChain();chainHelpResume=false}
+byId('chain-setup-help').addEventListener('click',()=>openChainHelp('chain-setup-help'));byId('chain-help-open').addEventListener('click',()=>openChainHelp('chain-help-open'));byId('chain-help-close').addEventListener('click',closeChainHelp);byId('chain-help').addEventListener('click',e=>{if(e.target===byId('chain-help'))closeChainHelp()});
+document.addEventListener('keydown',e=>{if(activeGame!=='chain'||stage.hidden)return;if(!byId('chain-help').hidden){if(e.key==='Escape')closeChainHelp();return}const actions={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'rotate',' ':'hard'};if(actions[e.key]&&chainCanPlay()){e.preventDefault();if(!e.repeat||!['rotate','hard'].includes(actions[e.key]))chainAct(actions[e.key])}else if((e.key==='p'||e.key==='Escape')&&chainState&&!chainState.finished&&!byId('chain-play').hidden){e.preventDefault();if(!e.repeat)chainState.paused?resumeChain():pauseChain()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){chainHelpResume=false;pauseChain()}});window.addEventListener('blur',()=>{chainHelpResume=false;pauseChain()});
 
 const installButton=document.getElementById('install-app');
 let installPrompt=null;
