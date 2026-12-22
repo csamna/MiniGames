@@ -236,6 +236,56 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .treasure-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
 @media(min-width:550px){.treasure-scores{grid-template-columns:repeat(var(--treasure-players,2),minmax(0,1fr))}.treasure-board[data-count="30"]{grid-template-columns:repeat(6,minmax(0,1fr))}.treasure-board[data-count="40"]{grid-template-columns:repeat(8,minmax(0,1fr))}.treasure-board[data-count="50"]{grid-template-columns:repeat(10,minmax(0,1fr))}.treasure-board[data-count="20"]{max-width:540px;margin-inline:auto}.treasure-card{aspect-ratio:1.1}.treasure-card .face{font-size:clamp(23px,4vw,35px)}}
 @media(max-width:350px){.treasure-view{padding-inline:7px}.treasure-board{gap:4px;padding:5px}.treasure-card{border-radius:7px}.treasure-info{font-size:11px}.treasure-pass{padding:8px 10px}}
+
+.gomoku-view{flex:1;overflow:auto;min-height:0;padding:14px 10px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 75%)}
+.gomoku-setup{max-width:490px;margin:auto;border:1px solid #424c65;border-radius:20px;background:#20283e;padding:20px 17px}
+.gomoku-setup h2{font-size:23px;margin:0 0 20px}
+.gomoku-setup label{display:block;color:#e6eaf5;font-size:14px;font-weight:850;margin:16px 0 8px}
+.gomoku-setup .slots-choice{font-size:13px}
+.gomoku-setup p{font-size:13px;color:#c2cde3;line-height:1.6;margin:9px 0 18px}
+.gomoku-setup .slots-ghost{width:100%;margin-top:8px}
+.gomoku-inner{max-width:760px;margin:auto}
+.gomoku-players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.gomoku-player{background:#20283e;border:2px solid #424c65;border-radius:13px;padding:10px;display:flex;align-items:center;gap:9px}
+.gomoku-player.active{border-color:#ffce72;background:#3a3443}
+.gomoku-player .stone-sample{flex:none;width:26px;height:26px;border-radius:50%}
+.gomoku-player .stone-sample.black{background:radial-gradient(circle at 31% 25%,#64656c,#17181b 63%,#07080b);border:1px solid #111}
+.gomoku-player .stone-sample.white{background:radial-gradient(circle at 30% 25%,#fff,#eeeae0 65%,#bdbab1);border:1px solid #d3d0c6}
+.gomoku-player strong{font-size:14px;color:#e4e9f5}
+.gomoku-player span.detail{display:block;font-size:11px;color:#bec9df;margin-top:2px}
+.gomoku-player.active span.detail{color:#ffce72;font-weight:850}
+.gomoku-turn{display:flex;align-items:center;justify-content:space-between;background:#20283e;border:1px solid #52617c;border-radius:13px;padding:10px 13px;margin-bottom:10px;gap:8px}
+.gomoku-turn strong{font-size:clamp(15px,4vw,19px);color:#ffce72;line-height:1.3}
+.gomoku-turn span{font-size:12px;color:#bec9df;white-space:nowrap}
+.gomoku-board-frame{padding:7px;border-radius:13px;background:linear-gradient(145deg,#d7ad72,#b78044);border:1px solid #e5ba7e;box-shadow:0 6px 0 #634625,0 10px 19px #0005}
+.gomoku-board{display:grid;grid-template-columns:repeat(var(--gomoku-size,15),minmax(0,1fr));gap:0;width:100%;aspect-ratio:1;touch-action:manipulation}
+.gomoku-point{position:relative;isolation:isolate;min-width:0;min-height:0;aspect-ratio:1;padding:0;border:none;border-radius:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.gomoku-point::before,.gomoku-point::after{content:'';position:absolute;background:#634422;pointer-events:none;z-index:-1}
+.gomoku-point::before{height:1px;width:100%;left:0;top:50%;transform:translateY(-.5px)}
+.gomoku-point::after{width:1px;height:100%;top:0;left:50%;transform:translateX(-.5px)}
+.gomoku-point.first-col::before{left:50%;width:50%}
+.gomoku-point.last-col::before{width:50%}
+.gomoku-point.first-row::after{top:50%;height:50%}
+.gomoku-point.last-row::after{height:50%}
+.gomoku-point:disabled{cursor:default}
+.gomoku-point:focus-visible{outline:2px solid #1363a3;outline-offset:-2px;z-index:2}
+.gomoku-hoshi{display:block;width:19%;height:19%;border-radius:50%;background:#52371f;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.gomoku-stone{position:absolute;inset:6%;border-radius:50%;box-shadow:0 1.5px 2px #432a1a88;pointer-events:none}
+.gomoku-stone.black{background:radial-gradient(circle at 30% 22%,#65666d,#25262b 42%,#0b0c0e 77%);border:1px solid #101114}
+.gomoku-stone.white{background:radial-gradient(circle at 30% 22%,#fff,#eeeae0 60%,#bcb8ae);border:1px solid #d2cec5}
+.gomoku-stone.preview{opacity:.6;border:2px dashed #174b76;box-shadow:none}
+.gomoku-point.selected{outline:2px solid #216eb1;outline-offset:-1px;border-radius:3px;z-index:2}
+.gomoku-stone.last::after{content:'';position:absolute;inset:36%;background:#fc5e51;border-radius:50%;border:1px solid #fff8}
+.gomoku-stone.winning{outline:2px solid #ffe16e;outline-offset:-1px;box-shadow:0 0 0 1px #ad740a}
+.gomoku-action-row{display:flex;gap:8px;margin-top:16px}
+.gomoku-action-row button{flex:1}
+.gomoku-action-row button:disabled{opacity:.45;cursor:default}
+.gomoku-status{min-height:35px;text-align:center;color:#cad4e7;font-size:13px;line-height:1.5;margin:10px 0 2px}
+.gomoku-result{border:1px solid #65718e;background:#242e45;border-radius:16px;padding:16px;text-align:center;margin-top:12px}
+.gomoku-result h2{color:#ffce72;font-size:23px;margin:0 0 8px}
+.gomoku-result p{color:#cbd6ea;font-size:13px;margin:0 0 13px}
+.gomoku-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:13px}
+@media(max-width:360px){.gomoku-view{padding-inline:6px}.gomoku-board-frame{padding:4px}}
 </style>
 </head>
 <body>
@@ -251,8 +301,8 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
-<button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">⚫</span><span class="tag">TBD</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
-</div><footer class="release-version">Ver 0.1.105</footer></main>
+<button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
+</div><footer class="release-version">Ver 0.1.106</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -357,6 +407,31 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div class="slots-help" id="treasure-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="treasure-help-title"><h2 id="treasure-help-title">보물찾기 · 게임방법</h2><ol><li>카드는 보물 40%, 폭탄 20%, 빈 카드 40%로 무작위 배치됩니다.</li><li>차례마다 최소 한 장을 뒤집습니다. 그 후에는 계속 뒤집거나 차례를 넘길 수 있습니다.</li><li>💎 보물은 즉시 획득하며, 모아 둔 보물은 잃지 않습니다.</li><li>💣 폭탄을 뽑으면 즉시 차례가 끝나고, 다음 차례를 한 번 쉽니다.</li><li>빈 카드는 아무 변화가 없으며 한 장을 뒤집은 것으로 계산됩니다.</li><li>보물 5개를 먼저 모으면 승리합니다. 모든 카드가 소진되면 가장 많이 모은 플레이어가 승리하고, 동점은 공동 우승입니다.</li><li>이미 뒤집은 카드와 남은 카드의 종류별 개수는 모두에게 공개됩니다.</li></ol><button id="treasure-help-close" class="slots-primary" type="button">확인</button></section></div>
 </div>
 
+<div id="gomoku-view" class="gomoku-view" hidden>
+<section class="gomoku-setup" id="gomoku-setup">
+<h2>오목 · 게임 설정</h2>
+<p>한 대의 기기로 두 사람이 번갈아 플레이합니다.</p>
+<label id="gomoku-size-label">바둑판 크기</label>
+<div class="slots-options" id="gomoku-size-options" role="group" aria-labelledby="gomoku-size-label"><button class="slots-choice" type="button" data-size="13" aria-pressed="false">13×13</button><button class="slots-choice" type="button" data-size="15" aria-pressed="true">15×15</button><button class="slots-choice" type="button" data-size="19" aria-pressed="false">19×19</button></div>
+<label id="gomoku-rule-label">승리 조건</label>
+<div class="slots-options" id="gomoku-rule-options" role="group" aria-labelledby="gomoku-rule-label"><button class="slots-choice" type="button" data-rule="free" aria-pressed="true">자유룰 · 5개 이상</button><button class="slots-choice" type="button" data-rule="exact" aria-pressed="false">정확히 5개</button></div>
+<p id="gomoku-rule-desc">흑과 백 모두 5개 이상 연속이면 승리합니다. 금수 규칙은 없습니다.</p>
+<button id="gomoku-start" class="slots-primary" type="button">게임 시작</button>
+<button id="gomoku-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button>
+<button id="gomoku-setup-help" class="slots-ghost" type="button">? 게임방법</button>
+</section>
+<div class="gomoku-inner" id="gomoku-play-screen" hidden>
+<div class="gomoku-players"><div class="gomoku-player" id="gomoku-black-player"><span class="stone-sample black"></span><div><strong>PLAYER 1 · 흑</strong><span class="detail" id="gomoku-black-status"></span></div></div><div class="gomoku-player" id="gomoku-white-player"><span class="stone-sample white"></span><div><strong>PLAYER 2 · 백</strong><span class="detail" id="gomoku-white-status"></span></div></div></div>
+<div class="gomoku-turn"><strong id="gomoku-turn" aria-live="polite"></strong><span id="gomoku-rule-display"></span></div>
+<div class="gomoku-board-frame"><div class="gomoku-board" id="gomoku-board" role="group" aria-label="오목 착수점"></div></div>
+<div class="gomoku-action-row"><button id="gomoku-undo" type="button" class="slots-ghost">한 수 무르기</button><button id="gomoku-confirm" type="button" class="slots-primary">착수</button></div>
+<p id="gomoku-status" class="gomoku-status" aria-live="polite"></p>
+<section id="gomoku-result" class="gomoku-result" hidden><h2 id="gomoku-result-title"></h2><p id="gomoku-result-desc"></p><button id="gomoku-again" type="button" class="slots-primary">다시 대결</button></section>
+<div class="gomoku-controls"><button id="gomoku-settings" class="slots-ghost" type="button">게임 설정</button><button id="gomoku-help-open" class="slots-ghost" type="button">? 게임방법</button></div>
+</div>
+<div class="slots-help" id="gomoku-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="gomoku-help-title"><h2 id="gomoku-help-title">오목 · 게임방법</h2><ol><li>흑돌이 먼저 시작하며, 흑과 백이 한 수씩 번갈아 둡니다.</li><li>빈 착수점을 한 번 눌러 위치를 선택한 뒤, 같은 위치를 다시 누르거나 착수 버튼으로 확정합니다.</li><li>가로·세로·대각선 중 한 방향으로 돌 5개를 연속으로 놓으면 승리합니다. 자유룰에서는 6개 이상도 승리합니다.</li><li>정확히 5개 규칙에서는 6개 이상은 승리로 인정하지 않습니다. 두 규칙 모두 3-3 등 금수 제한은 적용하지 않습니다.</li><li>빈 칸이 없어질 때까지 승부가 나지 않으면 무승부입니다. 한 수 무르기로 마지막 착수를 취소할 수 있습니다.</li></ol><button id="gomoku-help-close" class="slots-primary" type="button">확인</button></section></div>
+</div>
+
 </section>
 <script>
 "use strict";
@@ -367,25 +442,28 @@ const slotPlay=document.getElementById('open-slots'),slotView=document.getElemen
 const byId=id=>document.getElementById(id);
 const edgePlay=byId('open-edge'),edgeView=byId('edge-view');
 const treasurePlay=byId('open-treasure'),treasureView=byId('treasure-view');
+const gomokuPlay=byId('open-gomoku'),gomokuView=byId('gomoku-view');
 let activeGame=null,initialized=false;
 function enterGame(game){
  activeGame=game;home.hidden=true;stage.hidden=false;
- frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';
- const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':'보물찾기';
+ frame.hidden=game!=='cup';slotView.hidden=game!=='slots';edgeView.hidden=game!=='edge';treasureView.hidden=game!=='treasure';gomokuView.hidden=game!=='gomoku';
+ const title=game==='cup'?'컵 게임':game==='slots'?'빈자리':game==='edge'?'아슬아슬':game==='treasure'?'보물찾기':'오목';
  stageTitle.textContent=title;document.title=title+' | Mini Games';
  if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
  if(game==='slots'&&!slotState)openSlotsSetup();
  if(game==='edge'&&!edgeState)openEdgeSetup();
  if(game==='treasure'&&!treasureState)openTreasureSetup();
+ if(game==='gomoku'&&!gomokuState)openGomokuSetup();
  back.focus();
 }
 play.addEventListener('click',()=>enterGame('cup'));
 slotPlay.addEventListener('click',()=>enterGame('slots'));
 edgePlay.addEventListener('click',()=>enterGame('edge'));
 treasurePlay.addEventListener('click',()=>enterGame('treasure'));
+gomokuPlay.addEventListener('click',()=>enterGame('gomoku'));
 back.addEventListener('click',()=>{
- stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;byId('treasure-help').hidden=true;
- document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:play).focus();
+ stage.hidden=true;home.hidden=false;byId('slots-help').hidden=true;byId('edge-help').hidden=true;byId('treasure-help').hidden=true;byId('gomoku-help').hidden=true;
+ document.title='Mini Games';(activeGame==='slots'?slotPlay:activeGame==='edge'?edgePlay:activeGame==='treasure'?treasurePlay:activeGame==='gomoku'?gomokuPlay:play).focus();
 });
 const slotKey='miniGames.slots.best.v1';
 let slotBest=0;try{slotBest=Math.max(0,Math.min(10,Number(localStorage.getItem(slotKey))||0))}catch{}
@@ -789,6 +867,106 @@ byId('treasure-help-open').addEventListener('click',()=>openTreasureHelp('treasu
 byId('treasure-help-close').addEventListener('click',()=>{byId('treasure-help').hidden=true;treasureHelpTrigger?.focus()});
 byId('treasure-help').addEventListener('click',e=>{if(e.target===byId('treasure-help'))byId('treasure-help-close').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('treasure-help').hidden)byId('treasure-help-close').click()});
+
+
+let gomokuState=null,gomokuSettings={size:15,rule:'free'};
+function syncGomokuSettings(){
+ byId('gomoku-size-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.size)===gomokuSettings.size)));
+ byId('gomoku-rule-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rule===gomokuSettings.rule)));
+ byId('gomoku-rule-desc').textContent=gomokuSettings.rule==='free'?'흑과 백 모두 5개 이상 연속이면 승리합니다. 금수 규칙은 없습니다.':'흑과 백 모두 정확히 5개 연속일 때 승리합니다. 6개 이상은 승리가 아니며 금수 규칙은 없습니다.';
+}
+function openGomokuSetup(){
+ if(gomokuState)gomokuSettings={size:gomokuState.size,rule:gomokuState.rule};
+ syncGomokuSettings();byId('gomoku-setup').hidden=false;byId('gomoku-play-screen').hidden=true;byId('gomoku-cancel').hidden=!gomokuState;gomokuView.scrollTop=0;
+}
+function showGomokuPlay(){byId('gomoku-setup').hidden=true;byId('gomoku-play-screen').hidden=false;gomokuView.scrollTop=0}
+function startGomoku(config=gomokuSettings){
+ gomokuState={size:config.size,rule:config.rule,board:Array(config.size*config.size).fill(0),turn:1,selected:null,history:[],winner:0,draw:false,winning:[]};
+ showGomokuPlay();renderGomoku();
+}
+function gomokuColor(p){return p===1?'흑':'백'}
+function gomokuWinLine(board,n,index,player,rule){
+ const y=Math.floor(index/n),x=index%n;
+ for(const [dy,dx] of [[0,1],[1,0],[1,1],[1,-1]]){
+  const line=[index];
+  for(const sign of [-1,1]){
+   let yy=y+dy*sign,xx=x+dx*sign;
+   while(yy>=0&&yy<n&&xx>=0&&xx<n&&board[yy*n+xx]===player){
+    line.push(yy*n+xx);yy+=dy*sign;xx+=dx*sign;
+   }
+  }
+  if(rule==='exact'?line.length===5:line.length>=5)return line;
+ }
+ return [];
+}
+function selectGomoku(index){
+ const g=gomokuState;if(!g||g.winner||g.draw||index<0||index>=g.board.length||g.board[index]!==0)return;
+ if(g.selected===index){confirmGomoku();return}
+ g.selected=index;renderGomoku();
+}
+function confirmGomoku(){
+ const g=gomokuState;if(!g||g.winner||g.draw||g.selected===null||g.board[g.selected]!==0)return;
+ const i=g.selected,player=g.turn;g.board[i]=player;g.history.push({i,player});g.selected=null;
+ g.winning=gomokuWinLine(g.board,g.size,i,player,g.rule);
+ if(g.winning.length)g.winner=player;
+ else if(g.history.length===g.board.length)g.draw=true;
+ else g.turn=3-player;
+ renderGomoku();
+}
+function undoGomoku(){
+ const g=gomokuState;if(!g||!g.history.length)return;
+ const last=g.history.pop();g.board[last.i]=0;g.turn=last.player;g.selected=null;g.winner=0;g.draw=false;g.winning=[];renderGomoku();
+}
+function gomokuHoshi(n,y,x){
+ const mid=(n-1)/2,side=n===19?3:3,points=[side,mid,n-1-side];
+ return n===13?(y===mid&&x===mid)||((y===side||y===n-1-side)&&(x===side||x===n-1-side)):points.includes(y)&&points.includes(x);
+}
+function renderGomoku(){
+ const g=gomokuState,board=byId('gomoku-board'),n=g.size,finished=!!g.winner||g.draw,last=g.history.length?g.history[g.history.length-1].i:-1;
+ byId('gomoku-black-player').classList.toggle('active',!finished&&g.turn===1);byId('gomoku-white-player').classList.toggle('active',!finished&&g.turn===2);
+ for(const player of [1,2]){
+   const id=player===1?'gomoku-black-status':'gomoku-white-status';
+   byId(id).textContent=finished?(g.draw?'무승부':g.winner===player?'우승':'게임 종료'):g.turn===player?'▶ 지금 차례':'대기 중';
+ }
+ byId('gomoku-turn').textContent=finished?'게임 종료':'▶ '+gomokuColor(g.turn)+'돌 차례';
+ byId('gomoku-rule-display').textContent=n+'×'+n+' · '+(g.rule==='free'?'자유룰':'정확히 5개');
+ board.style.setProperty('--gomoku-size',n);board.replaceChildren();
+ for(let i=0;i<g.board.length;i++){
+   const y=Math.floor(i/n),x=i%n,p=g.board[i],preview=g.selected===i;
+   const b=document.createElement('button');b.type='button';b.className='gomoku-point'+(y===0?' first-row':'')+(y===n-1?' last-row':'')+(x===0?' first-col':'')+(x===n-1?' last-col':'')+(preview?' selected':'');
+   b.disabled=finished||p!==0;
+   b.setAttribute('aria-label',(y+1)+'행 '+(x+1)+'열, '+(p?gomokuColor(p)+'돌':preview?'선택한 착수점':'빈 곳'));
+   if(p||preview){
+    const stone=document.createElement('span');stone.className='gomoku-stone '+((p||g.turn)===1?'black':'white')+(preview?' preview':'')+(i===last?' last':'')+(g.winning.includes(i)?' winning':'');b.appendChild(stone);
+   }else if(gomokuHoshi(n,y,x)){
+    const point=document.createElement('span');point.className='gomoku-hoshi';b.appendChild(point);
+   }
+   b.addEventListener('click',()=>selectGomoku(i));board.appendChild(b);
+ }
+ byId('gomoku-confirm').disabled=finished||g.selected===null;
+ byId('gomoku-undo').disabled=!g.history.length;
+ byId('gomoku-status').textContent=finished?'총 '+g.history.length+'수 진행':g.selected!==null?(Math.floor(g.selected/n)+1)+'행 '+(g.selected%n+1)+'열 · 같은 칸을 다시 누르거나 착수하세요.':'빈 곳을 눌러 둘 위치를 선택하세요.';
+ byId('gomoku-result').hidden=!finished;
+ if(finished){
+   byId('gomoku-result-title').textContent=g.draw?'무승부!':gomokuColor(g.winner)+'돌 승리!';
+   byId('gomoku-result-desc').textContent=g.draw?'모든 착수점을 채웠습니다.':'연속 '+g.winning.length+'개 · 승리한 돌을 노란색으로 표시했습니다.';
+ }
+}
+byId('gomoku-size-options').addEventListener('click',e=>{const b=e.target.closest('button[data-size]');if(b){gomokuSettings.size=Number(b.dataset.size);syncGomokuSettings()}});
+byId('gomoku-rule-options').addEventListener('click',e=>{const b=e.target.closest('button[data-rule]');if(b){gomokuSettings.rule=b.dataset.rule;syncGomokuSettings()}});
+byId('gomoku-start').addEventListener('click',()=>{if(gomokuState?.history.length&&!gomokuState.winner&&!gomokuState.draw&&!confirm('현재 대국을 종료하고 새 대국을 시작할까요?'))return;startGomoku()});
+byId('gomoku-cancel').addEventListener('click',()=>{showGomokuPlay();renderGomoku()});
+byId('gomoku-settings').addEventListener('click',openGomokuSetup);
+byId('gomoku-confirm').addEventListener('click',confirmGomoku);
+byId('gomoku-undo').addEventListener('click',undoGomoku);
+byId('gomoku-again').addEventListener('click',()=>startGomoku({size:gomokuState.size,rule:gomokuState.rule}));
+let gomokuHelpTrigger=null;
+function openGomokuHelp(id){gomokuHelpTrigger=byId(id);byId('gomoku-help').hidden=false;byId('gomoku-help-close').focus()}
+byId('gomoku-setup-help').addEventListener('click',()=>openGomokuHelp('gomoku-setup-help'));
+byId('gomoku-help-open').addEventListener('click',()=>openGomokuHelp('gomoku-help-open'));
+byId('gomoku-help-close').addEventListener('click',()=>{byId('gomoku-help').hidden=true;gomokuHelpTrigger?.focus()});
+byId('gomoku-help').addEventListener('click',e=>{if(e.target===byId('gomoku-help'))byId('gomoku-help-close').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('gomoku-help').hidden)byId('gomoku-help-close').click()});
 
 const installButton=document.getElementById('install-app');
 let installPrompt=null;
