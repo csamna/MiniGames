@@ -1,6 +1,6 @@
 'use strict';
 const CACHE_PREFIX='csamna-minigames-';
-const CACHE=CACHE_PREFIX+'0.1.127';
+const CACHE=CACHE_PREFIX+'0.1.128';
 const ROOT=self.registration.scope;
 const INDEX=new URL('index.html',ROOT).href;
 const ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new URL(x,ROOT).href);
