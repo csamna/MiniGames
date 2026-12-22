@@ -150,6 +150,42 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .edge-actions button{flex:1}
 .edge-help-btn{margin-top:12px;display:block;margin-left:auto;margin-right:auto}
 @media(max-width:350px){.edge-view{padding-left:9px;padding-right:9px}.edge-board{gap:5px;padding:8px}.edge-tile{border-radius:8px}.edge-stat{padding:8px}.edge-num{right:3px;top:2px}}
+
+.edge-inner{max-width:730px;width:100%}
+.edge-setup{max-width:490px;margin:auto;padding:20px 17px;background:#20283e;border:1px solid #424c65;border-radius:19px}
+.edge-setup h2{margin:0 0 17px;font-size:23px}
+.edge-setup label{display:block;font-size:14px;font-weight:850;margin:15px 0 8px;color:#e5ebf6}
+.edge-setup .slots-choice{min-width:0;font-size:13px}
+.edge-setup .slots-primary{margin-top:16px}
+.edge-setup .slots-ghost{width:100%;margin-top:8px}
+.edge-mode-desc{color:#c4cde1;font-size:13px;line-height:1.5;margin:10px 0}
+.edge-board{grid-template-columns:repeat(var(--edge-size,5),minmax(0,1fr));gap:clamp(3px,.85vw,7px);padding:clamp(5px,1.7vw,10px)}
+.edge-tile{border-radius:clamp(4px,1.5vw,11px);border-width:1px}
+.edge-tile.current{outline-width:2px;outline-offset:0}
+.edge-tile.dur-3{background:linear-gradient(145deg,#435986,#2e3b5b);border-color:#88a6df}
+.edge-board[data-size="5"]{max-width:450px;margin-inline:auto}
+.edge-board[data-size="7"]{max-width:580px;margin-inline:auto}
+.edge-board[data-size="9"],.edge-board[data-size="11"]{max-width:730px;margin-inline:auto}
+.edge-num{right:2px;top:2px;padding:1px 2px;font-size:clamp(8px,1.7vw,12px)}
+.edge-board[data-size="9"] .edge-symbol,.edge-board[data-size="11"] .edge-symbol{font-size:clamp(12px,3vw,23px)}
+.edge-board[data-size="9"] .edge-num,.edge-board[data-size="11"] .edge-num{font-size:clamp(7px,1.5vw,11px)}
+.edge-board[data-size="11"] .edge-tile{border-radius:4px}
+.edge-board[data-size="11"] .edge-tile.can-move{outline-offset:-2px}
+.edge-player-scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.edge-player-score{border:1px solid #4b5874;background:#20283e;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;color:#c8d2e7;font-size:12px}
+.edge-player-score strong{font-weight:950;font-size:16px}
+.edge-player-score.p1 strong{color:#91c7ff}.edge-player-score.p2 strong{color:#ffac91}
+.edge-player-score.active{border:2px solid #ffce72;padding:8px 10px;background:#3a3443}
+.edge-turn{text-align:center;color:#221a12;background:#ffce72;border-radius:10px;font-weight:950;padding:9px 10px;margin:10px 0;font-size:16px}
+.edge-tile.p1{border-color:#91c7ff;background:#274b77;color:#fff;outline:2px solid #91c7ff;outline-offset:0}
+.edge-tile.p2{border-color:#ffac91;background:#773e42;color:#fff;outline:2px solid #ffac91;outline-offset:0}
+.edge-tile.p1.current,.edge-tile.p2.current{outline:2px solid #ffce72;box-shadow:0 0 0 1px #ffce72}
+.edge-tile.p1 .edge-symbol,.edge-tile.p2 .edge-symbol{font-size:clamp(10px,3.3vw,22px);font-weight:950}
+.edge-legend{gap:7px 10px}
+.edge-footer-actions{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.edge-footer-actions button{margin:0}
+.edge-status-note{color:#bbc5da;font-size:12px;text-align:center;margin-top:8px}
+@media(max-width:400px){.edge-view{padding-inline:8px}.edge-board{gap:3px;padding:5px}.edge-board[data-size="11"] .edge-symbol{font-size:12px}.edge-board[data-size="11"] .edge-num{font-size:7px}.edge-board[data-size="11"] .edge-tile.p1 .edge-symbol,.edge-board[data-size="11"] .edge-tile.p2 .edge-symbol{font-size:10px}}
 </style>
 </head>
 <body>
@@ -164,7 +200,7 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
-</div><footer class="release-version">Ver 0.1.102</footer></main>
+</div><footer class="release-version">Ver 0.1.103</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -208,22 +244,38 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <div class="slots-help" id="slots-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="slots-help-title"><h2 id="slots-help-title">빈자리 · 게임방법</h2><ol><li>1~100 사이의 서로 다른 숫자가 하나씩 등장합니다.</li><li>빈칸을 눌러 현재 숫자를 배치하세요. 1번부터 10번까지 오름차순을 유지해야 합니다.</li><li>배치한 숫자는 이동할 수 없습니다. 아직 공개되지 않은 숫자를 고려해 빈자리를 남겨두세요.</li><li>배치할 자리가 없는 플레이어는 탈락합니다. 10개를 모두 채우면 성공!</li><li>여러 명이 할 때는 같은 숫자를 각자의 판에 배치합니다. 남은 플레이어가 모두 배치하면 다음 숫자가 공개됩니다. 순서 고정형은 항상 1번부터 차례대로 배치합니다. 순서 교대형은 라운드마다 먼저 배치하는 사람이 바뀝니다.</li><li>공개형은 모두의 판을, 개별형은 현재 플레이어의 판만 보여줍니다. 가장 많이 배치한 사람이 승리하며 같은 점수는 공동 순위입니다.</li></ol><p>순서를 위반하는 빈칸을 눌러도 점수가 차감되지 않습니다.</p><button type="button" id="slots-help-close" class="slots-primary">확인</button></section></div>
 </div>
 
+
 <div id="edge-view" class="edge-view" hidden>
-<div class="edge-inner">
+<section class="edge-setup" id="edge-setup">
+<h2>아슬아슬 · 게임 설정</h2>
+<label id="edge-mode-label">플레이 모드</label>
+<div id="edge-modes" class="slots-options" role="group" aria-labelledby="edge-mode-label"><button class="slots-choice" type="button" data-mode="solo" aria-pressed="true">1인용</button><button class="slots-choice" type="button" data-mode="coop" aria-pressed="false">2인 협력</button><button class="slots-choice" type="button" data-mode="versus" aria-pressed="false">2인 경쟁</button></div>
+<p id="edge-mode-desc" class="edge-mode-desc"></p>
+<label id="edge-size-label">지도 크기</label>
+<div id="edge-sizes" class="slots-options" role="group" aria-labelledby="edge-size-label"><button class="slots-choice" type="button" data-size="5" aria-pressed="true">5×5</button><button class="slots-choice" type="button" data-size="7" aria-pressed="false">7×7</button><button class="slots-choice" type="button" data-size="9" aria-pressed="false">9×9</button><button class="slots-choice" type="button" data-size="11" aria-pressed="false">11×11</button></div>
+<p id="edge-size-desc" class="edge-mode-desc"></p>
+<button id="edge-start" class="slots-primary" type="button">게임 시작</button>
+<button id="edge-cancel" class="slots-ghost" type="button" hidden>기존 게임 계속</button>
+<button id="edge-setup-help" class="slots-ghost" type="button">? 게임방법</button>
+</section>
+<div class="edge-inner" id="edge-play-screen" hidden>
 <div class="edge-stats">
- <div class="edge-stat"><span>모은 별</span><strong><b id="edge-stars">0</b><small> / 3</small></strong></div>
+ <div class="edge-stat"><span>모은 별</span><strong><b id="edge-stars">0</b><small id="edge-star-total"> / 3</small></strong></div>
  <div class="edge-stat"><span>이동 횟수</span><strong id="edge-moves">0</strong></div>
- <div class="edge-stat"><span>내 최단 기록</span><strong id="edge-best">–</strong></div>
+ <div class="edge-stat" id="edge-best-stat"><span>내 최단 기록</span><strong id="edge-best">–</strong></div>
+ <div class="edge-stat" id="edge-mode-stat" hidden><span>플레이 모드</span><strong id="edge-mode-value" style="font-size:16px"></strong></div>
 </div>
-<p class="edge-instruction">별 3개를 모아 출구까지 이동하세요. 발판을 떠날 때마다 숫자가 1씩 줄고, 0이면 발판이 무너집니다.</p>
+<div class="edge-player-scores" id="edge-player-scores" hidden></div>
+<div id="edge-turn" class="edge-turn" aria-live="polite" hidden></div>
+<p class="edge-instruction" id="edge-instruction"></p>
 <div id="edge-board" class="edge-board" role="group" aria-label="아슬아슬 발판"></div>
-<div class="edge-legend"><span><i class="edge-dot" style="background:#6b474b"></i>1회 남음</span><span><i class="edge-dot" style="background:#285f5a"></i>2회 남음</span><span><i class="edge-dot" style="background:#ffce72"></i>현재 위치</span><span>★ 별</span><span>🚪 출구</span></div>
+<div class="edge-legend"><span><i class="edge-dot" style="background:#6b474b"></i>1회</span><span><i class="edge-dot" style="background:#285f5a"></i>2회</span><span id="edge-three-legend"><i class="edge-dot" style="background:#435986"></i>3회</span><span>★ 별</span><span>🚪 출구</span></div>
 <p id="edge-message" class="edge-message" aria-live="polite"></p>
 <section id="edge-result" class="edge-result" hidden><h2 id="edge-result-title"></h2><p id="edge-result-desc"></p></section>
 <div class="edge-actions"><button class="slots-ghost" id="edge-retry" type="button">다시 도전</button><button class="slots-primary" id="edge-next" type="button">새 지도</button></div>
-<button class="slots-ghost edge-help-btn" id="edge-help-open" type="button">? 게임방법</button>
+<div class="edge-footer-actions"><button class="slots-ghost" id="edge-pass" type="button" hidden>차례 넘기기</button><button class="slots-ghost" id="edge-settings" type="button">게임 설정</button><button class="slots-ghost" id="edge-help-open" type="button">? 게임방법</button></div>
 </div>
-<div class="slots-help" id="edge-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="edge-help-title"><h2 id="edge-help-title">아슬아슬 · 게임방법</h2><ol><li>왼쪽 아래에서 시작하고 오른쪽 위 출구로 탈출하세요.</li><li>현재 위치와 상하좌우로 인접한 발판을 눌러 이동합니다. 이동 가능한 발판은 노란 테두리로 표시됩니다.</li><li>발판에서 떠날 때마다 남은 횟수가 1씩 감소합니다. 0이 되면 발판이 무너지고 다시 밟을 수 없습니다.</li><li>별 3개를 모으면 출구가 열립니다. 모든 별을 모아 탈출하면 성공!</li><li>이동할 발판이 없으면 실패입니다. 같은 지도에 다시 도전하며 최소 이동 횟수를 찾아보세요.</li></ol><button type="button" id="edge-help-close" class="slots-primary">확인</button></section></div>
+<div class="slots-help" id="edge-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="edge-help-title"><h2 id="edge-help-title">아슬아슬 · 게임방법</h2><ol><li>상하좌우에 있는 발판을 눌러 이동합니다. 노란 테두리가 현재 이동 가능한 발판입니다.</li><li>발판을 떠날 때마다 남은 횟수가 1씩 감소합니다. 0이 되면 무너져 다시 밟을 수 없습니다.</li><li><strong>1인용:</strong> 모든 별을 수집하고 출구로 탈출합니다.</li><li><strong>협력:</strong> 두 플레이어가 발판을 공유하고 번갈아 이동합니다. 모든 별을 합쳐 모은 뒤 두 사람 모두 탈출해야 성공합니다.</li><li><strong>경쟁:</strong> 두 플레이어는 발판과 별을 공유합니다. 각자 전체 별의 절반 이상을 모은 뒤 먼저 탈출하면 승리합니다.</li><li>2인 게임에서는 다른 플레이어가 있는 발판에 들어갈 수 없습니다. 차례를 넘기거나, 이동이 불가능하면 자동으로 다음 사람에게 넘어갑니다. 두 사람 모두 이동할 수 없으면 종료됩니다.</li></ol><button type="button" id="edge-help-close" class="slots-primary">확인</button></section></div>
 </div>
 
 </section>
@@ -243,7 +295,7 @@ function enterGame(game){
  stageTitle.textContent=title;document.title=title+' | Mini Games';
  if(game==='cup'&&!initialized){frame.srcdoc=cupSource;initialized=true}
  if(game==='slots'&&!slotState)openSlotsSetup();
- if(game==='edge'&&!edgeState)startEdge(Math.floor(Math.random()*edgePuzzles.length));
+ if(game==='edge'&&!edgeState)openEdgeSetup();
  back.focus();
 }
 play.addEventListener('click',()=>enterGame('cup'));
@@ -418,65 +470,131 @@ byId('slots-help').addEventListener('click',e=>{if(e.target===byId('slots-help')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('slots-help').hidden)byId('slots-help-close').click()});
 
 
-const edgePuzzles=[{"tiles":[1,2,2,0,1,2,1,2,2,2,2,1,0,1,2,0,1,2,0,1,2,2,1,0,2],"stars":[11,0,19],"min":16},{"tiles":[0,1,2,1,1,1,1,0,2,2,2,2,0,1,1,1,0,1,2,1,2,1,2,1,0],"stars":[23,22,6],"min":18},{"tiles":[2,1,2,0,1,0,1,2,1,2,1,0,1,2,1,0,2,2,2,1,2,2,1,0,1],"stars":[17,13,1],"min":14},{"tiles":[2,0,2,2,1,1,2,1,1,2,1,2,2,2,2,1,1,0,1,2,2,1,0,0,0],"stars":[16,7,18],"min":12},{"tiles":[1,1,2,2,1,1,2,0,2,0,2,2,1,1,2,1,0,2,2,2,2,0,0,1,1],"stars":[23,15,8],"min":12},{"tiles":[0,0,2,2,1,1,1,1,2,0,2,1,2,1,0,2,2,2,0,1,2,1,2,0,0],"stars":[17,10,21],"min":12},{"tiles":[0,0,2,2,1,1,1,1,1,2,2,1,0,0,2,1,1,1,0,1,2,1,1,1,2],"stars":[17,2,15],"min":12},{"tiles":[1,1,0,1,1,1,2,0,2,0,1,0,2,1,0,2,0,2,2,0,2,1,2,0,2],"stars":[10,12,18],"min":14},{"tiles":[1,0,2,2,1,2,2,2,2,1,1,0,2,1,0,2,1,0,1,0,2,2,1,0,0],"stars":[13,3,0],"min":12},{"tiles":[1,1,2,2,1,1,0,0,2,1,2,2,2,0,1,1,1,1,2,2,2,0,0,1,1],"stars":[23,18,2],"min":14},{"tiles":[0,2,2,1,1,0,0,2,1,0,2,0,0,2,2,2,0,2,2,1,2,1,2,1,2],"stars":[1,15,8],"min":14},{"tiles":[2,2,2,1,1,2,2,1,2,0,1,0,0,1,2,1,0,0,0,1,2,2,2,1,2],"stars":[3,23,0],"min":14},{"tiles":[1,2,2,1,1,0,2,1,0,1,1,1,0,0,2,1,2,2,1,0,2,2,1,0,2],"stars":[15,2,22],"min":12},{"tiles":[1,2,0,1,1,0,1,2,1,1,0,0,1,2,1,1,2,2,1,0,2,2,2,1,0],"stars":[14,6,8],"min":12},{"tiles":[1,0,2,1,1,2,2,2,1,0,2,1,0,0,1,2,0,2,0,0,2,1,0,1,0],"stars":[21,0,2],"min":12},{"tiles":[0,1,2,1,1,1,0,2,1,0,1,1,1,2,2,1,2,2,0,1,2,1,2,0,0],"stars":[8,2,19],"min":14}];
-const edgeStart=20,edgeExit=4,edgeRecordKey='miniGames.edge.records.v1';
-let edgeState=null,edgeRecords={};
+
+const edgeMaps={"solo":{"5":[{"tiles":[1,2,2,0,1,2,1,2,2,2,2,1,0,1,2,0,1,2,0,1,2,2,1,0,2],"stars":[11,0,19],"min":16},{"tiles":[0,1,2,1,1,1,1,0,2,2,2,2,0,1,1,1,0,1,2,1,2,1,2,1,0],"stars":[23,22,6],"min":18},{"tiles":[2,1,2,0,1,0,1,2,1,2,1,0,1,2,1,0,2,2,2,1,2,2,1,0,1],"stars":[17,13,1],"min":14},{"tiles":[2,0,2,2,1,1,2,1,1,2,1,2,2,2,2,1,1,0,1,2,2,1,0,0,0],"stars":[16,7,18],"min":12},{"tiles":[1,1,2,2,1,1,2,0,2,0,2,2,1,1,2,1,0,2,2,2,2,0,0,1,1],"stars":[23,15,8],"min":12},{"tiles":[0,0,2,2,1,1,1,1,2,0,2,1,2,1,0,2,2,2,0,1,2,1,2,0,0],"stars":[17,10,21],"min":12},{"tiles":[0,0,2,2,1,1,1,1,1,2,2,1,0,0,2,1,1,1,0,1,2,1,1,1,2],"stars":[17,2,15],"min":12},{"tiles":[1,1,0,1,1,1,2,0,2,0,1,0,2,1,0,2,0,2,2,0,2,1,2,0,2],"stars":[10,12,18],"min":14},{"tiles":[1,0,2,2,1,2,2,2,2,1,1,0,2,1,0,2,1,0,1,0,2,2,1,0,0],"stars":[13,3,0],"min":12},{"tiles":[1,1,2,2,1,1,0,0,2,1,2,2,2,0,1,1,1,1,2,2,2,0,0,1,1],"stars":[23,18,2],"min":14},{"tiles":[0,2,2,1,1,0,0,2,1,0,2,0,0,2,2,2,0,2,2,1,2,1,2,1,2],"stars":[1,15,8],"min":14},{"tiles":[2,2,2,1,1,2,2,1,2,0,1,0,0,1,2,1,0,0,0,1,2,2,2,1,2],"stars":[3,23,0],"min":14},{"tiles":[1,2,2,1,1,0,2,1,0,1,1,1,0,0,2,1,2,2,1,0,2,2,1,0,2],"stars":[15,2,22],"min":12},{"tiles":[1,2,0,1,1,0,1,2,1,1,0,0,1,2,1,1,2,2,1,0,2,2,2,1,0],"stars":[14,6,8],"min":12},{"tiles":[1,0,2,1,1,2,2,2,1,0,2,1,0,0,1,2,0,2,0,0,2,1,0,1,0],"stars":[21,0,2],"min":12},{"tiles":[0,1,2,1,1,1,0,2,1,0,1,1,1,2,2,1,2,2,0,1,2,1,2,0,0],"stars":[8,2,19],"min":14}],"7":[{"tiles":[2,2,1,1,1,0,1,1,2,1,1,1,2,1,1,0,2,3,0,1,0,3,2,2,1,1,1,2,1,1,1,1,1,1,0,2,1,2,1,1,1,3,1,2,2,2,0,0,0],"stars":[37,22,0,11],"start":42,"exit":6},{"tiles":[1,1,0,1,0,2,1,2,2,2,1,0,2,3,1,0,0,0,2,1,1,1,1,1,0,3,1,2,2,2,3,1,1,1,2,0,1,2,1,2,2,1,2,1,1,1,0,0,2],"stars":[44,32,34,12],"start":42,"exit":6},{"tiles":[2,1,1,1,2,1,1,1,1,0,1,1,2,0,1,1,1,1,0,2,2,2,1,1,2,1,1,3,1,1,2,2,3,2,3,2,2,1,3,1,2,0,2,3,1,1,1,2,1],"stars":[37,21,7,3],"start":42,"exit":6},{"tiles":[1,1,2,1,1,2,1,1,1,1,0,3,2,0,0,1,3,3,2,1,3,1,1,2,1,1,1,1,2,1,3,0,0,2,2,2,1,0,0,3,1,3,2,1,1,3,1,1,1],"stars":[45,34,24,3],"start":42,"exit":6},{"tiles":[1,1,1,1,1,2,1,2,2,1,1,2,1,1,3,1,1,1,2,2,1,0,2,0,1,3,2,3,3,1,1,1,0,1,1,2,1,2,1,1,2,2,1,1,1,3,1,2,1],"stars":[45,41,27,11],"start":42,"exit":6},{"tiles":[2,0,2,2,2,1,1,0,1,1,3,3,1,1,0,1,1,1,1,1,1,2,2,1,1,3,1,3,2,2,2,1,1,0,3,3,0,3,2,0,2,1,1,1,1,2,0,2,3],"stars":[44,31,19,12],"start":42,"exit":6},{"tiles":[2,1,2,1,1,3,3,1,1,2,2,2,2,1,1,2,1,2,2,1,0,2,3,3,2,2,1,1,1,1,3,1,0,3,2,1,1,2,1,1,1,0,1,0,1,1,1,2,0],"stars":[21,2,10,19],"start":42,"exit":6},{"tiles":[3,1,3,2,1,3,1,2,3,0,1,1,3,3,1,1,3,2,3,0,0,2,1,1,1,1,2,1,1,1,1,1,2,2,2,2,1,1,1,0,1,0,1,1,1,1,1,1,2],"stars":[37,36,14,3],"start":42,"exit":6}],"9":[{"tiles":[1,2,1,1,1,2,1,1,3,1,2,2,2,2,2,1,1,1,1,1,1,1,1,3,0,1,2,1,0,1,0,3,2,1,1,0,1,1,2,0,2,2,2,0,1,2,1,3,1,2,3,0,3,1,1,1,1,3,2,2,1,1,0,0,1,3,1,1,1,3,1,2,1,1,2,1,3,1,1,2,1],"stars":[65,57,54,19,5],"start":72,"exit":8},{"tiles":[0,0,0,1,1,2,1,2,1,1,3,2,3,1,0,3,0,1,0,0,3,1,3,3,3,2,1,0,3,1,1,1,2,1,1,2,2,1,1,2,2,2,3,1,2,2,2,1,2,2,1,2,2,0,1,2,2,0,0,1,1,1,2,1,2,1,2,0,1,0,0,1,1,1,3,0,1,3,0,2,0],"stars":[65,47,30,11,5],"start":72,"exit":8},{"tiles":[1,2,1,1,1,3,2,1,2,1,2,1,1,1,2,2,0,2,1,3,1,1,3,3,1,0,0,2,1,1,1,0,1,2,0,1,2,1,2,1,2,1,3,2,3,1,0,2,1,1,2,1,2,1,1,2,0,1,3,2,1,2,3,2,1,1,0,0,3,1,3,2,1,1,1,1,2,2,1,0,1],"stars":[65,36,1,20,5],"start":72,"exit":8},{"tiles":[2,0,3,1,1,1,3,2,1,1,1,2,2,2,1,0,0,2,0,1,1,2,1,1,2,1,2,0,0,1,1,1,1,1,1,2,2,0,1,0,1,0,0,0,1,1,3,1,1,3,1,3,2,1,1,1,1,1,1,2,3,1,0,1,3,2,3,1,1,2,2,0,1,1,3,0,1,1,2,1,0],"stars":[65,46,67,70,35],"start":72,"exit":8},{"tiles":[2,2,3,0,3,1,1,0,1,2,3,1,1,2,1,2,1,1,1,0,0,0,1,2,2,2,2,2,0,3,2,1,2,2,2,1,1,3,0,1,1,1,2,3,1,2,0,3,2,1,1,1,1,1,1,1,1,3,1,1,1,2,2,1,1,0,2,0,3,1,2,1,1,1,2,3,2,1,1,3,1],"stars":[55,49,77,51,35],"start":72,"exit":8},{"tiles":[1,0,2,2,2,0,1,1,1,1,1,2,2,3,0,3,2,3,1,3,1,1,2,0,3,2,1,2,0,1,3,2,1,0,1,1,1,1,1,1,2,1,1,1,3,0,2,0,1,2,3,1,2,0,0,1,2,1,1,2,2,1,1,1,1,1,3,1,3,1,1,1,1,2,1,2,2,1,0,2,0],"stars":[55,66,69,60,35],"start":72,"exit":8},{"tiles":[2,1,2,3,2,3,0,0,1,3,2,2,1,0,3,0,2,1,0,2,2,2,2,2,1,2,1,1,1,1,1,2,1,1,0,2,3,0,0,2,2,1,2,0,2,1,1,1,1,3,1,1,1,1,1,1,1,1,1,3,2,1,1,1,1,2,1,1,2,3,1,0,1,3,2,0,0,3,3,2,0],"stars":[55,58,61,50,25],"start":72,"exit":8},{"tiles":[1,3,3,1,0,1,2,1,1,3,1,2,0,1,3,1,1,1,1,1,0,2,0,3,2,0,1,0,1,0,1,0,0,1,3,1,1,0,0,1,1,1,2,2,1,2,0,3,2,1,2,0,1,0,1,3,0,0,0,2,2,1,3,1,1,1,1,0,1,1,0,2,1,2,1,1,3,2,0,1,1],"stars":[55,66,69,40,35],"start":72,"exit":8}],"11":[{"tiles":[2,3,1,0,3,2,1,1,3,1,2,1,0,1,1,2,1,1,1,1,0,1,2,0,3,1,3,1,1,1,1,0,3,3,1,1,1,0,2,2,0,0,1,1,2,1,2,1,3,1,2,2,1,0,0,2,2,2,1,2,2,3,1,3,1,1,1,1,0,2,1,0,1,0,2,1,1,1,1,2,2,3,1,2,2,0,0,2,2,1,2,2,1,3,1,2,0,3,1,2,1,2,1,1,1,3,2,1,1,2,3,1,2,2,0,2,0,1,1,1,1],"stars":[101,78,33,57,26,7],"start":110,"exit":10},{"tiles":[3,3,2,0,1,1,1,1,2,1,1,2,2,0,1,1,3,0,1,2,1,2,1,2,1,2,1,1,1,3,0,1,0,3,2,1,1,3,0,1,3,0,0,1,1,1,0,1,1,1,0,1,1,2,0,2,3,1,2,1,1,0,0,1,1,2,1,2,1,3,2,1,0,0,0,1,2,2,1,1,1,2,1,2,2,0,0,2,2,1,1,1,1,3,3,3,1,1,0,3,2,2,1,0,2,2,0,1,2,1,1,1,1,1,1,2,2,1,1,2,3],"stars":[89,70,67,23,26,7],"start":110,"exit":10},{"tiles":[1,0,2,1,2,1,3,0,1,2,3,2,1,0,2,3,2,2,1,3,1,1,1,1,0,0,2,1,2,1,0,3,1,1,1,1,0,1,3,3,1,2,1,2,2,1,1,3,2,2,3,1,2,1,3,1,1,3,2,1,1,2,1,1,2,2,1,2,2,0,3,0,2,1,2,2,1,2,1,2,2,1,1,2,1,1,2,3,3,2,2,0,0,0,3,2,0,1,2,1,1,1,1,0,2,0,1,1,0,1,3,2,1,2,1,2,1,0,3,0,1],"stars":[113,88,55,57,38,43],"start":110,"exit":10},{"tiles":[1,1,3,2,2,1,1,1,2,2,1,2,3,1,2,0,1,3,2,1,2,2,3,1,1,2,0,2,1,2,2,1,2,1,3,1,2,2,0,1,2,1,2,2,3,0,0,3,3,3,2,2,1,1,2,3,2,1,3,3,3,1,2,1,1,2,1,2,1,1,2,1,3,2,0,1,2,0,1,1,2,2,2,2,1,3,1,1,1,2,2,1,3,1,0,1,1,1,1,3,2,1,1,1,1,1,1,0,0,1,1,1,2,0,2,1,1,0,2,3,0],"stars":[89,57,79,93,97,43],"start":110,"exit":10},{"tiles":[3,0,1,1,3,1,2,1,1,1,1,1,0,0,2,2,3,0,0,1,2,2,1,2,2,3,1,2,0,2,1,2,0,2,1,1,1,1,3,0,2,1,3,1,2,1,1,1,1,3,0,2,0,2,2,2,1,2,1,2,0,1,1,2,1,0,1,1,1,1,1,0,3,2,1,2,2,2,1,2,3,1,1,1,3,0,1,0,1,1,1,0,3,1,2,0,2,3,0,1,0,1,0,3,0,1,2,2,1,2,1,1,1,1,2,0,3,1,0,1,2],"stars":[101,68,55,47,14,7],"start":110,"exit":10},{"tiles":[2,1,1,1,0,3,2,1,2,0,1,2,0,1,1,2,3,0,1,2,2,2,1,1,1,1,1,1,0,0,3,1,1,1,2,1,1,0,2,1,1,1,1,1,2,1,0,1,3,1,3,2,2,1,1,1,3,3,2,0,1,0,3,1,2,1,1,1,1,1,0,0,2,1,1,1,1,1,1,1,1,1,3,2,0,1,3,1,2,0,0,1,1,1,2,2,0,1,1,1,1,1,0,0,1,3,2,1,2,2,1,2,2,3,1,1,0,2,0,1,1],"stars":[77,44,11,13,38,31],"start":110,"exit":10},{"tiles":[3,2,1,3,2,0,2,1,1,1,1,0,1,1,1,0,2,1,1,3,2,0,0,2,0,0,1,1,1,0,2,0,0,2,1,2,2,3,1,1,1,0,2,3,2,1,3,0,0,1,0,2,1,0,0,2,2,2,1,2,1,3,2,2,1,2,2,2,1,1,2,3,2,0,2,1,1,1,2,3,1,0,0,3,1,0,1,2,1,2,2,3,1,1,1,3,0,1,3,1,1,1,2,1,2,1,1,2,0,1,1,2,1,1,1,1,1,1,1,2,1],"stars":[112,116,102,66,60,18],"start":110,"exit":10},{"tiles":[0,2,1,2,0,1,1,1,1,2,2,0,0,3,1,3,0,2,0,0,2,1,1,1,2,0,1,0,3,0,0,1,1,0,0,2,0,1,1,2,3,2,2,2,1,0,1,1,2,0,1,1,3,2,0,0,1,0,0,2,2,1,1,1,2,2,2,2,2,3,2,1,1,3,1,1,3,1,1,1,1,1,1,2,2,1,1,1,3,1,1,1,0,0,3,2,2,1,1,1,2,2,1,0,2,1,1,2,1,0,1,0,0,0,3,2,3,3,0,1,3],"stars":[77,69,71,115,85,43],"start":110,"exit":10}]},"multi":{"5":[{"tiles":[0,0,2,0,0,1,2,2,2,1,1,1,1,1,1,3,3,2,3,3,3,2,3,2,3],"stars":[16,10,18,14],"starts":[20,24],"exit":2},{"tiles":[1,0,2,0,1,1,1,3,1,1,1,2,2,2,1,1,2,1,2,1,2,2,0,2,2],"stars":[15,11,19,13],"starts":[20,24],"exit":2},{"tiles":[1,0,2,0,1,2,2,2,2,2,1,2,1,2,1,3,1,2,1,3,2,2,1,2,2],"stars":[15,5,19,9],"starts":[20,24],"exit":2},{"tiles":[3,0,2,0,3,1,3,2,3,1,0,2,1,2,0,2,1,2,1,2,1,1,2,1,1],"stars":[21,11,23,13],"starts":[20,24],"exit":2},{"tiles":[2,0,2,0,2,0,1,2,1,0,2,1,1,1,2,1,2,0,2,1,1,2,0,2,1],"stars":[16,10,18,14],"starts":[20,24],"exit":2},{"tiles":[2,0,2,0,2,0,1,2,1,0,0,1,1,1,0,1,1,1,1,1,1,1,3,1,1],"stars":[15,11,19,13],"starts":[20,24],"exit":2},{"tiles":[1,0,2,0,1,2,3,2,3,2,1,2,3,2,1,2,2,1,2,2,3,1,2,1,3],"stars":[15,5,19,9],"starts":[20,24],"exit":2},{"tiles":[1,0,2,0,1,2,3,2,3,2,2,1,1,1,2,3,1,1,1,3,3,3,1,3,3],"stars":[16,10,18,14],"starts":[20,24],"exit":2}],"7":[{"tiles":[2,1,0,2,0,1,2,0,2,2,2,2,2,0,2,1,1,2,1,1,2,2,2,2,1,2,2,2,2,1,2,2,2,1,2,1,1,2,1,2,1,1,1,2,2,2,2,2,1],"stars":[36,23,15,40,25,19],"starts":[42,48],"exit":3},{"tiles":[1,3,0,2,0,3,1,0,2,2,2,2,2,0,2,2,1,2,1,2,2,2,2,1,2,1,2,2,3,1,1,0,1,1,3,2,1,1,2,1,1,2,2,1,2,1,2,1,2],"stars":[36,37,23,40,39,25],"starts":[42,48],"exit":3},{"tiles":[1,1,0,2,0,1,1,1,2,2,2,2,2,1,2,2,1,3,1,2,2,1,3,1,1,1,3,1,1,1,2,1,2,1,1,2,1,2,1,2,1,2,2,2,0,2,0,2,2],"stars":[28,29,23,34,33,25],"starts":[42,48],"exit":3},{"tiles":[2,2,0,2,0,2,2,3,2,3,2,3,2,3,1,1,2,0,2,1,1,2,2,2,1,2,2,2,1,0,2,1,2,0,1,1,2,2,2,2,2,1,1,0,0,3,0,0,1],"stars":[28,7,1,34,13,5],"starts":[42,48],"exit":3},{"tiles":[2,3,0,2,0,3,2,2,1,1,2,1,1,2,3,1,2,2,2,1,3,1,2,1,2,1,2,1,1,3,1,2,1,3,1,3,1,0,2,0,1,3,2,1,0,3,0,1,2],"stars":[36,21,15,40,27,19],"starts":[42,48],"exit":3},{"tiles":[1,2,0,2,0,2,1,2,1,1,2,1,1,2,0,0,1,3,1,0,0,2,1,1,2,1,1,2,1,1,1,0,1,1,1,1,1,0,3,0,1,1,1,1,2,2,2,1,1],"stars":[36,29,23,40,33,25],"starts":[42,48],"exit":3},{"tiles":[3,0,0,2,0,0,3,2,3,3,2,3,3,2,1,1,1,0,1,1,1,2,1,3,1,3,1,2,1,2,2,3,2,2,1,2,2,1,0,1,2,2,2,2,0,0,0,2,2],"stars":[35,29,15,41,33,19],"starts":[42,48],"exit":3},{"tiles":[2,2,0,2,0,2,2,0,2,2,2,2,2,0,1,0,3,2,3,0,1,2,0,3,2,3,0,2,2,1,1,1,1,1,2,2,1,2,1,2,1,2,1,2,1,0,1,2,1],"stars":[36,37,23,40,39,25],"starts":[42,48],"exit":3}],"9":[{"tiles":[0,2,2,0,2,0,2,2,0,2,3,3,1,2,1,3,3,2,1,0,1,2,0,2,1,0,1,1,0,2,2,3,2,2,0,1,1,2,0,2,2,2,0,2,1,2,1,2,1,2,1,2,1,2,2,1,3,2,2,2,3,1,2,1,2,2,1,3,1,2,2,1,2,1,1,2,1,2,1,1,2],"stars":[74,54,56,30,78,62,60,32],"starts":[72,80],"exit":4},{"tiles":[1,2,2,0,2,0,2,2,1,3,0,0,2,3,2,0,0,3,0,2,3,2,2,2,3,2,0,2,1,2,1,3,1,2,1,2,2,2,1,1,1,1,1,2,2,2,1,2,2,0,2,2,1,2,1,1,0,1,1,1,0,1,1,3,1,3,2,1,2,3,1,3,2,1,1,0,2,0,1,1,2],"stars":[54,48,38,20,62,50,42,24],"starts":[72,80],"exit":4},{"tiles":[1,0,3,0,2,0,3,0,1,1,0,0,1,2,1,0,0,1,0,1,2,2,2,2,2,1,0,3,3,0,2,1,2,0,3,3,3,2,0,2,1,2,0,2,3,1,1,2,1,2,1,2,1,1,3,2,2,2,2,2,2,2,3,1,3,3,2,1,2,3,3,1,2,1,2,1,1,1,2,1,2],"stars":[64,55,37,20,70,61,43,24],"starts":[72,80],"exit":4},{"tiles":[2,1,1,0,2,0,1,1,2,2,1,2,1,2,1,2,1,2,2,0,1,2,1,2,1,0,2,2,2,3,2,1,2,3,2,2,1,2,2,1,3,1,2,2,1,2,1,1,2,0,2,1,1,2,2,2,1,2,2,2,1,2,2,1,2,1,1,0,1,1,2,1,2,1,2,2,0,2,2,1,2],"stars":[64,66,46,30,70,68,52,32],"starts":[72,80],"exit":4},{"tiles":[1,2,0,0,2,0,0,2,1,1,1,0,1,2,1,0,1,1,2,2,0,1,3,1,0,2,2,1,1,2,1,1,1,2,1,1,1,1,2,1,1,1,2,1,1,1,2,1,3,2,3,1,2,1,1,2,2,0,1,0,2,2,1,2,2,1,1,2,1,1,2,2,1,1,1,2,3,2,1,1,1],"stars":[74,64,36,30,78,70,44,32],"starts":[72,80],"exit":4},{"tiles":[1,1,0,0,2,0,0,1,1,1,0,0,2,2,2,0,0,1,0,3,0,2,0,2,0,3,0,2,1,2,2,1,2,2,1,2,1,1,1,2,3,2,1,1,1,2,1,1,2,2,2,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,1,2,2,2,1,1,1,3,3,3,1,1,1],"stars":[64,65,37,30,70,69,43,32],"starts":[72,80],"exit":4},{"tiles":[3,2,1,0,2,0,1,2,3,1,1,2,1,2,1,2,1,1,0,1,0,2,2,2,0,1,0,0,2,1,2,2,2,1,2,0,2,2,2,1,1,1,2,2,2,2,2,0,1,2,1,0,2,2,1,2,2,0,1,0,2,2,1,3,2,2,1,0,1,2,2,3,2,2,1,1,3,1,1,2,2],"stars":[64,37,9,2,70,43,17,6],"starts":[72,80],"exit":4},{"tiles":[2,2,1,0,2,0,1,2,2,2,2,2,1,3,1,2,2,2,1,3,1,3,1,3,1,3,1,0,2,2,1,2,1,2,2,0,2,1,2,3,1,3,2,1,2,1,2,1,1,0,1,1,2,1,2,1,2,2,2,2,2,1,2,3,1,3,1,0,1,3,1,3,1,1,1,1,1,1,1,1,1],"stars":[64,57,47,30,70,59,51,32],"starts":[72,80],"exit":4}],"11":[{"tiles":[2,2,0,2,0,2,0,2,0,2,2,0,2,1,1,3,2,3,1,1,2,0,1,2,1,3,0,3,0,3,1,2,1,3,1,3,1,1,1,1,1,3,1,3,1,1,3,2,1,3,1,2,3,1,1,0,1,1,1,1,1,1,1,1,1,0,2,2,0,3,2,2,2,3,0,2,2,1,3,1,3,1,2,1,3,1,3,1,2,1,0,0,2,3,2,0,0,1,2,3,3,1,1,2,0,2,1,1,3,3,2,3,2,1,1,2,1,1,2,3,2],"stars":[100,114,81,57,13,108,116,83,63,19],"starts":[110,120],"exit":5},{"tiles":[3,2,1,2,0,2,0,2,1,2,3,0,3,1,2,2,2,2,2,1,3,0,1,1,2,3,3,3,3,3,2,1,1,1,0,2,0,1,0,1,0,2,0,1,1,2,2,2,3,1,3,2,2,2,1,1,0,0,3,1,2,1,3,0,0,1,0,1,3,2,2,2,2,2,3,1,0,2,2,2,2,1,3,1,2,2,2,2,2,2,2,3,2,3,2,3,2,2,2,3,3,0,1,3,0,3,1,0,3,3,2,1,2,2,1,2,1,2,2,1,2],"stars":[77,79,113,81,37,87,85,117,83,39],"starts":[110,120],"exit":5},{"tiles":[2,2,2,2,0,2,0,2,2,2,2,1,2,2,1,3,2,3,1,2,2,1,1,0,1,1,1,2,1,1,1,0,1,3,2,1,1,2,2,2,1,1,2,3,0,2,3,2,1,3,1,2,3,2,0,3,3,1,1,1,2,1,1,1,3,3,1,3,0,3,1,2,1,3,0,3,1,1,3,2,2,1,0,1,2,2,3,1,1,1,3,3,1,1,1,3,3,1,1,3,3,2,1,2,3,2,1,2,3,3,1,3,3,1,2,3,2,1,3,3,1],"stars":[88,112,113,81,37,98,118,117,83,39],"starts":[110,120],"exit":5},{"tiles":[2,2,2,3,0,2,0,3,2,2,2,3,0,3,1,3,2,3,1,3,0,3,0,0,0,3,2,0,2,3,0,0,0,2,2,1,1,2,1,2,1,1,2,2,2,1,1,2,1,0,1,2,1,1,2,1,1,3,3,1,1,1,3,3,1,1,2,2,2,2,2,0,2,2,2,2,2,2,2,1,1,0,0,0,1,1,2,2,1,1,0,2,2,1,2,2,0,1,1,3,1,1,2,2,2,2,2,1,1,3,1,1,2,0,1,0,1,0,2,1,1],"stars":[100,56,57,69,37,108,64,63,73,39],"starts":[110,120],"exit":5},{"tiles":[3,1,3,2,0,2,0,2,3,1,3,2,1,1,0,1,2,1,0,1,1,2,3,2,2,1,3,2,3,1,2,2,3,0,0,1,1,2,1,2,1,1,0,0,0,3,1,0,1,2,1,0,1,3,0,0,2,3,2,1,1,1,2,3,2,0,0,2,2,2,1,2,1,2,2,2,0,0,0,2,1,2,2,2,1,2,0,0,2,2,2,1,1,2,1,1,2,2,2,1,1,1,3,1,0,1,3,1,1,1,1,2,0,0,1,1,1,0,0,2,1],"stars":[100,79,91,70,37,108,85,95,72,39],"starts":[110,120],"exit":5},{"tiles":[1,1,1,2,0,2,0,2,1,1,1,2,3,0,1,2,2,2,1,0,3,2,1,1,3,2,2,0,2,2,3,1,1,2,1,0,2,1,2,1,2,0,1,2,2,0,0,0,3,3,3,0,0,0,2,1,2,2,1,2,1,2,1,2,2,1,2,3,1,1,3,0,3,1,1,3,2,1,1,2,1,2,3,2,1,2,1,1,2,3,0,1,1,2,1,1,0,3,2,2,3,2,2,1,1,1,2,2,3,2,1,1,2,2,3,0,3,2,2,1,1],"stars":[100,102,103,69,37,108,106,105,73,39],"starts":[110,120],"exit":5},{"tiles":[0,2,0,2,0,2,0,2,0,2,0,1,2,2,1,1,2,1,1,2,2,1,1,1,1,2,2,1,2,2,1,1,1,2,0,1,3,1,0,1,3,1,0,2,2,3,0,3,2,2,2,3,0,3,2,1,1,3,1,1,1,1,1,3,1,1,2,3,3,1,1,3,1,1,3,3,2,1,1,1,2,2,3,2,2,1,1,1,2,2,2,0,0,0,0,0,2,2,2,1,3,2,0,2,0,2,0,2,3,1,1,2,0,2,2,0,2,2,0,2,1],"stars":[89,55,57,80,36,97,65,63,84,40],"starts":[110,120],"exit":5},{"tiles":[1,0,2,0,0,2,0,0,2,0,1,2,1,0,0,2,2,2,0,0,1,2,3,2,2,1,1,1,1,1,2,2,3,3,1,1,3,2,0,2,3,1,1,3,2,2,0,3,3,2,3,3,0,2,2,2,2,3,2,2,1,2,2,3,2,2,1,1,2,1,1,2,1,1,2,1,1,2,2,2,2,1,2,1,2,2,2,2,2,2,1,1,1,3,1,1,1,2,2,1,2,1,2,3,2,3,2,1,2,1,1,0,2,0,2,2,2,0,2,0,1],"stars":[88,102,91,69,37,98,106,95,73,39],"starts":[110,120],"exit":5}]}};
+const edgeRecordKey='miniGames.edge.records.v1';
+let edgeState=null,edgeRecords={},edgeSettings={mode:'solo',size:5};
 try{const saved=JSON.parse(localStorage.getItem(edgeRecordKey)||'{}');if(saved&&typeof saved==='object')edgeRecords=saved}catch{}
-function edgeAdjacent(a,b){return Math.abs(Math.floor(a/5)-Math.floor(b/5))+Math.abs(a%5-b%5)===1}
-function edgeCanMove(i){
- const g=edgeState;if(!g||g.result||i<0||i>=25||!edgeAdjacent(g.pos,i)||g.remaining[i]===0)return false;
- return i!==edgeExit||g.collected.length===3;
+function edgePool(mode,size){return edgeMaps[mode==='solo'?'solo':'multi'][String(size)]}
+function edgeModeName(mode){return mode==='solo'?'1인용':mode==='coop'?'협력형':'경쟁형'}
+function syncEdgeSettings(){
+ byId('edge-modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===edgeSettings.mode)));
+ byId('edge-sizes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.size)===edgeSettings.size)));
+ const {mode,size}=edgeSettings,p=edgePool(mode,size)[0],total=p.stars.length;
+ byId('edge-mode-desc').textContent=mode==='solo'?'모든 별을 모아 탈출하세요.':mode==='coop'?'별을 합쳐 모은 뒤 두 사람이 모두 탈출해야 성공합니다.':'각자 별을 '+(total/2)+'개 이상 모아 먼저 탈출하면 승리합니다.';
+ byId('edge-size-desc').textContent=size+'×'+size+' · 별 '+total+'개'+(size>=9?' · 넓은 화면 권장':'');
 }
-function edgeAvailable(){return Array.from({length:25},(_,i)=>i).filter(edgeCanMove)}
-function startEdge(id){
- const puzzle=edgePuzzles[id];edgeState={id,pos:edgeStart,remaining:puzzle.tiles.slice(),collected:[],moves:0,result:null};
- edgeView.scrollTop=0;renderEdge();
+function openEdgeSetup(){
+ if(edgeState)edgeSettings={mode:edgeState.mode,size:edgeState.size};
+ syncEdgeSettings();byId('edge-setup').hidden=false;byId('edge-play-screen').hidden=true;byId('edge-cancel').hidden=!edgeState;edgeView.scrollTop=0;
+}
+function showEdgePlay(){byId('edge-setup').hidden=true;byId('edge-play-screen').hidden=false;edgeView.scrollTop=0}
+function edgeAdjacent(a,b,n){return Math.abs(Math.floor(a/n)-Math.floor(b/n))+Math.abs(a%n-b%n)===1}
+function edgePlayerStars(i){return edgeState.players[i].stars.length}
+function edgeExitOpen(i){
+ const g=edgeState;return g.mode==='versus'?edgePlayerStars(i)>=g.quota:g.collected.length===g.map.stars.length;
+}
+function edgeCanMoveFor(player,i){
+ const g=edgeState,p=g?.players[player];
+ if(!g||!p||p.escaped||g.result||i<0||i>=g.size*g.size||!edgeAdjacent(p.pos,i,g.size)||g.remaining[i]===0)return false;
+ if(i===g.exit&&!edgeExitOpen(player))return false;
+ return !g.players.some((q,j)=>j!==player&&!q.escaped&&q.pos===i);
+}
+function edgeCanMove(i){return edgeCanMoveFor(edgeState.current,i)}
+function edgeAvailable(player=edgeState.current){return Array.from({length:edgeState.size*edgeState.size},(_,i)=>i).filter(i=>edgeCanMoveFor(player,i))}
+function edgeKey(g){return g.mode==='solo'&&g.size===5?String(g.id):g.mode+':'+g.size+':'+g.id}
+function startEdge(id,config=edgeSettings,first=null){
+ const {mode,size}=config,map=edgePool(mode,size)[id],starts=mode==='solo'?[map.start??(size-1)*size]:map.starts;
+ edgeState={id,mode,size,map,exit:map.exit??size-1,remaining:map.tiles.slice(),collected:[],moves:0,players:starts.map(pos=>({pos,stars:[],moves:0,escaped:false})),current:mode==='solo'?0:(first??(mode==='versus'?Math.floor(Math.random()*2):0)),quota:mode==='versus'?map.stars.length/2:map.stars.length,result:null,winner:null,skipped:false};
+ showEdgePlay();edgeAdvance(true);
+}
+function edgeFinish(result,winner=null){
+ const g=edgeState;g.result=result;g.winner=winner;
+ if(result==='won'&&g.mode!=='versus'){
+  const key=edgeKey(g),best=edgeRecords[key];
+  if(!Number.isInteger(best)||g.moves<best){edgeRecords[key]=g.moves;try{localStorage.setItem(edgeRecordKey,JSON.stringify(edgeRecords))}catch{}}
+ }
+ renderEdge();
+}
+function edgeAdvance(initial=false){
+ const g=edgeState;if(g.result)return;
+ const count=g.players.length,first=initial?g.current:(g.current+1)%count;
+ for(let j=0;j<count;j++){
+   const i=(first+j)%count;
+   if(edgeAvailable(i).length){g.current=i;g.skipped=j>0;renderEdge();return}
+ }
+ edgeFinish(g.mode==='versus'?'draw':'lost');
 }
 function edgeMove(i){
  const g=edgeState;if(!edgeCanMove(i))return;
- g.remaining[g.pos]--;g.pos=i;g.moves++;
- if(edgePuzzles[g.id].stars.includes(i)&&!g.collected.includes(i))g.collected.push(i);
- if(i===edgeExit&&g.collected.length===3){
-   g.result='won';const best=edgeRecords[g.id];if(!Number.isInteger(best)||g.moves<best){
-    edgeRecords[g.id]=g.moves;try{localStorage.setItem(edgeRecordKey,JSON.stringify(edgeRecords))}catch{}
-   }
- }else if(!edgeAvailable().length)g.result='lost';
- renderEdge();
+ const player=g.current,p=g.players[player];g.remaining[p.pos]--;p.pos=i;p.moves++;g.moves++;
+ if(g.map.stars.includes(i)&&!g.collected.includes(i)){g.collected.push(i);p.stars.push(i)}
+ if(i===g.exit){
+   p.escaped=true;
+   if(g.mode==='versus'){edgeFinish('won',player);return}
+   if(g.players.every(p=>p.escaped)){edgeFinish('won');return}
+ }
+ edgeAdvance();
 }
 function renderEdge(){
- const g=edgeState,p=edgePuzzles[g.id],board=byId('edge-board');
- byId('edge-stars').textContent=g.collected.length;byId('edge-moves').textContent=g.moves;
- const record=edgeRecords[g.id];byId('edge-best').textContent=Number.isInteger(record)?record:'–';
- board.replaceChildren();
- for(let i=0;i<25;i++){
+ const g=edgeState,p=g.map,multi=g.players.length>1,board=byId('edge-board'),current=g.current;
+ byId('edge-stars').textContent=g.collected.length;byId('edge-star-total').textContent=' / '+p.stars.length;byId('edge-moves').textContent=g.moves;
+ const record=edgeRecords[edgeKey(g)];byId('edge-best').textContent=Number.isInteger(record)?record:'–';
+ byId('edge-best-stat').hidden=g.mode==='versus';byId('edge-mode-stat').hidden=g.mode!=='versus';byId('edge-mode-value').textContent=edgeModeName(g.mode);
+ byId('edge-three-legend').hidden=!p.tiles.includes(3);
+ byId('edge-player-scores').hidden=!multi;
+ const scores=byId('edge-player-scores');scores.replaceChildren();
+ if(multi)g.players.forEach((p,j)=>{
+   const card=document.createElement('div');card.className='edge-player-score p'+(j+1)+(!g.result&&j===current?' active':'');
+   const name=document.createElement('strong');name.textContent='PLAYER '+(j+1);
+   const detail=document.createElement('span');detail.textContent=p.escaped?'탈출 완료':('별 '+p.stars.length+(g.mode==='versus'?'/'+g.quota:'')+' · '+p.moves+'회 이동');
+   card.append(name,detail);scores.appendChild(card);
+ });
+ byId('edge-turn').hidden=!multi;
+ byId('edge-turn').textContent=g.result?'게임 종료':'▶ PLAYER '+(current+1)+' 차례';
+ byId('edge-instruction').textContent=g.mode==='solo'?'모든 별을 모아 출구까지 이동하세요.':g.mode==='coop'?'별을 함께 모은 뒤 두 사람이 모두 탈출하세요.':'각자 별 '+g.quota+'개 이상 모은 뒤 먼저 탈출하세요.';
+ board.style.setProperty('--edge-size',g.size);board.dataset.size=String(g.size);board.replaceChildren();
+ for(let i=0;i<g.size*g.size;i++){
    const b=document.createElement('button');b.type='button';
-   const current=i===g.pos,hasStar=p.stars.includes(i)&&!g.collected.includes(i),hole=p.tiles[i]===0,collapsed=!hole&&g.remaining[i]===0,exit=i===edgeExit,can=edgeCanMove(i),remaining=g.remaining[i];
-   b.className='edge-tile '+(hole?'hole':collapsed?'collapsed':'dur-'+remaining)+(exit?' exit'+(g.collected.length===3?' unlocked':''):'')+(current?' current':'')+(can?' can-move':'');
+   const player=g.players.findIndex(p=>!p.escaped&&p.pos===i),here=player!==-1,active=here&&player===current&&!g.result;
+   const hasStar=p.stars.includes(i)&&!g.collected.includes(i),hole=p.tiles[i]===0,collapsed=!hole&&g.remaining[i]===0,exit=i===g.exit,can=edgeCanMove(i),remaining=g.remaining[i],unlocked=edgeExitOpen(current);
+   b.className='edge-tile '+(hole?'hole':collapsed?'collapsed':'dur-'+remaining)+(exit?' exit'+(unlocked?' unlocked':''):'')+(here&&multi?' p'+(player+1):'')+(here&&(!multi||active)?' current':'')+(can?' can-move':'');
    b.disabled=!can;
-   let label='행 '+(Math.floor(i/5)+1)+', 열 '+(i%5+1)+', '+(hole?'구멍':collapsed?'무너진 발판':exit?(g.collected.length===3?'열린 출구':'잠긴 출구'):'남은 횟수 '+remaining);
-   if(current)label+=', 현재 위치';if(hasStar)label+=', 별';b.setAttribute('aria-label',label);
-   const icon=document.createElement('span');icon.className='edge-symbol'+(hasStar&&!current?' edge-star':'');icon.textContent=current?(g.result==='won'?'✓':'●'):exit?(g.collected.length===3?'🚪':'🔒'):hasStar?'★':collapsed?'×':'';
+   let label='행 '+(Math.floor(i/g.size)+1)+', 열 '+(i%g.size+1)+', '+(hole?'구멍':collapsed?'무너진 발판':exit?(unlocked?'열린 출구':'잠긴 출구'):'남은 횟수 '+remaining);
+   if(here)label+=multi?', PLAYER '+(player+1):', 현재 위치';if(hasStar)label+=', 별';b.setAttribute('aria-label',label);
+   const icon=document.createElement('span');icon.className='edge-symbol'+(hasStar&&!here?' edge-star':'');
+   icon.textContent=here?(multi?'P'+(player+1):'●'):exit?(unlocked?'🚪':'🔒'):hasStar?'★':collapsed?'×':'';
    b.appendChild(icon);
    if(!hole&&!collapsed&&!exit){const count=document.createElement('span');count.className='edge-num';count.textContent=remaining;b.appendChild(count)}
    b.addEventListener('click',()=>edgeMove(i));board.appendChild(b);
  }
+ byId('edge-pass').hidden=!multi||!!g.result||g.players.filter(p=>!p.escaped).length<2;
  byId('edge-result').hidden=!g.result;
- byId('edge-message').textContent=g.result==='won'?'별 3개를 모두 모아 탈출했습니다!':g.result==='lost'?'더 이상 이동할 수 있는 발판이 없습니다.':g.collected.length===3?'출구가 열렸습니다. 탈출하세요!':'노란 테두리 발판으로 이동하세요.';
+ byId('edge-message').textContent=g.result==='won'?(g.mode==='versus'?'먼저 탈출한 플레이어가 승리했습니다!':'모든 별을 모아 탈출했습니다!'):g.result==='lost'||g.result==='draw'?'더 이상 이동 가능한 발판이 없습니다.':(g.skipped?'이동할 수 없는 플레이어의 차례를 건너뛰었습니다.':edgeExitOpen(current)?'출구가 열렸습니다. 탈출하세요!':'노란 테두리 발판으로 이동하세요.');
  if(g.result){
-  byId('edge-result-title').textContent=g.result==='won'?'탈출 성공!':'길이 막혔어요!';
-  byId('edge-result-desc').textContent=g.result==='won'?('이동 '+g.moves+'회 · 지도 최단 경로 '+p.min+'회'+(g.moves===p.min?' · 최적 경로 달성!':'')):'발판의 남은 횟수를 고려해 같은 지도에 다시 도전해 보세요.';
+  byId('edge-result-title').textContent=g.result==='won'?(g.mode==='versus'?'PLAYER '+(g.winner+1)+' 우승!':'탈출 성공!'):g.result==='draw'?'무승부':'길이 막혔어요!';
+  byId('edge-result-desc').textContent=g.result==='won'?(g.mode==='versus'?'별 '+edgePlayerStars(g.winner)+'개 · '+g.players[g.winner].moves+'회 이동':('이동 '+g.moves+'회'+(Number.isInteger(p.min)?' · 지도 최단 경로 '+p.min+'회'+(g.moves===p.min?' · 최적 경로 달성!':''):''))):'발판의 남은 횟수와 이동 경로를 고려해 다시 도전해 보세요.';
  }
 }
+byId('edge-modes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b){const previous=edgeSettings.mode;edgeSettings.mode=b.dataset.mode;if(previous==='solo'&&edgeSettings.mode!=='solo'&&edgeSettings.size===5)edgeSettings.size=7;syncEdgeSettings()}});
+byId('edge-sizes').addEventListener('click',e=>{const b=e.target.closest('button[data-size]');if(b){edgeSettings.size=Number(b.dataset.size);syncEdgeSettings()}});
+byId('edge-start').addEventListener('click',()=>{if(edgeState&&edgeState.moves&&!edgeState.result&&!confirm('현재 도전을 종료하고 새 게임을 시작할까요?'))return;startEdge(Math.floor(Math.random()*edgePool(edgeSettings.mode,edgeSettings.size).length))});
+byId('edge-cancel').addEventListener('click',()=>{showEdgePlay();renderEdge()});
+byId('edge-settings').addEventListener('click',openEdgeSetup);
+byId('edge-pass').addEventListener('click',()=>{if(edgeState&&!edgeState.result&&edgeState.players.filter(p=>!p.escaped).length>1)edgeAdvance()});
 byId('edge-retry').addEventListener('click',()=>{
  if(edgeState.moves&&!edgeState.result&&!confirm('현재 지도에 다시 도전할까요?'))return;
- startEdge(edgeState.id);
+ startEdge(edgeState.id,{mode:edgeState.mode,size:edgeState.size});
 });
 byId('edge-next').addEventListener('click',()=>{
  if(edgeState.moves&&!edgeState.result&&!confirm('현재 도전을 끝내고 새 지도를 시작할까요?'))return;
- const n=edgePuzzles.length;startEdge((edgeState.id+1+Math.floor(Math.random()*(n-1)))%n);
+ const n=edgePool(edgeState.mode,edgeState.size).length;startEdge((edgeState.id+1+Math.floor(Math.random()*(n-1)))%n,{mode:edgeState.mode,size:edgeState.size});
 });
-byId('edge-help-open').addEventListener('click',()=>{byId('edge-help').hidden=false;byId('edge-help-close').focus()});
-byId('edge-help-close').addEventListener('click',()=>{byId('edge-help').hidden=true;byId('edge-help-open').focus()});
+let edgeHelpTrigger=null;
+function openEdgeHelp(id){edgeHelpTrigger=byId(id);byId('edge-help').hidden=false;byId('edge-help-close').focus()}
+byId('edge-help-open').addEventListener('click',()=>openEdgeHelp('edge-help-open'));
+byId('edge-setup-help').addEventListener('click',()=>openEdgeHelp('edge-setup-help'));
+byId('edge-help-close').addEventListener('click',()=>{byId('edge-help').hidden=true;edgeHelpTrigger?.focus()});
 byId('edge-help').addEventListener('click',e=>{if(e.target===byId('edge-help'))byId('edge-help-close').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('edge-help').hidden)byId('edge-help-close').click()});
 
