@@ -287,76 +287,20 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 .gomoku-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:13px}
 @media(max-width:360px){.gomoku-view{padding-inline:6px}.gomoku-board-frame{padding:4px}}
 
-.balance-view{flex:1;min-height:0;overflow:auto;padding:11px 10px max(21px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#29314c 0%,#111522 75%)}
-.balance-inner{max-width:870px;margin:auto}
-.balance-setup{max-width:490px;margin:auto;border:1px solid #424c65;border-radius:20px;background:#20283e;padding:20px 17px}
-.balance-setup h2{font-size:23px;margin:0 0 20px}
-.balance-setup label{display:block;color:#e6eaf5;font-weight:850;font-size:14px;margin:16px 0 8px}
-.balance-setup .slots-choice{font-size:13px;min-width:0}
-.balance-setup p{color:#c6d1e6;line-height:1.5;font-size:13px;margin:10px 0 17px}
-.balance-setup .slots-ghost{width:100%;margin-top:8px}
-.balance-setup .slots-primary{margin-top:6px}
-.br-hud{display:flex;gap:7px;align-items:stretch;margin-bottom:8px}
-.br-hud-stat{flex:1;min-width:0;padding:8px 10px;background:#20283e;border:1px solid #46536c;border-radius:12px}
-.br-hud-stat span{font-size:10px;color:#c1cce2;display:block}
-.br-hud-stat strong{font-size:21px;color:#ffce72;line-height:1.15;font-variant-numeric:tabular-nums}
-.br-pause{flex:none;align-self:center;padding:9px;font-size:12px}
-.br-turn{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:10px 12px;background:#29354d;border:1px solid #6a7893;border-radius:13px 13px 0 0}
-.br-turn>div:first-child{flex:1;min-width:0}
-.br-turn>div:first-child strong{font-size:clamp(16px,4.4vw,22px);color:#ffce72;font-weight:950;display:block}
-.br-turn span{font-size:11px;color:#c8d2e5;display:block;line-height:1.3}
-.br-weight-box,.br-timer-box{flex:none;text-align:center}
-.br-weight-box strong,.br-timer-box strong{display:block;font-size:25px;color:#ffce72;line-height:1.2;font-variant-numeric:tabular-nums}
-.br-weight-box strong{background:#ffce72;color:#26232e;border-radius:7px;padding:2px 9px;margin-top:2px}
-.br-timer-box{min-width:56px}
-.br-turn-track{height:5px;background:#162137;overflow:hidden;border-radius:0 0 5px 5px;margin-bottom:9px}
-.br-turn-track>div{height:100%;background:#ffce72;width:100%;transition:width .12s linear}
-.br-boards{display:grid;gap:8px;grid-template-columns:1fr}
-.br-board{min-width:0;border:1px solid #4c5a74;border-radius:14px;padding:8px;background:#20283e}
-.br-board.own{border-color:#83bcea}
-.br-board.enemy{border-color:#e59894}
-.br-board.danger{border-color:#ff7878;box-shadow:0 0 0 1px #ff787866}
-.br-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0 0 5px}
-.br-head strong{font-size:14px;color:#e2eaf7}
-.br-board.own .br-head strong{color:#9dd4ff}
-.br-board.enemy .br-head strong{color:#ffa8a0}
-.br-tag{font-size:11px;padding:4px 7px;border-radius:7px;background:#35435e;color:#cbd6e9;font-weight:800}
-.br-board.own .br-tag{color:#a0e7bd;background:#254b40}
-.br-board.enemy .br-tag{color:#ffc2b4;background:#583942}
-.br-scene{height:clamp(112px,33vw,172px);position:relative;overflow:hidden;border-radius:10px;border:1px solid #50617d;background:linear-gradient(#34465f,#25324a 77%,#1d283d 77%);isolation:isolate}
-.br-board.solo .br-scene{height:clamp(145px,40vw,230px)}
-.br-pivot{position:absolute;left:50%;top:calc(58% + 3px);transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-bottom:37px solid #a8b6cb}
-.br-base{position:absolute;left:50%;top:calc(58% + 40px);width:55px;height:6px;border-radius:4px;background:#9cabc2;transform:translateX(-50%)}
-.br-beam{position:absolute;width:88%;left:6%;top:58%;height:7px;border-radius:5px;background:#d8b67c;transform:rotate(var(--angle,0deg));transform-origin:center;box-shadow:0 3px 4px #0006;will-change:transform}
-.br-beam:after{content:'';position:absolute;left:50%;top:50%;width:11px;height:11px;background:#71829b;border:2px solid #e7c88e;border-radius:50%;transform:translate(-50%,-50%)}
-.br-stacks{position:absolute;bottom:7px;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 9% repeat(3,minmax(0,1fr));gap:4px;align-items:end}
-.br-stack{position:relative;height:0;display:flex;align-items:center;justify-content:flex-end;flex-direction:column}
-.br-stack-items{position:absolute;bottom:0;display:flex;flex-direction:column-reverse;gap:1px;align-items:center;width:100%}
-.br-weight{width:68%;height:calc(10px + var(--mass,1)*2px);border:1px solid #3c638e;background:#8cb9e4;border-radius:4px;color:#172335;font-size:10px;font-weight:900;display:grid;place-items:center;line-height:1;box-shadow:inset 0 -2px #0002}
-.br-weight.auto{background:#d0b69d;border-color:#8b6c52;color:#382b20}
-.br-weight.attack{background:#f6a18d;border-color:#b66250;color:#3f231a}
-.br-weight.more{font-size:9px;background:#313f58;color:#ebedf5;border-color:#50617d}
-.br-board.fallen .br-stack-items{transform:translateY(55px) rotate(18deg);opacity:.3;transition:transform .5s,opacity .5s}
-.br-positions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 9% repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}
-.br-pos{border:1px solid #607997;background:#293b57;color:#e5edf9;border-radius:8px;padding:6px 1px;min-height:39px;font-size:12px;font-weight:850;touch-action:manipulation;cursor:pointer}
-.br-pos span{display:block;line-height:1.1;font-size:10px;color:#b8c9e0;margin-top:2px}
-.br-board.own .br-pos:not(:disabled){border-color:#6db493;background:#294739}
-.br-board.enemy .br-pos:not(:disabled){border-color:#cf8b88;background:#4a303c}
-.br-pos:disabled{opacity:.47;cursor:default}
-.br-pos:focus-visible{outline:2px solid #ffce72;outline-offset:1px}
-.br-center{display:grid;place-items:center;font-size:11px;color:#a8b6cf}
-.br-risk-row{display:flex;align-items:center;gap:8px;margin-top:7px}
-.br-risk-row>span{color:#cbd6e9;font-size:11px;min-width:47px}
-.br-risk-bg{flex:1;height:7px;border-radius:999px;background:#121b2c;overflow:hidden}
-.br-risk-fill{height:100%;width:0%;background:#78c99b}
-.br-risk-fill.warn{background:#ffce72}
-.br-risk-fill.critical{background:#ff777e}
-.br-feedback{font-size:12px;min-height:28px;margin:8px 0 4px;line-height:1.4;text-align:center;color:#d2dcee}
-.br-paused,.balance-result{background:#242e45;border:1px solid #65718e;border-radius:15px;padding:15px 13px;text-align:center;margin:9px 0}
-.br-paused h2,.balance-result h2{color:#ffce72;font-size:22px;margin:0 0 8px}
-.br-paused p,.balance-result p{font-size:13px;color:#c8d3e8;line-height:1.5;margin:0 0 12px}
-.balance-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-@media(min-width:600px){.br-boards.dual{grid-template-columns:1fr 1fr}.br-board.solo{max-width:560px;width:100%;margin:auto}.br-scene{height:clamp(145px,24vw,205px)}.br-board.solo .br-scene{height:220px}.br-pos{min-height:47px}}
+.balance-view{flex:1;min-height:0;overflow:auto;padding:10px 9px max(20px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#29314c,#111522 75%)}
+.balance-inner{max-width:900px;margin:auto}.balance-setup{max-width:490px;margin:auto;border:1px solid #424c65;border-radius:20px;background:#20283e;padding:20px 17px}
+.balance-setup h2{font-size:23px;margin:0 0 20px}.balance-setup label{display:block;color:#e6eaf5;font-weight:850;font-size:14px;margin:16px 0 8px}.balance-setup .slots-choice{font-size:13px;min-width:0}.balance-setup select{width:100%;padding:12px;color:#f2f4f9;background:#172136;border:1px solid #63708a;border-radius:10px}.balance-setup p{color:#c6d1e6;line-height:1.5;font-size:13px;margin:12px 0 17px}.balance-setup .slots-ghost{width:100%;margin-top:8px}
+.bp-turn{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px 10px;background:#28354d;border:1px solid #526382;border-radius:12px}.bp-turn strong{flex:1;min-width:0;font-size:19px;color:#ffce72}.bp-turn>span{color:#ffce72;font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}.bp-turn .slots-ghost{font-size:12px;padding:7px 9px}
+.bp-tray{display:flex;align-items:stretch;gap:8px;margin-bottom:9px}.bp-current,.bp-next{min-width:0;padding:8px;background:#202b40;border:1px solid #536481;border-radius:12px}.bp-current{flex:0 0 34%;text-align:center}.bp-next{flex:1}.bp-current>span,.bp-next>span{display:block;color:#b6c4df;font-size:11px;font-weight:750;margin-bottom:5px}.bp-piece{display:flex;gap:1px;justify-content:center;align-items:center;min-height:35px}.bp-piece .bp-stone{width:31px;height:33px;font-size:19px}.bp-current .slots-ghost{margin-top:5px;width:100%;font-size:11px;padding:5px 2px}.bp-next-list{height:52px;display:flex;align-items:center;justify-content:space-around;gap:3px}.bp-next-list .bp-piece{flex:1;min-width:0;padding:3px 0;background:#172235;border-radius:7px}.bp-next-list .bp-stone{width:22px;height:26px;font-size:14px;min-width:0}
+.bp-stone{display:grid;place-items:center;border-radius:5px;font-weight:950;border:1px solid #0003;box-shadow:inset 0 -3px #0002;color:#172332;line-height:1}.bp-stone.w1{background:#9bd2a0}.bp-stone.w2{background:#91c2ea}.bp-stone.w3{background:#f3b78f}.bp-stone.locked{outline:2px solid #d9b3ff;outline-offset:-2px;background:#beabef;position:relative}.bp-stone.locked:after{content:'🔒';font-size:9px;position:absolute;right:0;top:0}.bp-stone.ghost{opacity:.72;border:2px dashed #fff}
+.bp-boards{display:grid;grid-template-columns:1fr;gap:8px}.bp-board{padding:8px 8px 7px;background:#202a3f;border:1px solid #4c5b75;border-radius:13px;min-width:0}.bp-board.active{border-color:#ffe08a;box-shadow:0 0 0 1px #ffce7244}.bp-board-head{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#b7c7e4}.bp-board-head strong{font-size:15px;color:#e9f0fd}.bp-board.active .bp-board-head strong{color:#ffde89}.bp-force{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#bcc9df;margin-top:4px}.bp-force strong{color:#edf3ff;font-size:14px;white-space:nowrap}.bp-force .bp-status{font-weight:850;text-align:center;white-space:nowrap;padding:3px;border-radius:5px;color:#e0e9f9}.bp-force .bp-status.good{color:#9be5ae}.bp-force .bp-status.danger{color:#ff9c96}
+.bp-scene{position:relative;height:115px;border-radius:8px;background:linear-gradient(#31415b,#25354e 83%,#182235 83%);overflow:hidden;margin-top:5px}.bp-pivot{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:25px solid #9eafc6}.bp-beam{position:absolute;left:3%;width:94%;height:8px;top:66px;border-radius:4px;background:#d8b67c;transform-origin:50% 50%;transform:rotate(var(--angle,0deg));transition:transform .22s ease-out;box-shadow:0 3px 5px #0005}
+.bp-cells{position:absolute;bottom:7px;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 9px repeat(4,minmax(0,1fr));gap:2px;align-items:end}
+.bp-cell{position:relative;border:1px dashed #8294ad;background:#35476188;border-radius:5px;padding:2px 0;height:44px;min-width:0;color:#a8b9d1;font-size:19px;font-weight:800;display:grid;place-items:center;touch-action:manipulation;cursor:default}.bp-cell .bp-stone{width:100%;height:100%;font-size:18px}.bp-cell:disabled{opacity:1}.bp-cell.legal{background:#31594b;border:1px solid #98ddaf;color:#bcf3cd;cursor:pointer}.bp-cell.unsafe{background:#583949;border-color:#d88688;color:#ffb8b1}.bp-cell.selected{outline:2px solid #ffe08a;outline-offset:1px}.bp-cell:focus-visible{outline:2px solid #ffe08a}.bp-cell.occupied{border:0;background:transparent;padding:0}
+.bp-distances{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 9px repeat(4,minmax(0,1fr));gap:2px;padding:0 3%;text-align:center;font-size:10px;color:#a9b9d1;margin-top:3px}
+.bp-action{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;background:#27334a;border:1px solid #51627e;border-radius:12px}.bp-action p{flex:1;margin:0;color:#dbe6fa;font-size:12px;line-height:1.45}.bp-action .slots-primary{flex:0 0 84px;width:auto;padding:12px 7px}.bp-action .slots-primary:disabled{opacity:.42}
+.bp-feedback{min-height:20px;text-align:center;font-size:12px;color:#ffce91;margin:7px 0 4px;line-height:1.45}.bp-message{margin:9px 0;padding:14px;background:#28344b;border:1px solid #657691;border-radius:13px;text-align:center}.bp-message h2{font-size:22px;margin:0 0 8px;color:#ffce72}.bp-message p{font-size:13px;line-height:1.5;color:#ccd9ed}.balance-controls{display:flex;gap:8px;justify-content:center;margin-top:9px}
+@media(min-width:600px){.bp-boards.dual{grid-template-columns:1fr 1fr}.bp-boards:not(.dual){max-width:550px;margin:auto}.bp-scene{height:140px}.bp-beam{top:79px}.bp-pivot{top:83px}.bp-cell{height:52px}.bp-current{flex-basis:30%}.bp-next-list .bp-stone{width:32px;height:33px;font-size:19px}} 
 </style>
 </head>
 <body>
@@ -367,13 +311,13 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <button type="button" class="game ready" id="open-slots"><span class="glyph" aria-hidden="true">🔢</span><span class="tag">PLAY</span><span><span class="game-title">빈자리</span><span class="game-desc" style="display:block">숫자를 순서대로 배치</span></span></button>
 <button type="button" class="game ready" id="open-edge"><span class="glyph" aria-hidden="true">👣</span><span class="tag">PLAY</span><span><span class="game-title">아슬아슬</span><span class="game-desc" style="display:block">무너지는 발판 탈출</span></span></button>
 <button type="button" class="game ready" id="open-treasure"><span class="glyph" aria-hidden="true">💎</span><span class="tag">PLAY</span><span><span class="game-title">보물찾기</span><span class="game-desc" style="display:block">폭탄을 피해 보물 모으기</span></span></button>
-<button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">실시간 시소 생존 · 공격과 방어</span></span></button>
+<button type="button" class="game ready" id="open-balance"><span class="glyph" aria-hidden="true">⚖️</span><span class="tag">PLAY</span><span><span class="game-title">균형의 법칙</span><span class="game-desc" style="display:block">무게 퍼즐 · 균형으로 공격</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">💥</span><span class="tag">TBD</span><span><span class="game-title">나비효과</span><span class="game-desc" style="display:block">연쇄반응 만들기</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🎁</span><span class="tag">TBD</span><span><span class="game-title">욕심의 한계</span><span class="game-desc" style="display:block">위험과 보상 사이의 선택</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🚦</span><span class="tag">TBD</span><span><span class="game-title">교통정리</span><span class="game-desc" style="display:block">교차로 신호 조작</span></span></button>
 <button type="button" class="game tbd" disabled><span class="glyph" aria-hidden="true">🔵</span><span class="tag">TBD</span><span><span class="game-title">공간의 욕심</span><span class="game-desc" style="display:block">충돌 없이 공간 채우기</span></span></button>
 <button type="button" class="game ready" id="open-gomoku"><span class="glyph" aria-hidden="true">⚫</span><span class="tag">PLAY</span><span><span class="game-title">오목</span><span class="game-desc" style="display:block">돌 다섯 개를 나란히 연결</span></span></button>
-</div><footer class="release-version">Ver 0.1.109</footer></main>
+</div><footer class="release-version">Ver 0.1.110</footer></main>
 <section class="stage" id="stage" hidden><header class="toolbar"><button type="button" class="back" id="home-button">‹ 게임 목록</button><strong id="stage-title">컵 게임</strong></header><iframe id="cup-frame" title="컵 게임"></iframe>
 
 <div id="slots-view" class="slots-view" hidden>
@@ -514,33 +458,38 @@ iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#111522}
 <section class="balance-setup" id="balance-setup">
 <h2>균형의 법칙 · 게임 설정</h2>
 <label id="balance-mode-label">플레이 모드</label>
-<div class="slots-options" id="balance-mode-options" role="group" aria-labelledby="balance-mode-label"><button class="slots-choice" type="button" data-mode="solo" aria-pressed="true">1인 생존</button><button class="slots-choice" type="button" data-mode="ai" aria-pressed="false">AI 대결</button><button class="slots-choice" type="button" data-mode="versus" aria-pressed="false">2인 대결</button></div>
-<label id="balance-difficulty-label">난이도</label>
-<div class="slots-options" id="balance-difficulty-options" role="group" aria-labelledby="balance-difficulty-label"><button class="slots-choice" type="button" data-difficulty="easy" aria-pressed="false">쉬움</button><button class="slots-choice" type="button" data-difficulty="normal" aria-pressed="true">보통</button><button class="slots-choice" type="button" data-difficulty="hard" aria-pressed="false">어려움</button></div>
+<div class="slots-options" id="balance-mode-options" role="group" aria-labelledby="balance-mode-label"><button class="slots-choice" type="button" data-mode="solo" aria-pressed="true">1인 도전</button><button class="slots-choice" type="button" data-mode="ai" aria-pressed="false">AI 대결</button><button class="slots-choice" type="button" data-mode="versus" aria-pressed="false">2인 대결</button></div>
+<label for="balance-time-limit">차례 시간제한</label>
+<select id="balance-time-limit"><option value="0">없음 (기본)</option><option value="5">5초</option><option value="10">10초</option><option value="20">20초</option><option value="30">30초</option></select>
 <p id="balance-mode-desc"></p>
 <button id="balance-start" type="button" class="slots-primary">게임 시작</button>
 <button id="balance-cancel" type="button" class="slots-ghost" hidden>기존 게임 계속</button>
 <button id="balance-setup-help" type="button" class="slots-ghost">? 게임방법</button>
 </section>
 <div class="balance-inner" id="balance-play-screen" hidden>
-<div class="br-hud">
- <div class="br-hud-stat"><span>생존 시간</span><strong id="balance-time">0.0</strong></div>
- <div class="br-hud-stat"><span>다음 방해 물체</span><strong id="balance-drop-time">–</strong></div>
- <button id="balance-pause" class="slots-ghost br-pause" type="button">Ⅱ 일시정지</button>
+<div class="bp-turn"><strong id="balance-turn">내 차례</strong><span id="balance-timer" hidden></span><button id="balance-pause" class="slots-ghost" type="button">Ⅱ 정지</button></div>
+<div class="bp-tray">
+ <div class="bp-current"><span>배치할 물체</span><div id="balance-current" class="bp-piece"></div><button id="balance-flip" class="slots-ghost" type="button">↔ 뒤집기</button></div>
+ <div class="bp-next"><span>다음 물체 3개</span><div id="balance-next" class="bp-next-list"></div></div>
 </div>
-<div class="br-turn">
- <div><strong id="balance-turn">시작 준비</strong><span id="balance-turn-hint"></span></div>
- <div class="br-weight-box"><span>무게</span><strong id="balance-current">–</strong></div>
- <div class="br-timer-box"><span id="balance-timer-label">남은 시간</span><strong id="balance-turn-time">–</strong></div>
+<div id="balance-boards" class="bp-boards"></div>
+<div class="bp-action">
+ <p id="balance-preview" aria-live="polite">빛나는 빈 칸을 선택하세요.</p>
+ <button id="balance-place" class="slots-primary" type="button" disabled>배치</button>
 </div>
-<div class="br-turn-track"><div id="balance-turn-meter"></div></div>
-<div class="br-paused" id="balance-paused" hidden><h2>일시정지</h2><p>계속할 때까지 시소의 움직임과 시간은 멈춥니다.</p><button id="balance-resume" class="slots-primary" type="button">계속하기</button></div>
-<div class="br-boards" id="balance-boards"></div>
-<p id="balance-feedback" class="br-feedback" aria-live="polite"></p>
-<section id="balance-result" class="balance-result" hidden><h2 id="balance-result-title"></h2><p id="balance-result-desc"></p><button id="balance-again" type="button" class="slots-primary">다시 도전</button></section>
+<p id="balance-feedback" class="bp-feedback" aria-live="polite"></p>
+<section id="balance-result" class="bp-message" hidden><h2 id="balance-result-title"></h2><p id="balance-result-desc"></p><button id="balance-again" class="slots-primary" type="button">다시 도전</button></section>
+<div id="balance-paused" class="bp-message" hidden><h2>일시정지</h2><button id="balance-resume" class="slots-primary" type="button">계속하기</button></div>
 <div class="balance-controls"><button id="balance-settings" class="slots-ghost" type="button">게임 설정</button><button id="balance-help-open" class="slots-ghost" type="button">? 게임방법</button></div>
 </div>
-<div class="slots-help" id="balance-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="balance-help-title"><h2 id="balance-help-title">균형의 법칙 · 게임방법</h2><ol><li>시소는 물체의 무게와 거리에 따라 실시간으로 기울어집니다. 받침점에서 멀리 놓을수록 영향이 커집니다.</li><li>물체를 올릴 위치를 한 번 누르면 즉시 올립니다. 같은 자리에 반복해서 쌓을 수 있습니다.</li><li>일정 각도 이상 기울어진 상태가 잠시 유지되면 물체가 떨어지며 패배합니다. 반대쪽에 물체를 빠르게 배치해 균형을 회복하세요.</li><li><strong>1인 생존:</strong> 자동으로 방해 물체가 떨어집니다. 새 물체가 준비될 때마다 시소에 올려 최대 120초를 생존하세요. 시간이 갈수록 방해가 빨라집니다.</li><li><strong>AI·2인 대결:</strong> 독립된 두 시소가 있고, 차례마다 물체 하나를 내 시소에 올려 방어하거나 상대 시소에 올려 공격할 수 있습니다. 시간이 지나면 차례가 자동으로 넘어갑니다. 양쪽 시소에는 동시에 방해 물체가 떨어집니다. 먼저 무너지면 패배하고, 둘 다 90초 생존하면 무승부입니다.</li><li>일시정지, 메뉴 복귀, 앱이 화면 밖으로 나갈 때는 시간과 물리가 멈춥니다.</li></ol><button id="balance-help-close" type="button" class="slots-primary">확인</button></section></div>
+<div class="slots-help" id="balance-help" hidden><section class="slots-help-card" role="dialog" aria-modal="true" aria-labelledby="balance-help-title"><h2 id="balance-help-title">균형의 법칙 · 게임방법</h2><ol>
+<li>좌우에 4칸씩 있습니다. 받침점에서 멀수록 무게의 영향이 큽니다. 돌은 한 칸에 하나만 놓습니다.</li>
+<li>현재 물체와 다음 물체 3개를 확인하세요. 결합형은 붙어 있는 두 칸에만 놓을 수 있고, 뒤집어서 좌우 순서를 바꿀 수 있습니다. 받침점을 가로질러 놓을 수는 없습니다.</li>
+<li>밝게 표시된 칸을 누르면 예상 위치와 기울기가 나타납니다. 배치를 누르면 확정됩니다. 결합형은 왼쪽 돌의 위치를 선택하세요.</li>
+<li>왼쪽 힘과 오른쪽 힘이 정확히 같아지면 돌이 제거됩니다. 제거한 돌 개수의 제곱만큼 점수를 받습니다. 힘 차이가 12를 넘는 배치는 불가능합니다. 안전하게 배치할 곳이 없으면 패배합니다.</li>
+<li>대결에서는 균형을 맞출 때 상대에게 무작위 패널티가 적용됩니다. 🔀 다음 물체 변경, 🔒 돌 하나 고정(첫 균형 때 남고 다음 균형 때 제거), 🧱 결합형 추가. 상대에게 고정할 돌이 없거나 이미 고정 돌이 있으면 다른 패널티가 발생합니다.</li>
+<li>시간제한을 선택했다면 차례마다 시간이 주어지며 시간 초과 시 패배합니다. ⏳ 시간 순삭 패널티는 상대의 다음 차례 시간을 30% 줄입니다. 게임 설정·도움말·화면 밖으로 나갈 때는 시간이 멈춥니다.</li>
+</ol><button id="balance-help-close" type="button" class="slots-primary">확인</button></section></div>
 </div>
 
 </section>
@@ -1199,167 +1148,143 @@ byId('gomoku-help').addEventListener('click',e=>{if(e.target===byId('gomoku-help
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('gomoku-help').hidden)byId('gomoku-help-close').click()});
 
 
-const balanceDistances=[-3,-2,-1,1,2,3];
-const balanceRules={
- easy:{drop:3.6,dropMin:.95,wait:.95,duelDrop:5.5,turn:5,aiMin:1.2,aiMax:2},
- normal:{drop:2.8,dropMin:.85,wait:.8,duelDrop:4.5,turn:4,aiMin:.8,aiMax:1.3},
- hard:{drop:2.1,dropMin:.7,wait:.65,duelDrop:3.7,turn:3.2,aiMin:.35,aiMax:.8}
-};
-const balanceRecordKey='minigames-balance-survival-v1';
+const balanceDistances=[-4,-3,-2,-1,1,2,3,4],balanceLimit=12;
+const balanceRecordKey='minigames-balance-puzzle-v1';
 let balanceRecords={};try{balanceRecords=JSON.parse(localStorage.getItem(balanceRecordKey)||'{}')||{}}catch{}
-let balanceState=null,balanceSettings={mode:'solo',difficulty:'normal'},balanceFrame=0,balanceLast=0,balanceBoardRefs=[],balanceHelpTrigger=null,balanceHelpResume=false;
-const balanceClamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+let balanceState=null,balanceSettings={mode:'solo',time:0},balanceClock=0,balanceLast=0,balanceHelpTrigger=null,balanceHelpResume=false;
 const balanceRandomWeight=()=>1+Math.floor(Math.random()*3);
-const balanceNewBoard=()=>({stacks:Array.from({length:6},()=>[]),torque:0,mass:0,angle:0,vel:0,danger:0,fallen:false,revision:0});
+function balanceRandomPiece(forcePair=false){return forcePair||Math.random()<.38?[balanceRandomWeight(),balanceRandomWeight()]:[balanceRandomWeight()]}
+function balanceStreamPiece(g,i){while(g.stream.length<=i)g.stream.push(balanceRandomPiece());return g.stream[i].slice()}
+function balanceFill(g,p){while(p.queue.length<4)p.queue.push(balanceStreamPiece(g,p.cursor++))}
+function balancePlayer(g){const p={cells:Array(8).fill(null),queue:[],cursor:0,score:0,clears:0,placed:0,timeCut:0};balanceFill(g,p);return p}
 function balanceName(i,g=balanceState){return g.mode==='solo'?'내 시소':g.mode==='ai'?(i===0?'나':'AI'):'PLAYER '+(i+1)}
-function balanceText(el,value){const v=String(value);if(el.textContent!==v)el.textContent=v}
-function syncBalanceSettings(){
- for(const key of ['mode','difficulty'])for(const b of byId('balance-'+key+'-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[key]===balanceSettings[key]));
- const best=Number(balanceRecords[balanceSettings.difficulty])||0;
- byId('balance-mode-desc').textContent=balanceSettings.mode==='solo'?'실시간으로 기울어지는 시소를 지켜보세요. 최대 120초 생존 · 최고 기록 '+best.toFixed(1)+'초':balanceSettings.mode==='ai'?'AI와 각자의 시소를 지키세요. 내 시소를 방어하거나 상대 시소를 공격할 수 있습니다.':'한 휴대폰에서 번갈아 플레이합니다. 시간이 지나도 시소는 계속 움직입니다.';
+function balanceMoments(cells){
+ let left=0,right=0;cells.forEach((c,i)=>{if(c){const n=c.weight*Math.abs(balanceDistances[i]);if(i<4)left+=n;else right+=n}});return {left,right,diff:right-left};
 }
-function stopBalanceLoop(){if(balanceFrame)cancelAnimationFrame(balanceFrame);balanceFrame=0;balanceLast=0}
+function balanceFits(cells,piece,i){return Number.isInteger(i)&&i>=0&&i+piece.length<=8&&!(piece.length===2&&i===3)&&piece.every((_,j)=>!cells[i+j])}
+function balanceProject(cells,piece,i){if(!balanceFits(cells,piece,i))return null;const next=cells.slice();piece.forEach((w,j)=>next[i+j]={weight:w,locked:false});return {cells:next,...balanceMoments(next)}}
+function balanceOrientations(piece){return piece.length===2&&piece[0]!==piece[1]?[piece.slice(),piece.slice().reverse()]:[piece.slice()]}
+function balanceOptions(cells,piece){const out=[];for(const variant of balanceOrientations(piece))for(let i=0;i<8;i++){const r=balanceProject(cells,variant,i);if(r&&Math.abs(r.diff)<=balanceLimit)out.push({index:i,piece:variant,...r})}return out}
+function balanceClear(cells){let removed=0;const next=cells.map(c=>{if(!c)return null;if(c.locked)return {weight:c.weight,locked:false};removed++;return null});return {cells:next,removed,score:removed*removed}}
+function balanceSyncSettings(){
+ for(const b of byId('balance-mode-options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===balanceSettings.mode));
+ byId('balance-time-limit').value=String(balanceSettings.time);
+ const best=Number(balanceRecords[balanceSettings.time])||0;
+ byId('balance-mode-desc').textContent=balanceSettings.mode==='solo'?'다음 물체를 보고 균형을 맞춰 돌을 지우세요. 최고 점수 '+best:'균형을 맞출 때마다 상대에게 자동으로 무작위 패널티를 줍니다. 패널티가 적용되기 전까지 양쪽에 같은 물체 순서가 제공됩니다.';
+}
+function stopBalanceLoop(){if(balanceClock)clearInterval(balanceClock);balanceClock=0;balanceLast=0}
+function startBalanceLoop(){stopBalanceLoop();const g=balanceState;if(!g||g.finished||g.paused||!g.time&&!(g.mode==='ai'&&g.current===1))return;balanceLast=Date.now();balanceClock=setInterval(balanceTick,80)}
 function pauseBalance(){const g=balanceState;if(!g||g.finished||g.paused)return;g.paused=true;stopBalanceLoop();renderBalance()}
-function resumeBalance(){const g=balanceState;if(!g||g.finished||!g.paused||activeGame!=='balance'||document.hidden||byId('balance-play-screen').hidden||!byId('balance-help').hidden)return;g.paused=false;renderBalance();stopBalanceLoop();balanceFrame=requestAnimationFrame(balanceTick)}
-function openBalanceSetup(){
- pauseBalance();if(balanceState)balanceSettings={mode:balanceState.mode,difficulty:balanceState.difficulty};
- syncBalanceSettings();byId('balance-setup').hidden=false;byId('balance-play-screen').hidden=true;byId('balance-cancel').hidden=!balanceState;balanceView.scrollTop=0;
-}
+function resumeBalance(){const g=balanceState;if(!g||g.finished||!g.paused||activeGame!=='balance'||document.hidden||byId('balance-play-screen').hidden||!byId('balance-help').hidden)return;g.paused=false;renderBalance();startBalanceLoop()}
+function openBalanceSetup(){pauseBalance();if(balanceState)balanceSettings={mode:balanceState.mode,time:balanceState.time};balanceSyncSettings();byId('balance-setup').hidden=false;byId('balance-play-screen').hidden=true;byId('balance-cancel').hidden=!balanceState;balanceView.scrollTop=0}
 function showBalancePlay(){byId('balance-setup').hidden=true;byId('balance-play-screen').hidden=false;balanceView.scrollTop=0}
-function balanceDropInterval(g){const r=g.rules;return g.mode==='solo'?Math.max(r.dropMin,r.drop-g.elapsed*.025):Math.max(1.6,r.duelDrop-g.elapsed*.035)}
-function balanceAIWait(g){return g.rules.aiMin+Math.random()*(g.rules.aiMax-g.rules.aiMin)}
 function startBalance(config=balanceSettings){
- stopBalanceLoop();
- const mode=['solo','ai','versus'].includes(config.mode)?config.mode:'solo',difficulty=balanceRules[config.difficulty]?config.difficulty:'normal',rules=balanceRules[difficulty];
- balanceState={mode,difficulty,rules,boards:Array.from({length:mode==='solo'?1:2},balanceNewBoard),elapsed:0,dropIn:mode==='solo'?rules.drop:rules.duelDrop,current:0,weight:balanceRandomWeight(),cooldown:0,turnLeft:rules.turn,aiWait:0,paused:false,finished:false,winner:null,placed:0,feedback:'시소가 움직입니다. 무게와 방향을 확인하세요.',feedbackUntil:3};
- showBalancePlay();buildBalanceBoards();renderBalance();balanceFrame=requestAnimationFrame(balanceTick);
+ stopBalanceLoop();balanceSettings={mode:['solo','ai','versus'].includes(config.mode)?config.mode:'solo',time:[0,5,10,20,30].includes(Number(config.time))?Number(config.time):0};
+ const g=balanceState={...balanceSettings,stream:[],players:[],current:0,selected:null,flipped:false,paused:false,finished:false,winner:null,reason:'',feedback:'밝게 표시된 빈 칸을 선택하세요.',remaining:balanceSettings.time,aiWait:0};
+ g.players=Array.from({length:g.mode==='solo'?1:2},()=>balancePlayer(g));showBalancePlay();balanceBeginTurn();renderBalance();
 }
-function balancePlaceWeight(board,index,mass,kind){
- const moment=balanceDistances[index]*mass;
- board.stacks[index].push({mass,kind});board.mass+=mass;board.torque+=moment;board.vel+=moment*.65;board.revision++;
+function balancePiece(g=balanceState){const p=g.players[g.current].queue[0];return g.flipped?p.slice().reverse():p.slice()}
+function balanceFinish(loser,reason){
+ const g=balanceState;if(g.finished)return;g.finished=true;g.reason=reason;g.winner=g.mode==='solo'?null:1-loser;g.paused=false;g.selected=null;stopBalanceLoop();balanceSaveScore();
 }
-function balancePhysics(b,dt){
- if(b.fallen)return;
- const target=balanceClamp(b.torque*2.6,-56,56),inertia=Math.min(2,1+b.mass/85);
- b.vel+=((target-b.angle)*5.5/inertia-4.2*b.vel)*dt;b.angle=balanceClamp(b.angle+b.vel*dt,-65,65);
- b.danger=balanceClamp(b.danger+(Math.abs(b.angle)>=28?dt:-dt*1.8),0,.85);
- if(b.danger>=.85)b.fallen=true;
+function balanceSaveScore(){const g=balanceState;if(g.mode!=='solo')return;const score=g.players[0].score;if(score>(Number(balanceRecords[g.time])||0)){balanceRecords[g.time]=score;try{localStorage.setItem(balanceRecordKey,JSON.stringify(balanceRecords))}catch{}}}
+function balanceBeginTurn(){
+ const g=balanceState,p=g.players[g.current];g.selected=null;g.flipped=false;g.remaining=g.time?Math.max(1,g.time*(1-p.timeCut)):0;p.timeCut=0;g.aiWait=g.mode==='ai'&&g.current===1?.65:0;
+ if(!balanceOptions(p.cells,p.queue[0]).length){balanceFinish(g.current,'안전하게 배치할 수 있는 자리가 없습니다.');return}
+ startBalanceLoop()
 }
-function balanceFinish(winner){
- const g=balanceState;if(g.finished)return;g.finished=true;g.winner=winner;g.paused=false;stopBalanceLoop();
- if(g.mode==='solo'){const score=Math.floor(g.elapsed*10)/10;if(score>(Number(balanceRecords[g.difficulty])||0)){balanceRecords[g.difficulty]=score;try{localStorage.setItem(balanceRecordKey,JSON.stringify(balanceRecords))}catch{}}}
+function balancePenalty(g,attacker,forced){
+ const p=g.players[1-attacker],names=['change','pair'];const unlocked=p.cells.map((c,i)=>c&&!c.locked?i:-1).filter(i=>i>=0);if(unlocked.length&&!p.cells.some(c=>c?.locked))names.push('lock');if(g.time)names.push('time');
+ const type=names.includes(forced)?forced:names[Math.floor(Math.random()*names.length)];
+ if(type==='change'){
+  const old=p.queue[0].join(',');let piece=balanceRandomPiece();for(let i=0;i<12&&piece.join(',')===old;i++)piece=balanceRandomPiece();if(piece.join(',')===old)piece=[p.queue[0][0]%3+1];p.queue[0]=piece;
+  return '🔀 다음 물체 변경';
+ }
+ if(type==='lock'){const i=unlocked[Math.floor(Math.random()*unlocked.length)];p.cells[i]={...p.cells[i],locked:true};return '🔒 돌 하나 고정'}
+ if(type==='pair'){p.queue.unshift(balanceRandomPiece(true));return '🧱 결합형 물체 추가'}
+ p.timeCut=Math.min(.6,p.timeCut+.3);return '⏳ 시간 순삭 (다음 차례 30% 차감)'
 }
-function balanceFeedback(message){const g=balanceState;g.feedback=message;g.feedbackUntil=g.elapsed+1.8}
-function balanceNextTurn(){const g=balanceState;g.current=1-g.current;g.weight=balanceRandomWeight();g.turnLeft=g.rules.turn;g.cooldown=.28;g.aiWait=g.mode==='ai'&&g.current===1?balanceAIWait(g):0}
-function balanceCanPlay(g=balanceState){return g&&!g.finished&&!g.paused&&g.cooldown<=0&&(g.mode!=='ai'||g.current===0)}
-function balanceMove(boardIndex,index,ai=false){
- const g=balanceState;if(!g||g.finished||g.paused||g.cooldown>0||index<0||index>=6||!g.boards[boardIndex]||(g.mode==='ai'&&(g.current===1)!==ai))return false;
- const own=boardIndex===g.current,who=balanceName(g.current,g),mass=g.weight;
- balancePlaceWeight(g.boards[boardIndex],index,mass,own?'defend':'attack');g.placed++;
- balanceFeedback(g.mode==='solo'?'무게 '+mass+' 배치':who+' · '+(own?'방어':'공격')+' · 무게 '+mass);
- if(g.mode==='solo'){g.weight=balanceRandomWeight();g.cooldown=g.rules.wait}else balanceNextTurn();
- return true;
+function balanceHumanCanPlay(){const g=balanceState;return !!g&&!g.finished&&!g.paused&&!(g.mode==='ai'&&g.current===1)}
+function balanceSelect(index){const g=balanceState;if(!balanceHumanCanPlay()||!balanceFits(g.players[g.current].cells,balancePiece(g),index))return;g.selected=index;renderBalance()}
+function balanceApply(index,piece,ai=false){
+ const g=balanceState;if(!g||g.finished||g.paused||(g.mode==='ai'&&(g.current===1)!==ai))return false;
+ const p=g.players[g.current],r=balanceProject(p.cells,piece,index);if(!r||Math.abs(r.diff)>balanceLimit)return false;
+ p.cells=r.cells;p.placed++;p.queue.shift();balanceFill(g,p);
+ g.feedback=balanceName(g.current,g)+' · 물체 배치';
+ if(r.diff===0){
+  const cleared=balanceClear(p.cells);p.cells=cleared.cells;p.score+=cleared.score;p.clears++;
+  g.feedback=balanceName(g.current,g)+' · 균형 성공! '+cleared.removed+'개 제거 · +'+cleared.score+'점';
+  if(g.mode!=='solo')g.feedback+=' → '+balancePenalty(g,g.current);
+ }
+ balanceSaveScore();if(g.mode!=='solo')g.current=1-g.current;balanceBeginTurn();renderBalance();return true;
 }
-function balanceForecast(b,offset=0){
- const target=balanceClamp((b.torque+offset)*2.6,-56,56);
- return Math.abs(target)*.72+Math.abs(b.angle+b.vel*.2)*.28 + b.danger*10;
+function balanceConfirm(){const g=balanceState;if(!balanceHumanCanPlay()||g.selected===null)return;if(g.time){balanceUpdateTime();if(g.finished){renderBalance();return}}balanceApply(g.selected,balancePiece(g))}
+function balanceUpdateTime(){const g=balanceState,now=Date.now(),dt=balanceLast?(now-balanceLast)/1000:0;balanceLast=now;if(g.time){g.remaining=Math.max(0,g.remaining-dt);if(g.remaining<=0){balanceFinish(g.current,'시간이 초과되었습니다.');return 0}}return dt}
+function balanceTick(){
+ const g=balanceState;if(!g||g.finished||g.paused){stopBalanceLoop();return}const dt=balanceUpdateTime();if(g.finished){renderBalance();return}
+ if(g.mode==='ai'&&g.current===1){g.aiWait-=dt;if(g.aiWait<=0){const move=balanceChooseAI(g);if(move)balanceApply(move.index,move.piece,true);else{balanceFinish(g.current,'안전하게 배치할 수 있는 자리가 없습니다.');renderBalance()}return}}
+ balanceRenderTimer()
 }
 function balanceChooseAI(g=balanceState){
- const own=g.boards[1],opp=g.boards[0],ownRisk=balanceForecast(own),oppRisk=balanceForecast(opp);
- let best=null;
- for(let i=0;i<2;i++)for(let j=0;j<6;j++){
-  const delta=g.weight*balanceDistances[j],defend=i===1;
-  const after=balanceForecast(defend?own:opp,delta);
-  const defense=(ownRisk-after)*(ownRisk>22?2.6:1.15);
-  const attack=(after-oppRisk)*(ownRisk>26?.45:1.15);
-  const score=(defend?defense:attack)+(Math.random()-.5)*(g.difficulty==='easy'?15:g.difficulty==='normal'?5:1);
-  if(!best||score>best.score)best={board:i,index:j,score};
+ const p=g.players[g.current],known=p.queue.slice(0,4);
+ function applyMove(o){if(o.diff===0){const c=balanceClear(o.cells);return {cells:c.cells,reward:22+c.score*2}}return {cells:o.cells,reward:0}}
+ function evalBoard(cells){const m=balanceMoments(cells);let holes=0;for(let i=0;i<8;i++)if(!cells[i])holes++;return holes*1.8-Math.abs(m.diff)*.85}
+ function look(cells,depth){
+  if(depth>=known.length)return evalBoard(cells);
+  const options=balanceOptions(cells,known[depth]);if(!options.length)return -105;
+  const ranked=options.map(o=>{const a=applyMove(o);return {...a,estimate:a.reward+evalBoard(a.cells)}}).sort((a,b)=>b.estimate-a.estimate).slice(0,5);
+  return Math.max(...ranked.map(a=>a.reward*.9+look(a.cells,depth+1)*.84))
  }
- return best;
-}
-function stepBalance(dt){
- const g=balanceState;if(!g||g.finished||g.paused)return;
- const cap=g.mode==='solo'?120:90;dt=Math.min(dt,cap-g.elapsed);g.elapsed+=dt;g.cooldown=Math.max(0,g.cooldown-dt);g.dropIn-=dt;
- if(g.dropIn<=0){
-  const i=Math.floor(Math.random()*6),mass=balanceRandomWeight();balancePlaceWeight(g.boards[0],i,mass,'auto');
-  if(g.boards.length===2)balancePlaceWeight(g.boards[1],5-i,mass,'auto');
-  g.dropIn+=balanceDropInterval(g);balanceFeedback('방해 물체 '+mass+' 도착!');
- }
- if(g.mode!=='solo'){
-  g.turnLeft=Math.max(0,g.turnLeft-dt);
-  if(g.turnLeft<=0){balanceFeedback(balanceName(g.current,g)+' 시간 초과');balanceNextTurn()}
-  else if(g.mode==='ai'&&g.current===1){g.aiWait-=dt;if(g.aiWait<=0&&g.cooldown<=0){const move=balanceChooseAI(g);balanceMove(move.board,move.index,true)}}
- }
- for(const b of g.boards)balancePhysics(b,dt);
- const fallen=g.boards.map(b=>b.fallen);
- if(fallen.some(Boolean))balanceFinish(g.mode==='solo'?null:fallen.every(Boolean)?null:fallen[0]?1:0);
- else if(g.elapsed>=cap)balanceFinish(g.mode==='solo'?0:null);
-}
-function balanceTick(now){
- balanceFrame=0;const g=balanceState;if(!g||g.finished||g.paused)return;
- if(balanceLast){let remaining=Math.min(.15,(now-balanceLast)/1000);while(remaining>0&&!g.finished){const dt=Math.min(.025,remaining);stepBalance(dt);remaining-=dt}}
- balanceLast=now;renderBalance();if(!g.finished&&!g.paused)balanceFrame=requestAnimationFrame(balanceTick);
+ let best=null;for(const o of balanceOptions(p.cells,known[0])){const a=applyMove(o);const score=a.reward+look(a.cells,1)*.9;if(!best||score>best.score)best={index:o.index,piece:o.piece,score}}return best;
 }
 function balanceEl(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
-function buildBalanceBoards(){
- const g=balanceState,root=byId('balance-boards');root.replaceChildren();root.className='br-boards'+(g.mode==='solo'?'':' dual');balanceBoardRefs=[];
- g.boards.forEach((_,i)=>{
-  const board=balanceEl('section','br-board'),head=balanceEl('div','br-head'),name=balanceEl('strong','',balanceName(i,g)),tag=balanceEl('span','br-tag');head.append(name,tag);
-  const scene=balanceEl('div','br-scene'),beam=balanceEl('div','br-beam'),stacks=balanceEl('div','br-stacks'),positions=balanceEl('div','br-positions'),stackRefs=[],buttons=[];
-  scene.append(balanceEl('div','br-pivot'),balanceEl('div','br-base'),beam);beam.append(stacks);
-  for(let j=0;j<6;j++){
-   if(j===3){stacks.append(balanceEl('div'));positions.append(balanceEl('span','br-center','▲'))}
-   const stack=balanceEl('div','br-stack'),items=balanceEl('div','br-stack-items');stack.append(items);stacks.append(stack);stackRefs.push(items);
-   const btn=balanceEl('button','br-pos',j<3?'← '+Math.abs(balanceDistances[j]):Math.abs(balanceDistances[j])+' →');btn.type='button';btn.setAttribute('aria-label',balanceName(i,g)+' '+(j<3?'왼쪽':'오른쪽')+' 거리 '+Math.abs(balanceDistances[j]));
-   const sub=balanceEl('span','','+ 놓기');btn.append(sub);btn.addEventListener('click',()=>{if(balanceCanPlay()&&balanceMove(i,j))renderBalance()});positions.append(btn);buttons.push(btn);
-  }
-  const riskRow=balanceEl('div','br-risk-row'),riskLabel=balanceEl('span','','안정'),riskBg=balanceEl('div','br-risk-bg'),risk=balanceEl('div','br-risk-fill');riskBg.append(risk);riskRow.append(riskLabel,riskBg);
-  board.append(head,scene,positions,riskRow);root.append(board);
-  balanceBoardRefs.push({board,tag,beam,stackRefs,buttons,risk,riskLabel,revision:-1});
- });
-}
+function balanceStone(w,locked=false,ghost=false){return balanceEl('span','bp-stone w'+w+(locked?' locked':'')+(ghost?' ghost':''),w)}
+function balanceRenderPiece(root,piece){root.replaceChildren();for(const w of piece)root.append(balanceStone(w))}
+function balanceRenderTimer(){const g=balanceState,t=byId('balance-timer');t.hidden=!g.time;t.textContent=g.time?Math.ceil(g.remaining)+'초':'';t.style.color=g.remaining<=3?'#ff9c96':'#ffce72'}
 function renderBalance(){
- const g=balanceState;if(!g)return;
- balanceText(byId('balance-time'),g.elapsed.toFixed(1)+'초');balanceText(byId('balance-drop-time'),g.finished?'–':Math.max(0,g.dropIn).toFixed(1)+'초');
- const ready=balanceCanPlay(g);
- balanceText(byId('balance-turn'),g.finished?'게임 종료':g.paused?'일시정지':g.mode==='solo'?(ready?'지금 배치!':'다음 물체 준비 중'):'▶ '+balanceName(g.current,g)+' 차례');
- balanceText(byId('balance-turn-hint'),g.mode==='solo'?'기울어진 반대쪽에 무게를 배치하세요.':g.mode==='ai'&&g.current===1?'AI가 판단 중 · 시소는 계속 움직입니다.':'내 시소 방어 또는 상대 시소 공격');
- balanceText(byId('balance-current'),g.finished?'–':g.weight);
- const time=g.mode==='solo'?g.cooldown:g.turnLeft;
- balanceText(byId('balance-timer-label'),g.mode==='solo'?'대기 시간':'남은 시간');balanceText(byId('balance-turn-time'),g.finished?'–':g.mode==='solo'&&ready?'준비':time.toFixed(1)+'초');
- byId('balance-turn-meter').style.width=(g.mode==='solo'?1-g.cooldown/g.rules.wait:g.turnLeft/g.rules.turn)*100+'%';
- byId('balance-pause').disabled=g.finished||g.paused;byId('balance-paused').hidden=!g.paused||g.finished;
- g.boards.forEach((b,i)=>{
-  const ref=balanceBoardRefs[i],own=i===g.current,ratio=Math.max(Math.abs(b.angle)/28*.75,b.danger/.85);
-  ref.board.className='br-board '+(g.mode==='solo'?'solo own':own?'own':'enemy')+(ratio>=.75?' danger':'')+(b.fallen?' fallen':'');
-  balanceText(ref.tag,b.fallen?'붕괴':g.mode==='solo'?'내 시소':own?'방어':'공격');
-  ref.beam.style.setProperty('--angle',((b.fallen?Math.sign(b.angle)*65:b.angle)*.65).toFixed(2)+'deg');
-  ref.risk.style.width=Math.min(100,ratio*100)+'%';ref.risk.className='br-risk-fill'+(ratio>=.75?' critical':ratio>=.45?' warn':'');
-  balanceText(ref.riskLabel,b.fallen?'붕괴':b.danger>0?'위험!':ratio>=.45?'주의':'안정');
-  for(const btn of ref.buttons)btn.disabled=!ready||b.fallen;
-  if(ref.revision!==b.revision){
-   b.stacks.forEach((stack,j)=>{
-    const host=ref.stackRefs[j];host.replaceChildren();
-    for(const item of stack.slice(-4)){const w=balanceEl('span','br-weight '+item.kind,item.mass);w.style.setProperty('--mass',item.mass);host.append(w)}
-    if(stack.length>4)host.append(balanceEl('span','br-weight more','+'+(stack.length-4)));
-   });ref.revision=b.revision;
+ const g=balanceState;if(!g)return;const p=g.players[g.current],human=balanceHumanCanPlay(),piece=balancePiece(g),project=g.selected!==null?balanceProject(p.cells,piece,g.selected):null;
+ byId('balance-turn').textContent=g.finished?'게임 종료':g.paused?'일시정지':g.mode==='solo'?'내 차례':balanceName(g.current,g)+' 차례'+(g.mode==='ai'&&g.current===1?' · 생각 중':'');
+ balanceRenderTimer();byId('balance-pause').disabled=g.finished;byId('balance-pause').textContent=g.paused?'▶ 계속':'Ⅱ 정지';byId('balance-paused').hidden=!g.paused||g.finished;
+ balanceRenderPiece(byId('balance-current'),piece);const next=byId('balance-next');next.replaceChildren();p.queue.slice(1,4).forEach(item=>{const el=balanceEl('div','bp-piece');balanceRenderPiece(el,item);next.append(el)});
+ const flip=byId('balance-flip');flip.disabled=!human||piece.length!==2||piece[0]===piece[1];flip.hidden=piece.length!==2;
+ const root=byId('balance-boards');root.className='bp-boards'+(g.mode==='solo'?'':' dual');root.replaceChildren();
+ g.players.forEach((player,i)=>{
+  const isCurrent=i===g.current&&!g.finished,can=human&&isCurrent,m=balanceMoments(player.cells),shown=isCurrent&&project?project:m,board=balanceEl('section','bp-board'+(isCurrent?' active':''));
+  const head=balanceEl('div','bp-board-head');head.append(balanceEl('strong','',balanceName(i,g)),balanceEl('span','','점수 '+player.score+' · 균형 '+player.clears+'회'));
+  const force=balanceEl('div','bp-force'),status=shown.diff===0?(project&&isCurrent?'균형 성공!':'균형'):Math.abs(shown.diff)>balanceLimit?'한계 초과':'차이 '+Math.abs(shown.diff)+' / '+balanceLimit;
+  force.append(balanceEl('strong','','왼쪽 '+shown.left),balanceEl('span','bp-status'+(shown.diff===0?' good':Math.abs(shown.diff)>balanceLimit?' danger':''),(isCurrent&&project?'예상 · ':'')+status),balanceEl('strong','','오른쪽 '+shown.right));
+  const scene=balanceEl('div','bp-scene'),beam=balanceEl('div','bp-beam'),cells=balanceEl('div','bp-cells'),dist=balanceEl('div','bp-distances');beam.style.setProperty('--angle',balanceClampAngle(shown.diff)+'deg');scene.append(balanceEl('div','bp-pivot'),beam);beam.append(cells);
+  for(let j=0;j<8;j++){
+   if(j===4){cells.append(balanceEl('span'));dist.append(balanceEl('span','','▲'))}
+   const cell=player.cells[j],preview=!!(isCurrent&&project&&j>=g.selected&&j<g.selected+piece.length),option=can?balanceProject(player.cells,piece,j):null;
+   const cls='bp-cell'+(cell?' occupied':option?(Math.abs(option.diff)<=balanceLimit?' legal':' unsafe'):'')+(preview?' selected':'');
+   const btn=balanceEl('button',cls);btn.type='button';btn.disabled=!option;btn.setAttribute('aria-label',(j<4?'왼쪽 ':'오른쪽 ')+Math.abs(balanceDistances[j])+(cell?' 무게 '+cell.weight+(cell.locked?' 고정':''):', 빈 칸')+(option?', 배치 후 차이 '+Math.abs(option.diff):''));
+   if(cell)btn.append(balanceStone(cell.weight,cell.locked));else if(preview)btn.append(balanceStone(piece[j-g.selected],false,true));else btn.textContent=option?'+':'·';
+   btn.addEventListener('click',()=>balanceSelect(j));cells.append(btn);dist.append(balanceEl('span','',Math.abs(balanceDistances[j])));
   }
+  board.append(head,force,scene,dist);root.append(board);
  });
- balanceText(byId('balance-feedback'),g.finished?'':g.elapsed<g.feedbackUntil?g.feedback:'무게와 거리에 따라 시소가 기울어집니다.');
+ const valid=human&&project&&Math.abs(project.diff)<=balanceLimit;
+ byId('balance-place').disabled=!valid;
+ byId('balance-preview').textContent=g.finished?g.reason:g.paused?'계속하기를 누르면 다시 진행합니다.':!human?'AI가 다음 물체를 고려하고 있습니다.':project?(project.diff===0?'정확한 균형! 배치하면 돌이 제거됩니다.':Math.abs(project.diff)>balanceLimit?'힘 차이 '+Math.abs(project.diff)+' · 한계를 넘는 위치입니다.':'배치 후 힘 차이 '+Math.abs(project.diff)+' · 배치하거나 다른 칸을 선택하세요.'):'초록색 빈 칸을 선택하세요.'+(piece.length===2?' 결합형의 왼쪽 돌 위치를 선택합니다.':'');
+ byId('balance-feedback').textContent=g.feedback;
  byId('balance-result').hidden=!g.finished;
  if(g.finished){
-  balanceText(byId('balance-result-title'),g.mode==='solo'?(g.winner===0?'120초 생존 성공!':'균형이 무너졌어요!'):g.winner===null?'무승부!':balanceName(g.winner,g)+' 승리!');
-  balanceText(byId('balance-result-desc'),g.mode==='solo'?'생존 '+g.elapsed.toFixed(1)+'초 · 최고 '+(Number(balanceRecords[g.difficulty])||0).toFixed(1)+'초':'생존 시간 '+g.elapsed.toFixed(1)+'초'+(g.winner===null?'': ' · '+balanceName(1-g.winner,g)+' 시소 붕괴'));
+  byId('balance-result-title').textContent=g.mode==='solo'?'도전 종료':balanceName(g.winner,g)+' 승리!';
+  byId('balance-result-desc').textContent=g.mode==='solo'?g.reason+' · '+p.score+'점 · 최고 '+(Number(balanceRecords[g.time])||0)+'점':balanceName(1-g.winner,g)+' · '+g.reason;
  }
 }
-byId('balance-mode-options').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b){balanceSettings.mode=b.dataset.mode;syncBalanceSettings()}});
-byId('balance-difficulty-options').addEventListener('click',e=>{const b=e.target.closest('button[data-difficulty]');if(b){balanceSettings.difficulty=b.dataset.difficulty;syncBalanceSettings()}});
-byId('balance-start').addEventListener('click',()=>{if(balanceState&&!balanceState.finished&&balanceState.elapsed>0&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;startBalance()});
+function balanceClampAngle(diff){return Math.max(-8,Math.min(8,diff*.66))}
+byId('balance-mode-options').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b){balanceSettings.mode=b.dataset.mode;balanceSyncSettings()}});
+byId('balance-time-limit').addEventListener('change',e=>{balanceSettings.time=Number(e.target.value);balanceSyncSettings()});
+byId('balance-start').addEventListener('click',()=>{if(balanceState&&!balanceState.finished&&balanceState.players.some(p=>p.placed)&&!confirm('현재 게임을 종료하고 새 게임을 시작할까요?'))return;startBalance()});
 byId('balance-cancel').addEventListener('click',()=>{showBalancePlay();renderBalance()});
 byId('balance-settings').addEventListener('click',openBalanceSetup);
-byId('balance-pause').addEventListener('click',pauseBalance);
+byId('balance-flip').addEventListener('click',()=>{if(balanceHumanCanPlay()){balanceState.flipped=!balanceState.flipped;renderBalance()}});
+byId('balance-place').addEventListener('click',balanceConfirm);
+byId('balance-pause').addEventListener('click',()=>balanceState?.paused?resumeBalance():pauseBalance());
 byId('balance-resume').addEventListener('click',resumeBalance);
-byId('balance-again').addEventListener('click',()=>startBalance({mode:balanceState.mode,difficulty:balanceState.difficulty}));
+byId('balance-again').addEventListener('click',()=>startBalance({mode:balanceState.mode,time:balanceState.time}));
 function openBalanceHelp(id){balanceHelpTrigger=byId(id);balanceHelpResume=!!balanceState&&!balanceState.finished&&!balanceState.paused;pauseBalance();byId('balance-help').hidden=false;byId('balance-help-close').focus()}
 function closeBalanceHelp(){byId('balance-help').hidden=true;balanceHelpTrigger?.focus();if(balanceHelpResume)resumeBalance();balanceHelpResume=false}
 byId('balance-setup-help').addEventListener('click',()=>openBalanceHelp('balance-setup-help'));
